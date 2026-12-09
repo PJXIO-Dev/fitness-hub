@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: #111315;
+    background: #eef5f0;
+    min-height: 100%;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color: #eef3f0;
+    background: #101715;
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #f7f9f7 0%, #eef5f0 48%, #d7ecd9 100%) fixed;
+  }
+
+  .dark body {
+    background: linear-gradient(180deg, #0d1110 0%, #101715 52%, #13211b 100%) fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  button:focus {
+    outline: none;
+  }
+
+  button:focus-visible {
+    outline: 2px solid #111315;
+    outline-offset: 2px;
+  }
+
+  .dark button:focus-visible {
+    outline: 2px solid #eef3f0;
+  }
+}
+
+/* Soft mint radial glow behind active bottom dock icon */
+.mint-active-glow {
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.36) 0%, rgba(167, 243, 208, 0.14) 62%, transparent 100%);
+  box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.14);
+}
+
+.dark .mint-active-glow {
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.28) 0%, rgba(16, 185, 129, 0.12) 62%, transparent 100%);
+  box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.28);
+}
+
+.ring-track {
+  stroke: rgba(17, 19, 21, 0.07);
+}
+.dark .ring-track {
+  stroke: rgba(255, 255, 255, 0.09);
+}
+
+.chart-grid line {
+  stroke: rgba(17, 19, 21, 0.07);
+}
+.dark .chart-grid line {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.recharts-surface:focus,
+.recharts-wrapper:focus,
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+@keyframes shimmer {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+.skeleton {
+  animation: shimmer 1.4s ease-in-out infinite;
+}

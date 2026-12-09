@@ -1,0 +1,1434 @@
+{
+  "lastUpdated": "2026-12-09T18:40:00+03:00",
+  "profile": {
+    "name": "Alex Morgan",
+    "goal": "Lean down while keeping strength",
+    "heightCm": 178,
+    "targetWeightKg": 78
+  },
+  "today": {
+    "date": "2026-12-09",
+    "steps": 7412,
+    "stepsGoal": 10000,
+    "activeKcal": 486,
+    "restingHr": 57,
+    "hrv": 54,
+    "sleepHours": 6.6,
+    "sleepScore": 74,
+    "weightKg": 81.2,
+    "bodyFatPct": 16.4
+  },
+  "targets": {
+    "kcal": 2450,
+    "proteinG": 180,
+    "carbsG": 250,
+    "fatG": 75
+  },
+  "meals": [
+    {
+      "id": "m-1",
+      "time": "07:45",
+      "name": "Oats, whey, banana & almond butter",
+      "kcal": 612,
+      "proteinG": 41,
+      "carbsG": 78,
+      "fatG": 14
+    },
+    {
+      "id": "m-2",
+      "time": "10:30",
+      "name": "Greek yogurt with berries & honey",
+      "kcal": 248,
+      "proteinG": 24,
+      "carbsG": 28,
+      "fatG": 4
+    },
+    {
+      "id": "m-3",
+      "time": "13:15",
+      "name": "Grilled chicken, rice & roasted vegetables",
+      "kcal": 684,
+      "proteinG": 56,
+      "carbsG": 74,
+      "fatG": 16
+    },
+    {
+      "id": "m-4",
+      "time": "16:40",
+      "name": "Protein shake & apple",
+      "kcal": 232,
+      "proteinG": 30,
+      "carbsG": 28,
+      "fatG": 2
+    }
+  ],
+  "macrosToday": {
+    "kcal": 1776,
+    "proteinG": 151,
+    "carbsG": 208,
+    "fatG": 36
+  },
+  "workouts": [
+    {
+      "id": "w-1208",
+      "date": "2026-12-08",
+      "title": "Push Day · Strength",
+      "durationMin": 68,
+      "exercises": [
+        {
+          "name": "Barbell Bench Press",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 60
+            },
+            {
+              "reps": 5,
+              "weightKg": 80
+            },
+            {
+              "reps": 5,
+              "weightKg": 87.5
+            },
+            {
+              "reps": 5,
+              "weightKg": 90
+            },
+            {
+              "reps": 8,
+              "weightKg": 77.5
+            }
+          ]
+        },
+        {
+          "name": "Overhead Press",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 47.5
+            },
+            {
+              "reps": 6,
+              "weightKg": 52.5
+            },
+            {
+              "reps": 6,
+              "weightKg": 52.5
+            },
+            {
+              "reps": 8,
+              "weightKg": 45
+            }
+          ]
+        },
+        {
+          "name": "Incline Dumbbell Press",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 30
+            },
+            {
+              "reps": 10,
+              "weightKg": 30
+            },
+            {
+              "reps": 8,
+              "weightKg": 32
+            }
+          ]
+        },
+        {
+          "name": "Cable Lateral Raise",
+          "sets": [
+            {
+              "reps": 15,
+              "weightKg": 10
+            },
+            {
+              "reps": 15,
+              "weightKg": 10
+            },
+            {
+              "reps": 15,
+              "weightKg": 10
+            }
+          ]
+        },
+        {
+          "name": "Triceps Pushdown",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 35
+            },
+            {
+              "reps": 12,
+              "weightKg": 35
+            },
+            {
+              "reps": 12,
+              "weightKg": 35
+            }
+          ]
+        }
+      ],
+      "volumeKg": 6324
+    },
+    {
+      "id": "w-1206",
+      "date": "2026-12-06",
+      "title": "Pull Day · Strength",
+      "durationMin": 74,
+      "exercises": [
+        {
+          "name": "Deadlift",
+          "sets": [
+            {
+              "reps": 5,
+              "weightKg": 100
+            },
+            {
+              "reps": 3,
+              "weightKg": 130
+            },
+            {
+              "reps": 3,
+              "weightKg": 150
+            },
+            {
+              "reps": 3,
+              "weightKg": 150
+            },
+            {
+              "reps": 6,
+              "weightKg": 110
+            }
+          ]
+        },
+        {
+          "name": "Weighted Pull-Up",
+          "sets": [
+            {
+              "reps": 6,
+              "weightKg": 20
+            },
+            {
+              "reps": 6,
+              "weightKg": 20
+            },
+            {
+              "reps": 6,
+              "weightKg": 20
+            }
+          ]
+        },
+        {
+          "name": "Barbell Row",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 70
+            },
+            {
+              "reps": 8,
+              "weightKg": 70
+            },
+            {
+              "reps": 8,
+              "weightKg": 70
+            }
+          ]
+        },
+        {
+          "name": "Face Pull",
+          "sets": [
+            {
+              "reps": 15,
+              "weightKg": 25
+            },
+            {
+              "reps": 15,
+              "weightKg": 25
+            },
+            {
+              "reps": 15,
+              "weightKg": 25
+            }
+          ]
+        },
+        {
+          "name": "Dumbbell Curl",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 14
+            },
+            {
+              "reps": 12,
+              "weightKg": 14
+            },
+            {
+              "reps": 12,
+              "weightKg": 14
+            }
+          ]
+        }
+      ],
+      "volumeKg": 6119
+    },
+    {
+      "id": "w-1204",
+      "date": "2026-12-04",
+      "title": "Leg Day · Strength",
+      "durationMin": 82,
+      "exercises": [
+        {
+          "name": "Back Squat",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 80
+            },
+            {
+              "reps": 5,
+              "weightKg": 100
+            },
+            {
+              "reps": 5,
+              "weightKg": 115
+            },
+            {
+              "reps": 5,
+              "weightKg": 120
+            },
+            {
+              "reps": 8,
+              "weightKg": 100
+            }
+          ]
+        },
+        {
+          "name": "Romanian Deadlift",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 90
+            },
+            {
+              "reps": 8,
+              "weightKg": 90
+            },
+            {
+              "reps": 8,
+              "weightKg": 90
+            }
+          ]
+        },
+        {
+          "name": "Leg Press",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 180
+            },
+            {
+              "reps": 12,
+              "weightKg": 180
+            },
+            {
+              "reps": 12,
+              "weightKg": 180
+            }
+          ]
+        },
+        {
+          "name": "Standing Calf Raise",
+          "sets": [
+            {
+              "reps": 15,
+              "weightKg": 60
+            },
+            {
+              "reps": 15,
+              "weightKg": 60
+            },
+            {
+              "reps": 15,
+              "weightKg": 60
+            },
+            {
+              "reps": 15,
+              "weightKg": 60
+            }
+          ]
+        }
+      ],
+      "volumeKg": 15355
+    },
+    {
+      "id": "w-1202",
+      "date": "2026-12-02",
+      "title": "Push Day · Volume",
+      "durationMin": 61,
+      "exercises": [
+        {
+          "name": "Barbell Bench Press",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 70
+            },
+            {
+              "reps": 10,
+              "weightKg": 70
+            },
+            {
+              "reps": 10,
+              "weightKg": 70
+            },
+            {
+              "reps": 10,
+              "weightKg": 70
+            }
+          ]
+        },
+        {
+          "name": "Overhead Press",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 42.5
+            },
+            {
+              "reps": 10,
+              "weightKg": 42.5
+            },
+            {
+              "reps": 10,
+              "weightKg": 42.5
+            }
+          ]
+        },
+        {
+          "name": "Incline Dumbbell Press",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 28
+            },
+            {
+              "reps": 12,
+              "weightKg": 28
+            },
+            {
+              "reps": 12,
+              "weightKg": 28
+            }
+          ]
+        },
+        {
+          "name": "Cable Fly",
+          "sets": [
+            {
+              "reps": 15,
+              "weightKg": 15
+            },
+            {
+              "reps": 15,
+              "weightKg": 15
+            },
+            {
+              "reps": 15,
+              "weightKg": 15
+            }
+          ]
+        },
+        {
+          "name": "Triceps Pushdown",
+          "sets": [
+            {
+              "reps": 15,
+              "weightKg": 32.5
+            },
+            {
+              "reps": 15,
+              "weightKg": 32.5
+            },
+            {
+              "reps": 15,
+              "weightKg": 32.5
+            }
+          ]
+        }
+      ],
+      "volumeKg": 7221
+    },
+    {
+      "id": "w-1201",
+      "date": "2026-12-01",
+      "title": "Pull Day · Volume",
+      "durationMin": 63,
+      "exercises": [
+        {
+          "name": "Weighted Pull-Up",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 15
+            },
+            {
+              "reps": 8,
+              "weightKg": 15
+            },
+            {
+              "reps": 8,
+              "weightKg": 15
+            },
+            {
+              "reps": 8,
+              "weightKg": 15
+            }
+          ]
+        },
+        {
+          "name": "Barbell Row",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 62.5
+            },
+            {
+              "reps": 10,
+              "weightKg": 62.5
+            },
+            {
+              "reps": 10,
+              "weightKg": 62.5
+            },
+            {
+              "reps": 10,
+              "weightKg": 62.5
+            }
+          ]
+        },
+        {
+          "name": "Seated Cable Row",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 55
+            },
+            {
+              "reps": 12,
+              "weightKg": 55
+            },
+            {
+              "reps": 12,
+              "weightKg": 55
+            }
+          ]
+        },
+        {
+          "name": "Face Pull",
+          "sets": [
+            {
+              "reps": 15,
+              "weightKg": 22.5
+            },
+            {
+              "reps": 15,
+              "weightKg": 22.5
+            },
+            {
+              "reps": 15,
+              "weightKg": 22.5
+            }
+          ]
+        },
+        {
+          "name": "Hammer Curl",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 14
+            },
+            {
+              "reps": 12,
+              "weightKg": 14
+            },
+            {
+              "reps": 12,
+              "weightKg": 14
+            }
+          ]
+        }
+      ],
+      "volumeKg": 6477
+    },
+    {
+      "id": "w-1129",
+      "date": "2026-11-29",
+      "title": "Leg Day · Volume",
+      "durationMin": 71,
+      "exercises": [
+        {
+          "name": "Back Squat",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 90
+            },
+            {
+              "reps": 10,
+              "weightKg": 90
+            },
+            {
+              "reps": 10,
+              "weightKg": 90
+            },
+            {
+              "reps": 10,
+              "weightKg": 90
+            }
+          ]
+        },
+        {
+          "name": "Walking Lunge",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 22
+            },
+            {
+              "reps": 12,
+              "weightKg": 22
+            },
+            {
+              "reps": 12,
+              "weightKg": 22
+            }
+          ]
+        },
+        {
+          "name": "Leg Curl",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 45
+            },
+            {
+              "reps": 12,
+              "weightKg": 45
+            },
+            {
+              "reps": 12,
+              "weightKg": 45
+            }
+          ]
+        },
+        {
+          "name": "Standing Calf Raise",
+          "sets": [
+            {
+              "reps": 15,
+              "weightKg": 57.5
+            },
+            {
+              "reps": 15,
+              "weightKg": 57.5
+            },
+            {
+              "reps": 15,
+              "weightKg": 57.5
+            },
+            {
+              "reps": 15,
+              "weightKg": 57.5
+            }
+          ]
+        }
+      ],
+      "volumeKg": 9462
+    },
+    {
+      "id": "w-1127",
+      "date": "2026-11-27",
+      "title": "Upper Body · Hypertrophy",
+      "durationMin": 66,
+      "exercises": [
+        {
+          "name": "Barbell Bench Press",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 80
+            },
+            {
+              "reps": 8,
+              "weightKg": 80
+            },
+            {
+              "reps": 8,
+              "weightKg": 80
+            },
+            {
+              "reps": 10,
+              "weightKg": 70
+            }
+          ]
+        },
+        {
+          "name": "Chest-Supported Row",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 50
+            },
+            {
+              "reps": 10,
+              "weightKg": 50
+            },
+            {
+              "reps": 10,
+              "weightKg": 50
+            }
+          ]
+        },
+        {
+          "name": "Overhead Press",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 50
+            },
+            {
+              "reps": 8,
+              "weightKg": 50
+            },
+            {
+              "reps": 8,
+              "weightKg": 50
+            }
+          ]
+        },
+        {
+          "name": "Lat Pulldown",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 65
+            },
+            {
+              "reps": 12,
+              "weightKg": 65
+            },
+            {
+              "reps": 12,
+              "weightKg": 65
+            }
+          ]
+        }
+      ],
+      "volumeKg": 7660
+    }
+  ],
+  "prs": [
+    {
+      "exercise": "Deadlift",
+      "weightKg": 150,
+      "reps": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "exercise": "Back Squat",
+      "weightKg": 120,
+      "reps": 5,
+      "date": "2026-12-04"
+    },
+    {
+      "exercise": "Barbell Bench Press",
+      "weightKg": 90,
+      "reps": 5,
+      "date": "2026-12-08"
+    },
+    {
+      "exercise": "Overhead Press",
+      "weightKg": 52.5,
+      "reps": 6,
+      "date": "2026-12-08"
+    },
+    {
+      "exercise": "Weighted Pull-Up",
+      "weightKg": 20,
+      "reps": 6,
+      "date": "2026-12-06"
+    }
+  ],
+  "trends": {
+    "weight": [
+      {
+        "date": "2026-11-10",
+        "value": 83.5
+      },
+      {
+        "date": "2026-11-11",
+        "value": 83.3
+      },
+      {
+        "date": "2026-11-12",
+        "value": 83.5
+      },
+      {
+        "date": "2026-11-13",
+        "value": 83.3
+      },
+      {
+        "date": "2026-11-14",
+        "value": 82.9
+      },
+      {
+        "date": "2026-11-15",
+        "value": 83
+      },
+      {
+        "date": "2026-11-16",
+        "value": 82.8
+      },
+      {
+        "date": "2026-11-17",
+        "value": 83
+      },
+      {
+        "date": "2026-11-18",
+        "value": 83
+      },
+      {
+        "date": "2026-11-19",
+        "value": 82.7
+      },
+      {
+        "date": "2026-11-20",
+        "value": 82.5
+      },
+      {
+        "date": "2026-11-21",
+        "value": 82.8
+      },
+      {
+        "date": "2026-11-22",
+        "value": 82.7
+      },
+      {
+        "date": "2026-11-23",
+        "value": 82.3
+      },
+      {
+        "date": "2026-11-24",
+        "value": 82.1
+      },
+      {
+        "date": "2026-11-25",
+        "value": 82.3
+      },
+      {
+        "date": "2026-11-26",
+        "value": 82.3
+      },
+      {
+        "date": "2026-11-27",
+        "value": 82.2
+      },
+      {
+        "date": "2026-11-28",
+        "value": 81.7
+      },
+      {
+        "date": "2026-11-29",
+        "value": 81.9
+      },
+      {
+        "date": "2026-11-30",
+        "value": 82.1
+      },
+      {
+        "date": "2026-12-01",
+        "value": 81.5
+      },
+      {
+        "date": "2026-12-02",
+        "value": 81.8
+      },
+      {
+        "date": "2026-12-03",
+        "value": 81.3
+      },
+      {
+        "date": "2026-12-04",
+        "value": 81.4
+      },
+      {
+        "date": "2026-12-05",
+        "value": 81.2
+      },
+      {
+        "date": "2026-12-06",
+        "value": 81.2
+      },
+      {
+        "date": "2026-12-07",
+        "value": 81.6
+      },
+      {
+        "date": "2026-12-08",
+        "value": 81.3
+      },
+      {
+        "date": "2026-12-09",
+        "value": 81.2
+      }
+    ],
+    "steps": [
+      {
+        "date": "2026-11-10",
+        "value": 6250
+      },
+      {
+        "date": "2026-11-11",
+        "value": 11900
+      },
+      {
+        "date": "2026-11-12",
+        "value": 8900
+      },
+      {
+        "date": "2026-11-13",
+        "value": 11600
+      },
+      {
+        "date": "2026-11-14",
+        "value": 7500
+      },
+      {
+        "date": "2026-11-15",
+        "value": 8600
+      },
+      {
+        "date": "2026-11-16",
+        "value": 5100
+      },
+      {
+        "date": "2026-11-17",
+        "value": 5250
+      },
+      {
+        "date": "2026-11-18",
+        "value": 9500
+      },
+      {
+        "date": "2026-11-19",
+        "value": 9800
+      },
+      {
+        "date": "2026-11-20",
+        "value": 6850
+      },
+      {
+        "date": "2026-11-21",
+        "value": 10200
+      },
+      {
+        "date": "2026-11-22",
+        "value": 6550
+      },
+      {
+        "date": "2026-11-23",
+        "value": 7350
+      },
+      {
+        "date": "2026-11-24",
+        "value": 11000
+      },
+      {
+        "date": "2026-11-25",
+        "value": 12000
+      },
+      {
+        "date": "2026-11-26",
+        "value": 9050
+      },
+      {
+        "date": "2026-11-27",
+        "value": 6500
+      },
+      {
+        "date": "2026-11-28",
+        "value": 7200
+      },
+      {
+        "date": "2026-11-29",
+        "value": 7250
+      },
+      {
+        "date": "2026-11-30",
+        "value": 5450
+      },
+      {
+        "date": "2026-12-01",
+        "value": 10350
+      },
+      {
+        "date": "2026-12-02",
+        "value": 10500
+      },
+      {
+        "date": "2026-12-03",
+        "value": 10600
+      },
+      {
+        "date": "2026-12-04",
+        "value": 12600
+      },
+      {
+        "date": "2026-12-05",
+        "value": 5550
+      },
+      {
+        "date": "2026-12-06",
+        "value": 12750
+      },
+      {
+        "date": "2026-12-07",
+        "value": 8400
+      },
+      {
+        "date": "2026-12-08",
+        "value": 12700
+      },
+      {
+        "date": "2026-12-09",
+        "value": 7412
+      }
+    ],
+    "sleep": [
+      {
+        "date": "2026-11-10",
+        "value": 6
+      },
+      {
+        "date": "2026-11-11",
+        "value": 5.7
+      },
+      {
+        "date": "2026-11-12",
+        "value": 6.6
+      },
+      {
+        "date": "2026-11-13",
+        "value": 7
+      },
+      {
+        "date": "2026-11-14",
+        "value": 7.3
+      },
+      {
+        "date": "2026-11-15",
+        "value": 8
+      },
+      {
+        "date": "2026-11-16",
+        "value": 5.9
+      },
+      {
+        "date": "2026-11-17",
+        "value": 7.6
+      },
+      {
+        "date": "2026-11-18",
+        "value": 8.1
+      },
+      {
+        "date": "2026-11-19",
+        "value": 6.4
+      },
+      {
+        "date": "2026-11-20",
+        "value": 7.5
+      },
+      {
+        "date": "2026-11-21",
+        "value": 6.2
+      },
+      {
+        "date": "2026-11-22",
+        "value": 7.1
+      },
+      {
+        "date": "2026-11-23",
+        "value": 7.8
+      },
+      {
+        "date": "2026-11-24",
+        "value": 6
+      },
+      {
+        "date": "2026-11-25",
+        "value": 8.3
+      },
+      {
+        "date": "2026-11-26",
+        "value": 7.2
+      },
+      {
+        "date": "2026-11-27",
+        "value": 8.1
+      },
+      {
+        "date": "2026-11-28",
+        "value": 6.8
+      },
+      {
+        "date": "2026-11-29",
+        "value": 7.2
+      },
+      {
+        "date": "2026-11-30",
+        "value": 6.6
+      },
+      {
+        "date": "2026-12-01",
+        "value": 7.3
+      },
+      {
+        "date": "2026-12-02",
+        "value": 6.5
+      },
+      {
+        "date": "2026-12-03",
+        "value": 7.6
+      },
+      {
+        "date": "2026-12-04",
+        "value": 6.5
+      },
+      {
+        "date": "2026-12-05",
+        "value": 6.9
+      },
+      {
+        "date": "2026-12-06",
+        "value": 7.9
+      },
+      {
+        "date": "2026-12-07",
+        "value": 7.5
+      },
+      {
+        "date": "2026-12-08",
+        "value": 8.3
+      },
+      {
+        "date": "2026-12-09",
+        "value": 6.6
+      }
+    ],
+    "restingHr": [
+      {
+        "date": "2026-11-10",
+        "value": 60
+      },
+      {
+        "date": "2026-11-11",
+        "value": 60
+      },
+      {
+        "date": "2026-11-12",
+        "value": 59
+      },
+      {
+        "date": "2026-11-13",
+        "value": 58
+      },
+      {
+        "date": "2026-11-14",
+        "value": 60
+      },
+      {
+        "date": "2026-11-15",
+        "value": 59
+      },
+      {
+        "date": "2026-11-16",
+        "value": 61
+      },
+      {
+        "date": "2026-11-17",
+        "value": 61
+      },
+      {
+        "date": "2026-11-18",
+        "value": 58
+      },
+      {
+        "date": "2026-11-19",
+        "value": 59
+      },
+      {
+        "date": "2026-11-20",
+        "value": 60
+      },
+      {
+        "date": "2026-11-21",
+        "value": 57
+      },
+      {
+        "date": "2026-11-22",
+        "value": 61
+      },
+      {
+        "date": "2026-11-23",
+        "value": 57
+      },
+      {
+        "date": "2026-11-24",
+        "value": 59
+      },
+      {
+        "date": "2026-11-25",
+        "value": 59
+      },
+      {
+        "date": "2026-11-26",
+        "value": 57
+      },
+      {
+        "date": "2026-11-27",
+        "value": 58
+      },
+      {
+        "date": "2026-11-28",
+        "value": 57
+      },
+      {
+        "date": "2026-11-29",
+        "value": 59
+      },
+      {
+        "date": "2026-11-30",
+        "value": 57
+      },
+      {
+        "date": "2026-12-01",
+        "value": 57
+      },
+      {
+        "date": "2026-12-02",
+        "value": 58
+      },
+      {
+        "date": "2026-12-03",
+        "value": 59
+      },
+      {
+        "date": "2026-12-04",
+        "value": 57
+      },
+      {
+        "date": "2026-12-05",
+        "value": 59
+      },
+      {
+        "date": "2026-12-06",
+        "value": 57
+      },
+      {
+        "date": "2026-12-07",
+        "value": 56
+      },
+      {
+        "date": "2026-12-08",
+        "value": 59
+      },
+      {
+        "date": "2026-12-09",
+        "value": 57
+      }
+    ],
+    "hrv": [
+      {
+        "date": "2026-11-10",
+        "value": 45
+      },
+      {
+        "date": "2026-11-11",
+        "value": 56
+      },
+      {
+        "date": "2026-11-12",
+        "value": 54
+      },
+      {
+        "date": "2026-11-13",
+        "value": 58
+      },
+      {
+        "date": "2026-11-14",
+        "value": 59
+      },
+      {
+        "date": "2026-11-15",
+        "value": 49
+      },
+      {
+        "date": "2026-11-16",
+        "value": 55
+      },
+      {
+        "date": "2026-11-17",
+        "value": 53
+      },
+      {
+        "date": "2026-11-18",
+        "value": 49
+      },
+      {
+        "date": "2026-11-19",
+        "value": 48
+      },
+      {
+        "date": "2026-11-20",
+        "value": 57
+      },
+      {
+        "date": "2026-11-21",
+        "value": 57
+      },
+      {
+        "date": "2026-11-22",
+        "value": 52
+      },
+      {
+        "date": "2026-11-23",
+        "value": 52
+      },
+      {
+        "date": "2026-11-24",
+        "value": 53
+      },
+      {
+        "date": "2026-11-25",
+        "value": 49
+      },
+      {
+        "date": "2026-11-26",
+        "value": 51
+      },
+      {
+        "date": "2026-11-27",
+        "value": 62
+      },
+      {
+        "date": "2026-11-28",
+        "value": 57
+      },
+      {
+        "date": "2026-11-29",
+        "value": 63
+      },
+      {
+        "date": "2026-11-30",
+        "value": 51
+      },
+      {
+        "date": "2026-12-01",
+        "value": 52
+      },
+      {
+        "date": "2026-12-02",
+        "value": 57
+      },
+      {
+        "date": "2026-12-03",
+        "value": 54
+      },
+      {
+        "date": "2026-12-04",
+        "value": 55
+      },
+      {
+        "date": "2026-12-05",
+        "value": 56
+      },
+      {
+        "date": "2026-12-06",
+        "value": 56
+      },
+      {
+        "date": "2026-12-07",
+        "value": 60
+      },
+      {
+        "date": "2026-12-08",
+        "value": 56
+      },
+      {
+        "date": "2026-12-09",
+        "value": 54
+      }
+    ],
+    "weeklyVolume": [
+      {
+        "week": "2026-10-19",
+        "volumeKg": 31850
+      },
+      {
+        "week": "2026-10-26",
+        "volumeKg": 34200
+      },
+      {
+        "week": "2026-11-02",
+        "volumeKg": 33100
+      },
+      {
+        "week": "2026-11-09",
+        "volumeKg": 36900
+      },
+      {
+        "week": "2026-11-16",
+        "volumeKg": 38450
+      },
+      {
+        "week": "2026-11-23",
+        "volumeKg": 31922
+      },
+      {
+        "week": "2026-11-30",
+        "volumeKg": 35172
+      },
+      {
+        "week": "2026-12-07",
+        "volumeKg": 6324
+      }
+    ]
+  },
+  "coach": {
+    "todayNote": "Solid day so far. Protein is on pace through lunch, but sleep was short at 6.6 h and HRV sits slightly below your weekly average. You still have about 30 g of protein to go, so make dinner a protein-forward meal, get outside for a 20-minute walk to close your steps, and aim to be in bed before 23:00.",
+    "weeklyReview": "Three heavy strength sessions landed this week with new PRs on deadlift, squat, bench and overhead press. Weight is down about 2.3 kg over 30 days, which is a sustainable pace of roughly 0.5 kg per week. Resting heart rate keeps drifting down and HRV is trending up, a good sign that recovery is keeping up with training. The weak spot is sleep consistency: several short nights. Fixing that is the highest-leverage change for next week.",
+    "nextWorkout": {
+      "title": "Leg Day · Strength",
+      "exercises": [
+        "Back Squat: 5 sets of 5 at 122.5 kg",
+        "Romanian Deadlift: 3 sets of 8 at 92.5 kg",
+        "Leg Press: 3 sets of 12 at 185 kg",
+        "Walking Lunge: 3 sets of 12 at 24 kg",
+        "Standing Calf Raise: 4 sets of 15 at 60 kg"
+      ]
+    },
+    "flags": [
+      "Sleep under 7 h on 3 of the last 7 nights",
+      "HRV is about 4% below your 7-day average today",
+      "About 29 g of protein still to hit today's target",
+      "Weekly training volume is up 10%. Watch for fatigue before adding more load"
+    ]
+  }
+}
