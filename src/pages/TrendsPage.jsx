@@ -9,18 +9,18 @@ export default function TrendsPage({ data }) {
   const nothing = !['weight', 'sleep', 'restingHr', 'hrv', 'steps'].some((k) => hasItems(t[k]));
 
   return (
-    <div className="space-y-4">
-      <div className="px-1">
-        <h1 className="font-display text-[28px] font-extrabold leading-tight tracking-tight">Trends</h1>
-        <p className="mt-1 text-sm text-muted dark:text-[#8d9a94]">Last 30 days</p>
-      </div>
+    <div className="dashboard-grid">
+      <header className="page-heading">
+        <h1>Trends</h1>
+        <p className="mt-1 text-sm text-muted">Last 30 days</p>
+      </header>
       {nothing && <p className="px-1 text-sm text-muted">No trend data yet.</p>}
       {hasItems(t.weight) && (
         <ChartCard
           title="Weight"
           icon={Scale}
           data={t.weight}
-          color="#16a34a"
+          color="var(--move)"
           unit="kg"
           digits={1}
           goodWhen="down"
@@ -33,19 +33,19 @@ export default function TrendsPage({ data }) {
         />
       )}
       {hasItems(t.sleep) && (
-        <ChartCard title="Sleep" icon={Moon} data={t.sleep} color="#8b5cf6" unit="h" digits={1} domain={[4, 10]} />
+        <ChartCard title="Sleep" icon={Moon} data={t.sleep} color="var(--sleep)" unit="h" digits={1} domain={[4, 10]} />
       )}
       {hasItems(t.restingHr) && (
-        <ChartCard title="Resting heart rate" icon={HeartPulse} data={t.restingHr} color="#ef4444" unit="bpm" goodWhen="down" />
+        <ChartCard title="Resting heart rate" icon={HeartPulse} data={t.restingHr} color="var(--heart)" unit="bpm" goodWhen="down" />
       )}
-      {hasItems(t.hrv) && <ChartCard title="HRV" icon={Droplets} data={t.hrv} color="#14b8a6" unit="ms" />}
+      {hasItems(t.hrv) && <ChartCard title="HRV" icon={Droplets} data={t.hrv} color="var(--move)" unit="ms" />}
       {hasItems(t.steps) && (
         <ChartCard
           title="Steps"
           icon={Footprints}
           data={t.steps}
           kind="bar"
-          color="#16a34a"
+          color="var(--move)"
           unit="steps"
           goal={isNum(today?.stepsGoal) ? today.stepsGoal : undefined}
           goalLabel="goal"

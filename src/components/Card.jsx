@@ -3,7 +3,7 @@ import React from 'react';
 export function Card({ className = '', children, as: Tag = 'section', ...rest }) {
   return (
     <Tag
-      className={`rounded-3xl bg-white/90 p-5 shadow-card backdrop-blur dark:bg-[#171d1b]/90 dark:shadow-card-dark ${className}`}
+      className={`dashboard-card ${className}`}
       {...rest}
     >
       {children}
@@ -13,12 +13,12 @@ export function Card({ className = '', children, as: Tag = 'section', ...rest })
 
 export function SectionTitle({ icon: Icon, children, aside }) {
   return (
-    <div className="mb-3 flex items-center justify-between gap-3">
-      <h2 className="flex items-center gap-2 font-display text-[15px] font-bold tracking-tight">
-        {Icon && <Icon className="h-4 w-4 text-muted dark:text-[#8d9a94]" strokeWidth={2.2} />}
+    <div className="section-title">
+      <h2 className="flex items-center gap-2 font-display text-[17px] font-bold tracking-tight">
+        {Icon && <Icon className="h-4 w-4 text-muted" strokeWidth={2.2} />}
         {children}
       </h2>
-      {aside && <span className="text-xs font-medium text-muted dark:text-[#8d9a94]">{aside}</span>}
+      {aside && <span className="text-xs font-medium text-muted">{aside}</span>}
     </div>
   );
 }
@@ -26,15 +26,15 @@ export function SectionTitle({ icon: Icon, children, aside }) {
 export function Stat({ label, value, unit, sub, tone, icon: Icon }) {
   return (
     <div className="min-w-0">
-      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted dark:text-[#8d9a94]">
+      <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted">
         {Icon && <Icon className="h-3.5 w-3.5" style={{ color: tone }} strokeWidth={2.4} />}
         {label}
       </div>
       <div className="mt-1 flex items-baseline gap-1">
         <span className="font-display text-2xl font-extrabold tabular-nums tracking-tight">{value}</span>
-        {unit && <span className="text-xs font-medium text-muted dark:text-[#8d9a94]">{unit}</span>}
+        {unit && <span className="text-xs font-medium text-muted">{unit}</span>}
       </div>
-      {sub && <div className="mt-0.5 text-xs text-muted dark:text-[#8d9a94]">{sub}</div>}
+      {sub && <div className="mt-0.5 text-xs text-muted">{sub}</div>}
     </div>
   );
 }

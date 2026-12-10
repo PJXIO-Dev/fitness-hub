@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { Activity, Moon, RefreshCw, Sun, WifiOff } from 'lucide-react';
 import BottomDock from './components/BottomDock.jsx';
 import { Card } from './components/Card.jsx';
 import TodayPage from './pages/TodayPage.jsx';
-import TrainingPage from './pages/TrainingPage.jsx';
 import NutritionPage from './pages/NutritionPage.jsx';
-import TrendsPage from './pages/TrendsPage.jsx';
 import CoachPage from './pages/CoachPage.jsx';
 import { fmtUpdated, loadFitness } from './lib/fitness.js';
+
+const TrainingPage = lazy(() => import('./pages/TrainingPage.jsx'));
+const TrendsPage = lazy(() => import('./pages/TrendsPage.jsx'));
 
 const PAGES = {
   today: TodayPage,
@@ -34,21 +34,21 @@ function LoadingState() {
       <div className="skeleton h-20 rounded-3xl bg-black/[0.06] dark:bg-white/[0.07]" />
       <div className="skeleton h-80 rounded-3xl bg-black/[0.06] dark:bg-white/[0.07]" />
       <div className="skeleton h-40 rounded-3xl bg-black/[0.06] dark:bg-white/[0.07]" />
-      <p className="text-center text-sm text-muted dark:text-[#8d9a94]">Loading your fitness data…</p>
+      <p className="text-center text-sm text-muted">Loading your fitness data…</p>
     </div>
   );
 }
 
 function ErrorState({ onRetry }) {
   return (
-    <Card className="mt-6 text-center">
+    <Card className="mt-6 text-center" role="alert">
       <WifiOff className="mx-auto h-8 w-8 text-muted" />
       <h2 className="mt-3 font-display text-lg font-bold">Couldn&apos;t load fitness data</h2>
-      <p className="mt-1 text-sm text-muted dark:text-[#8d9a94]">Check your connection and try again.</p>
+      <p className="mt-1 text-sm text-muted">Check your connection and try again.</p>
       <button
         type="button"
         onClick={onRetry}
-        className="mt-4 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white dark:bg-[#f2f6f3] dark:text-ink"
+        className="mt-4 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-surface"
       >
         Retry
       </button>
@@ -67,7 +67,7 @@ export default function App() {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#101715' : '#eef5f0');
+      ?.setAttribute('content', theme === 'dark' ? '#12151c' : '#f6f3ec');
     try {
       localStorage.setItem('fitness-hub-theme', theme);
     } catch {
@@ -89,69 +89,36 @@ export default function App() {
     return () => controller.abort();
   }, [reloadKey]);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [tab]);
-
   const Page = PAGES[tab];
 
-  return (
-    <div className="mx-auto min-h-screen w-full max-w-xl px-4 pb-32 pt-[max(1rem,env(safe-area-inset-top))] md:max-w-2xl">
-      <header className="mb-5 flex items-center justify-between py-2">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-move text-white shadow-card">
-            <Activity className="h-5 w-5" strokeWidth={2.6} />
-          </div>
-          <div className="leading-tight">
-            <div className="font-display text-[15px] font-extrabold tracking-tight">Fitness Hub</div>
-            {data?.lastUpdated && (
-              <div className="text-[11px] text-muted dark:text-[#8d9a94]">
-                Updated {fmtUpdated(data.lastUpdated)}
-              </div>
-            )}
-          </div>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setReloadKey((k) => k + 1)}
-            aria-label="Refresh data"
-            title="Refresh"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-muted shadow-card transition hover:text-ink dark:bg-[#171d1b]/90 dark:text-[#8d9a94] dark:shadow-card-dark dark:hover:text-white"
-          >
-            <RefreshCw className={`h-[17px] w-[17px] ${status === 'loading' ? 'animate-spin' : ''}`} />
-          </button>
-          <button
-            type="button"
-            onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            title="Toggle theme"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-muted shadow-card transition hover:text-ink dark:bg-[#171d1b]/90 dark:text-[#8d9a94] dark:shadow-card-dark dark:hover:text-white"
-          >
-            {theme === 'dark' ? <Sun className="h-[17px] w-[17px]" /> : <Moon className="h-[17px] w-[17px]" />}
-          </button>
-        </div>
-      </header>
+  function navigate(next) {
+    setTab(next);
+    window.scrollTo({ top: 0 });
+  }
 
-      <main>
-        {status === 'loading' && !data && <LoadingState />}
-        {status === 'error' && !data && <ErrorState onRetry={() => setReloadKey((k) => k + 1)} />}
-        {data && (
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={tab}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.18 }}
-            >
-              <Page data={data} />
-            </motion.div>
-          </AnimatePresence>
-        )}
-      </main>
-
-      <BottomDock activeTab={tab} onChangeTab={setTab} />
-    </div>
-  );
+  return <>
+    <header className="topbar"><div className="mast-inner">
+      <button className="brand" onClick={() => navigate('today')} aria-label="Fitness Hub home">
+        <span className="brand-mark"><Activity size={22} strokeWidth={2.4}/></span>
+        <span>Fitness Hub</span>
+      </button>
+      <BottomDock activeTab={tab} onChangeTab={navigate}/>
+      <div className="header-tools">
+        <button onClick={() => setReloadKey((k) => k + 1)} aria-label="Refresh data" title="Refresh data">
+          <RefreshCw size={17} className={status === 'loading' ? 'animate-spin' : ''}/>
+        </button>
+        <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
+          {theme === 'dark' ? <Sun size={18}/> : <Moon size={18}/>}
+        </button>
+      </div>
+    </div></header>
+    <main className="workspace">
+      {status === 'loading' && !data && <LoadingState/>}
+      {status === 'error' && !data && <ErrorState onRetry={() => setReloadKey((k) => k + 1)}/>}
+      {status === 'error' && data && <p className="refresh-error" role="alert">Refresh failed. Showing the last loaded data. <button onClick={() => setReloadKey((k) => k + 1)}>Retry</button></p>}
+      {data && <Suspense fallback={<LoadingState/>}><Page key={tab} data={data} onNavigate={navigate}/></Suspense>}
+      {data?.lastUpdated && <footer className="updated">Updated <time dateTime={data.lastUpdated}>{fmtUpdated(data.lastUpdated)}</time></footer>}
+    </main>
+  </>;
 }

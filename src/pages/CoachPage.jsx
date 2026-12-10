@@ -9,18 +9,18 @@ export default function CoachPage({ data }) {
   const hasNext = hasObj(next) && (next.title || hasItems(next.exercises));
 
   return (
-    <div className="space-y-4">
-      <div className="px-1">
-        <h1 className="font-display text-[28px] font-extrabold leading-tight tracking-tight">Coach</h1>
-        <p className="mt-1 text-sm text-muted dark:text-[#8d9a94]">Review, plan and watch-outs</p>
-      </div>
+    <div className="dashboard-grid">
+      <header className="page-heading">
+        <h1>Coach</h1>
+        <p className="mt-1 text-sm text-muted">Weekly review & workout plan</p>
+      </header>
 
       {hasItems(coach?.flags) && (
-        <Card className="!bg-amber-50/95 dark:!bg-amber-400/[0.08]">
+        <Card className="coach-flags">
           <SectionTitle icon={AlertTriangle}>Flags</SectionTitle>
           <ul className="space-y-2.5">
             {coach.flags.map((f) => (
-              <li key={f} className="flex gap-3 text-[14px] leading-snug">
+              <li key={f} className="flex gap-3 reading-text">
                 <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-500" />
                 {f}
               </li>
@@ -32,13 +32,13 @@ export default function CoachPage({ data }) {
       {coach?.weeklyReview && (
         <Card>
           <SectionTitle icon={ClipboardList}>Weekly review</SectionTitle>
-          <p className="text-[14.5px] leading-relaxed">{coach.weeklyReview}</p>
+          <p className="reading-text">{coach.weeklyReview}</p>
         </Card>
       )}
 
       {hasNext && (
         <Card>
-          <SectionTitle icon={CalendarCheck} aside="up next">
+          <SectionTitle icon={CalendarCheck}>
             Next workout
           </SectionTitle>
           {next.title && (
@@ -54,7 +54,7 @@ export default function CoachPage({ data }) {
                   key={e}
                   className="flex items-center gap-3 rounded-2xl bg-black/[0.03] px-3.5 py-3 text-sm dark:bg-white/[0.05]"
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint text-xs font-bold text-ink dark:bg-emerald-400/15 dark:text-emerald-200">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tint text-xs font-bold text-accent">
                     {i + 1}
                   </span>
                   {e}

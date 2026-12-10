@@ -18,7 +18,7 @@ function ChartTooltip({ active, payload, unit, digits, xKey }) {
   if (!active || !payload?.length) return null;
   const p = payload[0].payload;
   return (
-    <div className="rounded-xl bg-ink px-3 py-2 text-xs text-white shadow-lg dark:bg-[#eef3f0] dark:text-ink">
+    <div className="rounded-xl bg-ink px-3 py-2 text-xs text-surface shadow-lg">
       <div className="opacity-70">{fmtDay(p[xKey])}</div>
       <div className="font-display font-bold tabular-nums">
         {nf(payload[0].value, digits)} {unit}
@@ -57,7 +57,7 @@ export default function ChartCard({
 
   const common = {
     data,
-    margin: { top: 8, right: 4, left: -18, bottom: 0 },
+    margin: { top: 8, right: 4, left: -5, bottom: 0 },
   };
   const axes = (
     <>
@@ -65,7 +65,7 @@ export default function ChartCard({
       <XAxis
         dataKey={xKey}
         tickFormatter={(v) => fmtDay(v)}
-        tick={{ fill: 'currentColor', fontSize: 10.5, opacity: 0.55 }}
+        tick={{ fill: 'var(--muted)', fontSize: 11, opacity: 1 }}
         axisLine={false}
         tickLine={false}
         minTickGap={32}
@@ -73,10 +73,10 @@ export default function ChartCard({
       />
       <YAxis
         domain={domain || ['auto', 'auto']}
-        tick={{ fill: 'currentColor', fontSize: 10.5, opacity: 0.55 }}
+        tick={{ fill: 'var(--muted)', fontSize: 11, opacity: 1 }}
         axisLine={false}
         tickLine={false}
-        width={46}
+        width={45}
         tickFormatter={(v) => (Math.abs(v) >= 10000 ? `${nf(v / 1000)}k` : nf(v, digits))}
       />
       <Tooltip
@@ -99,7 +99,7 @@ export default function ChartCard({
     <Card>
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <h3 className="flex items-center gap-2 font-display text-[15px] font-bold tracking-tight">
+          <h3 className="flex items-center gap-2 font-display text-[17px] font-bold tracking-tight">
             {Icon && <Icon className="h-4 w-4" style={{ color }} strokeWidth={2.4} />}
             {title}
           </h3>
@@ -107,27 +107,27 @@ export default function ChartCard({
             <span className="font-display text-2xl font-extrabold tabular-nums tracking-tight">
               {nf(last, digits)}
             </span>
-            <span className="text-xs font-medium text-muted dark:text-[#8d9a94]">{unit}</span>
+            <span className="text-xs font-medium text-muted">{unit}</span>
             {latestLabel && (
-              <span className="ms-1 text-xs font-medium text-muted dark:text-[#8d9a94]">· {latestLabel}</span>
+              <span className="ms-1 text-xs font-medium text-muted">· {latestLabel}</span>
             )}
           </div>
         </div>
         {showDelta && delta != null && (
           <div className="text-end">
             <Delta value={delta} unit={` ${unit}`} goodWhen={goodWhen} digits={digits} />
-            <div className="text-[11px] text-muted dark:text-[#8d9a94]">
+            <div className="text-[11px] text-muted">
               since {fmtDay(data[0][xKey])}
             </div>
           </div>
         )}
       </div>
-      <div className="text-ink dark:text-white" style={{ height }}>
+      <div className="text-ink" style={{ height }}>
         <ResponsiveContainer width="100%" height="100%">
           {kind === 'bar' ? (
             <BarChart {...common}>
               {axes}
-              <Bar dataKey={yKey} fill={color} radius={[6, 6, 2, 2]} maxBarSize={22} />
+              <Bar isAnimationActive={false} dataKey={yKey} fill={color} radius={[6, 6, 2, 2]} maxBarSize={22} />
             </BarChart>
           ) : (
             <AreaChart {...common}>
@@ -139,6 +139,7 @@ export default function ChartCard({
               </defs>
               {axes}
               <Area
+                isAnimationActive={false}
                 type="monotone"
                 dataKey={yKey}
                 stroke={color}
