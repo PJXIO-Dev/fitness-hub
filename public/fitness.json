@@ -1,446 +1,357 @@
 {
-  "lastUpdated": "2026-12-09T18:40:00+03:00",
+  "lastUpdated": "2026-12-12T00:29:42+03:00",
   "profile": {
     "name": "Alex Morgan",
-    "goal": "Lean down while keeping strength",
-    "heightCm": 178,
-    "targetWeightKg": 78
+    "goal": null,
+    "heightCm": null,
+    "targetWeightKg": null
   },
   "today": {
-    "date": "2026-12-09",
-    "steps": 7412,
-    "stepsGoal": 10000,
-    "activeKcal": 486,
-    "restingHr": 57,
-    "hrv": 54,
-    "sleepHours": 6.6,
-    "sleepScore": 74,
-    "weightKg": 81.2,
-    "bodyFatPct": 16.4
+    "date": "2026-12-12",
+    "steps": null,
+    "stepsGoal": null,
+    "activeKcal": null,
+    "restingHr": null,
+    "hrv": null,
+    "sleepHours": null,
+    "sleepScore": null,
+    "weightKg": null,
+    "bodyFatPct": null
   },
   "targets": {
-    "kcal": 2450,
-    "proteinG": 180,
-    "carbsG": 250,
-    "fatG": 75
+    "kcal": null,
+    "proteinG": null,
+    "carbsG": null,
+    "fatG": null
   },
-  "meals": [
-    {
-      "id": "m-1",
-      "time": "07:45",
-      "name": "Oats, whey, banana & almond butter",
-      "kcal": 612,
-      "proteinG": 41,
-      "carbsG": 78,
-      "fatG": 14
-    },
-    {
-      "id": "m-2",
-      "time": "10:30",
-      "name": "Greek yogurt with berries & honey",
-      "kcal": 248,
-      "proteinG": 24,
-      "carbsG": 28,
-      "fatG": 4
-    },
-    {
-      "id": "m-3",
-      "time": "13:15",
-      "name": "Grilled chicken, rice & roasted vegetables",
-      "kcal": 684,
-      "proteinG": 56,
-      "carbsG": 74,
-      "fatG": 16
-    },
-    {
-      "id": "m-4",
-      "time": "16:40",
-      "name": "Protein shake & apple",
-      "kcal": 232,
-      "proteinG": 30,
-      "carbsG": 28,
-      "fatG": 2
-    }
-  ],
+  "meals": [],
   "macrosToday": {
-    "kcal": 1776,
-    "proteinG": 151,
-    "carbsG": 208,
-    "fatG": 36
+    "kcal": null,
+    "proteinG": null,
+    "carbsG": null,
+    "fatG": null
   },
   "workouts": [
     {
-      "id": "w-1208",
-      "date": "2026-12-08",
-      "title": "Push Day · Strength",
+      "id": "7f43dff9-0071-4b9e-bf32-63e7ada39314",
+      "date": "2026-12-10",
+      "title": "Shoulders - Tri & ABS M2",
+      "durationMin": 57,
+      "exercises": [
+        {
+          "name": "Single Arm Lateral Raise (Cable)",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 2.5
+            },
+            {
+              "reps": 8,
+              "weightKg": 5.5
+            },
+            {
+              "reps": 10,
+              "weightKg": 5.5
+            },
+            {
+              "reps": 10,
+              "weightKg": 5.5
+            }
+          ]
+        },
+        {
+          "name": "Upright Row (Barbell)",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 25
+            },
+            {
+              "reps": 10,
+              "weightKg": 25
+            },
+            {
+              "reps": 8,
+              "weightKg": 25
+            }
+          ]
+        },
+        {
+          "name": "Rear Delt Reverse Fly (Cable)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 5
+            },
+            {
+              "reps": 8,
+              "weightKg": 9
+            },
+            {
+              "reps": 12,
+              "weightKg": 9
+            }
+          ]
+        },
+        {
+          "name": "Triceps Kickback (Cable)",
+          "sets": [
+            {
+              "reps": 11,
+              "weightKg": 4.5
+            },
+            {
+              "reps": 12,
+              "weightKg": 4.5
+            }
+          ]
+        },
+        {
+          "name": "Triceps Pushdown",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 28
+            },
+            {
+              "reps": 9,
+              "weightKg": 28
+            }
+          ]
+        }
+      ],
+      "volumeKg": 1680
+    },
+    {
+      "id": "ad74eec7-d1f0-4f93-8f6c-7bed29c103c3",
+      "date": "2026-12-09",
+      "title": "Chest - Biceps & Shrug M2",
       "durationMin": 68,
       "exercises": [
         {
-          "name": "Barbell Bench Press",
+          "name": "Incline Bench Press (Dumbbell)",
           "sets": [
             {
-              "reps": 8,
-              "weightKg": 60
+              "reps": 10,
+              "weightKg": 20
             },
             {
-              "reps": 5,
-              "weightKg": 80
+              "reps": 4,
+              "weightKg": 50
             },
             {
-              "reps": 5,
-              "weightKg": 87.5
-            },
-            {
-              "reps": 5,
-              "weightKg": 90
+              "reps": 10,
+              "weightKg": 20
             },
             {
               "reps": 8,
-              "weightKg": 77.5
+              "weightKg": 20
             }
           ]
         },
         {
-          "name": "Overhead Press",
+          "name": "Chest Press (Machine)",
           "sets": [
             {
-              "reps": 8,
-              "weightKg": 47.5
+              "reps": 12,
+              "weightKg": 35
             },
             {
-              "reps": 6,
-              "weightKg": 52.5
-            },
-            {
-              "reps": 6,
-              "weightKg": 52.5
-            },
-            {
-              "reps": 8,
+              "reps": 10,
               "weightKg": 45
             }
           ]
         },
         {
-          "name": "Incline Dumbbell Press",
+          "name": "Chest Fly (Machine)",
           "sets": [
             {
-              "reps": 10,
-              "weightKg": 30
+              "reps": 12,
+              "weightKg": 45
             },
             {
               "reps": 10,
-              "weightKg": 30
+              "weightKg": 50
+            },
+            {
+              "reps": 10,
+              "weightKg": 55
+            }
+          ]
+        },
+        {
+          "name": "Preacher Curl (Machine)",
+          "sets": [
+            {
+              "reps": 4,
+              "weightKg": 32
             },
             {
               "reps": 8,
-              "weightKg": 32
+              "weightKg": 27.5
+            },
+            {
+              "reps": 5,
+              "weightKg": 23
             }
           ]
         },
         {
-          "name": "Cable Lateral Raise",
-          "sets": [
-            {
-              "reps": 15,
-              "weightKg": 10
-            },
-            {
-              "reps": 15,
-              "weightKg": 10
-            },
-            {
-              "reps": 15,
-              "weightKg": 10
-            }
-          ]
-        },
-        {
-          "name": "Triceps Pushdown",
+          "name": "Preacher Curl (Dumbbell)",
           "sets": [
             {
               "reps": 12,
-              "weightKg": 35
+              "weightKg": 7.5
             },
             {
               "reps": 12,
-              "weightKg": 35
+              "weightKg": 10
             },
             {
               "reps": 12,
-              "weightKg": 35
+              "weightKg": 10
             }
           ]
         }
       ],
-      "volumeKg": 6324
+      "volumeKg": 3813
     },
     {
-      "id": "w-1206",
-      "date": "2026-12-06",
-      "title": "Pull Day · Strength",
+      "id": "22afde78-8f1c-407d-a63e-210ae99d0d08",
+      "date": "2026-12-07",
+      "title": "Quads - Calvs & ABS M2",
       "durationMin": 74,
       "exercises": [
         {
-          "name": "Deadlift",
+          "name": "Standing Calf Raise (Machine)",
           "sets": [
             {
-              "reps": 5,
-              "weightKg": 100
+              "reps": 10,
+              "weightKg": 55
             },
             {
-              "reps": 3,
-              "weightKg": 130
+              "reps": 10,
+              "weightKg": 135
             },
             {
-              "reps": 3,
-              "weightKg": 150
+              "reps": 10,
+              "weightKg": 135
             },
             {
-              "reps": 3,
-              "weightKg": 150
-            },
-            {
-              "reps": 6,
-              "weightKg": 110
+              "reps": 8,
+              "weightKg": 7
             }
           ]
         },
         {
-          "name": "Weighted Pull-Up",
+          "name": "Walking Lunge (Dumbbell)",
           "sets": [
             {
-              "reps": 6,
+              "reps": null,
               "weightKg": 20
             },
             {
-              "reps": 6,
-              "weightKg": 20
-            },
-            {
-              "reps": 6,
+              "reps": null,
               "weightKg": 20
             }
           ]
         },
         {
-          "name": "Barbell Row",
+          "name": "Seated Calf Raise",
           "sets": [
             {
-              "reps": 8,
-              "weightKg": 70
+              "reps": 12,
+              "weightKg": 30
             },
             {
-              "reps": 8,
-              "weightKg": 70
-            },
-            {
-              "reps": 8,
-              "weightKg": 70
+              "reps": 12,
+              "weightKg": 40
             }
           ]
         },
         {
-          "name": "Face Pull",
+          "name": "Calf Press (Machine)",
           "sets": [
             {
-              "reps": 15,
-              "weightKg": 25
-            },
-            {
-              "reps": 15,
-              "weightKg": 25
-            },
-            {
-              "reps": 15,
-              "weightKg": 25
-            }
-          ]
-        },
-        {
-          "name": "Dumbbell Curl",
-          "sets": [
-            {
-              "reps": 12,
-              "weightKg": 14
-            },
-            {
-              "reps": 12,
-              "weightKg": 14
-            },
-            {
-              "reps": 12,
-              "weightKg": 14
-            }
-          ]
-        }
-      ],
-      "volumeKg": 6119
-    },
-    {
-      "id": "w-1204",
-      "date": "2026-12-04",
-      "title": "Leg Day · Strength",
-      "durationMin": 82,
-      "exercises": [
-        {
-          "name": "Back Squat",
-          "sets": [
-            {
-              "reps": 8,
-              "weightKg": 80
-            },
-            {
-              "reps": 5,
-              "weightKg": 100
-            },
-            {
-              "reps": 5,
-              "weightKg": 115
-            },
-            {
-              "reps": 5,
+              "reps": 6,
               "weightKg": 120
             },
             {
-              "reps": 8,
-              "weightKg": 100
+              "reps": 5,
+              "weightKg": 140
             }
           ]
         },
         {
-          "name": "Romanian Deadlift",
-          "sets": [
-            {
-              "reps": 8,
-              "weightKg": 90
-            },
-            {
-              "reps": 8,
-              "weightKg": 90
-            },
-            {
-              "reps": 8,
-              "weightKg": 90
-            }
-          ]
-        },
-        {
-          "name": "Leg Press",
+          "name": "Leg Press (Machine)",
           "sets": [
             {
               "reps": 12,
-              "weightKg": 180
+              "weightKg": 120
             },
             {
               "reps": 12,
-              "weightKg": 180
+              "weightKg": 140
             },
             {
-              "reps": 12,
-              "weightKg": 180
-            }
-          ]
-        },
-        {
-          "name": "Standing Calf Raise",
-          "sets": [
-            {
-              "reps": 15,
-              "weightKg": 60
-            },
-            {
-              "reps": 15,
-              "weightKg": 60
-            },
-            {
-              "reps": 15,
-              "weightKg": 60
-            },
-            {
-              "reps": 15,
-              "weightKg": 60
+              "reps": 8,
+              "weightKg": 140
             }
           ]
         }
       ],
-      "volumeKg": 15355
+      "volumeKg": 9256
     },
     {
-      "id": "w-1202",
-      "date": "2026-12-02",
-      "title": "Push Day · Volume",
-      "durationMin": 61,
+      "id": "d9d53d3c-a93a-4cfe-ac05-828f46fb731a",
+      "date": "2026-12-06",
+      "title": "Shoulders - Tri & ABS M2",
+      "durationMin": 51,
       "exercises": [
         {
-          "name": "Barbell Bench Press",
+          "name": "Single Arm Lateral Raise (Cable)",
           "sets": [
             {
               "reps": 10,
-              "weightKg": 70
+              "weightKg": 2.5
+            },
+            {
+              "reps": 12,
+              "weightKg": 3.75
             },
             {
               "reps": 10,
-              "weightKg": 70
-            },
-            {
-              "reps": 10,
-              "weightKg": 70
-            },
-            {
-              "reps": 10,
-              "weightKg": 70
+              "weightKg": 5.5
             }
           ]
         },
         {
-          "name": "Overhead Press",
+          "name": "Lateral Raise (Dumbbell)",
           "sets": [
             {
-              "reps": 10,
-              "weightKg": 42.5
+              "reps": 12,
+              "weightKg": 12
             },
             {
-              "reps": 10,
-              "weightKg": 42.5
+              "reps": 9,
+              "weightKg": 16
             },
             {
-              "reps": 10,
-              "weightKg": 42.5
+              "reps": 8,
+              "weightKg": 16
             }
           ]
         },
         {
-          "name": "Incline Dumbbell Press",
+          "name": "Upright Row (Barbell)",
           "sets": [
             {
-              "reps": 12,
-              "weightKg": 28
+              "reps": 8,
+              "weightKg": 25
             },
             {
-              "reps": 12,
-              "weightKg": 28
-            },
-            {
-              "reps": 12,
-              "weightKg": 28
-            }
-          ]
-        },
-        {
-          "name": "Cable Fly",
-          "sets": [
-            {
-              "reps": 15,
-              "weightKg": 15
-            },
-            {
-              "reps": 15,
-              "weightKg": 15
-            },
-            {
-              "reps": 15,
-              "weightKg": 15
+              "reps": 10,
+              "weightKg": 25
             }
           ]
         },
@@ -448,987 +359,680 @@
           "name": "Triceps Pushdown",
           "sets": [
             {
-              "reps": 15,
-              "weightKg": 32.5
+              "reps": 10,
+              "weightKg": 28
             },
             {
-              "reps": 15,
-              "weightKg": 32.5
-            },
-            {
-              "reps": 15,
-              "weightKg": 32.5
+              "reps": 9,
+              "weightKg": 28
             }
           ]
         }
       ],
-      "volumeKg": 7221
+      "volumeKg": 1498
     },
     {
-      "id": "w-1201",
-      "date": "2026-12-01",
-      "title": "Pull Day · Volume",
-      "durationMin": 63,
+      "id": "9d5d35fa-1a97-40a2-9bec-719dd75718ab",
+      "date": "2026-12-05",
+      "title": "Back & Hamstring M2",
+      "durationMin": 110,
       "exercises": [
         {
-          "name": "Weighted Pull-Up",
+          "name": "Lat Pulldown (Cable)",
           "sets": [
             {
               "reps": 8,
-              "weightKg": 15
+              "weightKg": 39
+            },
+            {
+              "reps": 9,
+              "weightKg": 61
             },
             {
               "reps": 8,
-              "weightKg": 15
+              "weightKg": 61
             },
             {
-              "reps": 8,
-              "weightKg": 15
-            },
-            {
-              "reps": 8,
-              "weightKg": 15
+              "reps": 5,
+              "weightKg": 61
             }
           ]
         },
         {
-          "name": "Barbell Row",
+          "name": "Bent Over Row (Barbell)",
           "sets": [
             {
-              "reps": 10,
-              "weightKg": 62.5
+              "reps": 8,
+              "weightKg": 20
             },
             {
-              "reps": 10,
-              "weightKg": 62.5
+              "reps": 9,
+              "weightKg": 40
             },
             {
-              "reps": 10,
-              "weightKg": 62.5
+              "reps": 9,
+              "weightKg": 40
             },
             {
-              "reps": 10,
-              "weightKg": 62.5
+              "reps": 6,
+              "weightKg": 40
+            },
+            {
+              "reps": 12,
+              "weightKg": 30
             }
           ]
         },
         {
-          "name": "Seated Cable Row",
+          "name": "Back pulldown close grip (Cable)",
+          "sets": [
+            {
+              "reps": 9,
+              "weightKg": 54
+            },
+            {
+              "reps": 8,
+              "weightKg": 54
+            },
+            {
+              "reps": 7,
+              "weightKg": 54
+            }
+          ]
+        },
+        {
+          "name": "Seated Cable Row - V Grip (Cable)",
           "sets": [
             {
               "reps": 12,
               "weightKg": 55
             },
             {
-              "reps": 12,
-              "weightKg": 55
+              "reps": 10,
+              "weightKg": 65
             },
             {
-              "reps": 12,
-              "weightKg": 55
+              "reps": 7,
+              "weightKg": 65
             }
           ]
         },
         {
-          "name": "Face Pull",
+          "name": "Straight Arm Lat Pulldown (Cable)",
           "sets": [
             {
-              "reps": 15,
-              "weightKg": 22.5
+              "reps": 10,
+              "weightKg": 24
             },
             {
-              "reps": 15,
-              "weightKg": 22.5
+              "reps": 10,
+              "weightKg": 24
             },
             {
-              "reps": 15,
-              "weightKg": 22.5
+              "reps": 10,
+              "weightKg": 24
             }
           ]
         },
         {
-          "name": "Hammer Curl",
+          "name": "Lying Leg Curl (Machine)",
           "sets": [
             {
               "reps": 12,
-              "weightKg": 14
+              "weightKg": 20
             },
             {
-              "reps": 12,
-              "weightKg": 14
+              "reps": 7,
+              "weightKg": 50
             },
             {
-              "reps": 12,
-              "weightKg": 14
+              "reps": 8,
+              "weightKg": 50
+            },
+            {
+              "reps": 6,
+              "weightKg": 50
             }
           ]
         }
       ],
-      "volumeKg": 6477
+      "volumeKg": 7493
     },
     {
-      "id": "w-1129",
-      "date": "2026-11-29",
-      "title": "Leg Day · Volume",
-      "durationMin": 71,
+      "id": "90b2883a-9355-4477-a2d5-5f3b5d88af40",
+      "date": "2026-12-03",
+      "title": "Chest - Biceps & Shrug M2",
+      "durationMin": 84,
       "exercises": [
         {
-          "name": "Back Squat",
+          "name": "Incline Bench Press (Dumbbell)",
           "sets": [
             {
-              "reps": 10,
-              "weightKg": 90
+              "reps": 8,
+              "weightKg": 30
+            },
+            {
+              "reps": 7,
+              "weightKg": 50
+            },
+            {
+              "reps": 7,
+              "weightKg": 50
             },
             {
               "reps": 10,
-              "weightKg": 90
-            },
-            {
-              "reps": 10,
-              "weightKg": 90
-            },
-            {
-              "reps": 10,
-              "weightKg": 90
-            }
-          ]
-        },
-        {
-          "name": "Walking Lunge",
-          "sets": [
-            {
-              "reps": 12,
-              "weightKg": 22
-            },
-            {
-              "reps": 12,
-              "weightKg": 22
-            },
-            {
-              "reps": 12,
-              "weightKg": 22
-            }
-          ]
-        },
-        {
-          "name": "Leg Curl",
-          "sets": [
-            {
-              "reps": 12,
-              "weightKg": 45
-            },
-            {
-              "reps": 12,
-              "weightKg": 45
-            },
-            {
-              "reps": 12,
               "weightKg": 45
             }
           ]
         },
         {
-          "name": "Standing Calf Raise",
+          "name": "Decline Bench Press (Machine)",
           "sets": [
             {
-              "reps": 15,
-              "weightKg": 57.5
+              "reps": 9,
+              "weightKg": 60
             },
             {
-              "reps": 15,
-              "weightKg": 57.5
-            },
-            {
-              "reps": 15,
-              "weightKg": 57.5
-            },
-            {
-              "reps": 15,
-              "weightKg": 57.5
-            }
-          ]
-        }
-      ],
-      "volumeKg": 9462
-    },
-    {
-      "id": "w-1127",
-      "date": "2026-11-27",
-      "title": "Upper Body · Hypertrophy",
-      "durationMin": 66,
-      "exercises": [
-        {
-          "name": "Barbell Bench Press",
-          "sets": [
-            {
-              "reps": 8,
-              "weightKg": 80
-            },
-            {
-              "reps": 8,
-              "weightKg": 80
-            },
-            {
-              "reps": 8,
-              "weightKg": 80
-            },
-            {
-              "reps": 10,
+              "reps": 6,
               "weightKg": 70
             }
           ]
         },
         {
-          "name": "Chest-Supported Row",
+          "name": "Chest Press (Machine)",
           "sets": [
             {
-              "reps": 10,
-              "weightKg": 50
+              "reps": 8,
+              "weightKg": 35
             },
             {
               "reps": 10,
-              "weightKg": 50
-            },
-            {
-              "reps": 10,
-              "weightKg": 50
+              "weightKg": 35
             }
           ]
         },
         {
-          "name": "Overhead Press",
+          "name": "Chest Fly (Machine)",
           "sets": [
             {
-              "reps": 8,
-              "weightKg": 50
+              "reps": 7,
+              "weightKg": 65
             },
             {
-              "reps": 8,
-              "weightKg": 50
-            },
-            {
-              "reps": 8,
-              "weightKg": 50
+              "reps": 6,
+              "weightKg": 65
             }
           ]
         },
         {
-          "name": "Lat Pulldown",
+          "name": "Low Cable Fly Crossovers",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 17
+            },
+            {
+              "reps": 6,
+              "weightKg": 17
+            }
+          ]
+        },
+        {
+          "name": "Bicep Curl (Dumbbell)",
+          "sets": [
+            {
+              "reps": 6,
+              "weightKg": 30
+            },
+            {
+              "reps": 5,
+              "weightKg": 30
+            }
+          ]
+        },
+        {
+          "name": "Shrug (Barbell)",
           "sets": [
             {
               "reps": 12,
-              "weightKg": 65
+              "weightKg": 50
             },
             {
-              "reps": 12,
-              "weightKg": 65
-            },
-            {
-              "reps": 12,
-              "weightKg": 65
+              "reps": 7,
+              "weightKg": 70
             }
           ]
         }
       ],
-      "volumeKg": 7660
+      "volumeKg": 5243
+    },
+    {
+      "id": "6a3e4805-6282-4dca-ade5-8e5096e97f24",
+      "date": "2026-12-02",
+      "title": "Back & Hamstring M2",
+      "durationMin": 88,
+      "exercises": [
+        {
+          "name": "Lat Pulldown (Cable)",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 39
+            },
+            {
+              "reps": 9,
+              "weightKg": 61
+            },
+            {
+              "reps": 8,
+              "weightKg": 61
+            },
+            {
+              "reps": 10,
+              "weightKg": 52
+            }
+          ]
+        },
+        {
+          "name": "Bent Over Row (Barbell)",
+          "sets": [
+            {
+              "reps": 9,
+              "weightKg": 40
+            },
+            {
+              "reps": 7,
+              "weightKg": 40
+            },
+            {
+              "reps": 11,
+              "weightKg": 35
+            }
+          ]
+        },
+        {
+          "name": "Seated Cable Row - Bar Grip",
+          "sets": [
+            {
+              "reps": 11,
+              "weightKg": 55
+            },
+            {
+              "reps": 8,
+              "weightKg": 55
+            }
+          ]
+        },
+        {
+          "name": "Back pulldown close grip (Cable)",
+          "sets": [
+            {
+              "reps": 9,
+              "weightKg": 45
+            }
+          ]
+        },
+        {
+          "name": "Seated Cable Row - V Grip (Cable)",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 65
+            },
+            {
+              "reps": 8,
+              "weightKg": 65
+            }
+          ]
+        },
+        {
+          "name": "Straight Arm Lat Pulldown (Cable)",
+          "sets": [
+            {
+              "reps": 11,
+              "weightKg": 25
+            },
+            {
+              "reps": 7,
+              "weightKg": 25
+            }
+          ]
+        },
+        {
+          "name": "Lying Leg Curl (Machine)",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 20
+            },
+            {
+              "reps": 10,
+              "weightKg": 50
+            },
+            {
+              "reps": 10,
+              "weightKg": 50
+            }
+          ]
+        }
+      ],
+      "volumeKg": 6652
+    },
+    {
+      "id": "b2043445-03f2-475e-8ce2-1b5fb0113388",
+      "date": "2026-11-30",
+      "title": "Shoulders - Tri & ABS M2",
+      "durationMin": 95,
+      "exercises": [
+        {
+          "name": "Single Arm Lateral Raise (Cable)",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 2.5
+            },
+            {
+              "reps": 10,
+              "weightKg": 3.75
+            },
+            {
+              "reps": 12,
+              "weightKg": 3.75
+            }
+          ]
+        },
+        {
+          "name": "Lateral Raise (Dumbbell)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 12
+            },
+            {
+              "reps": 9,
+              "weightKg": 16
+            }
+          ]
+        },
+        {
+          "name": "Upright Row (Barbell)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 20
+            },
+            {
+              "reps": 9,
+              "weightKg": 25
+            },
+            {
+              "reps": 8,
+              "weightKg": 25
+            }
+          ]
+        },
+        {
+          "name": "Shoulder Press (Dumbbell)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 15
+            },
+            {
+              "reps": 10,
+              "weightKg": 15
+            }
+          ]
+        },
+        {
+          "name": "Rear Delt Reverse Fly (Cable)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 5
+            }
+          ]
+        },
+        {
+          "name": "Chest Dip (Assisted)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 13.6
+            },
+            {
+              "reps": 11,
+              "weightKg": 13.6
+            }
+          ]
+        },
+        {
+          "name": "Triceps Kickback (Cable)",
+          "sets": [
+            {
+              "reps": 11,
+              "weightKg": 4.5
+            },
+            {
+              "reps": 12,
+              "weightKg": 4.5
+            },
+            {
+              "reps": 12,
+              "weightKg": 4.5
+            }
+          ]
+        },
+        {
+          "name": "Triceps Pushdown",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 20.3
+            },
+            {
+              "reps": 12,
+              "weightKg": 22.5
+            },
+            {
+              "reps": 12,
+              "weightKg": 22.5
+            }
+          ]
+        }
+      ],
+      "volumeKg": 2679
+    },
+    {
+      "id": "3fab6e7c-032e-4963-865d-4138eef14e92",
+      "date": "2026-11-29",
+      "title": "Quads - Calvs & ABS M2",
+      "durationMin": 70,
+      "exercises": [
+        {
+          "name": "Standing Calf Raise (Machine)",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 45
+            },
+            {
+              "reps": 12,
+              "weightKg": 125
+            },
+            {
+              "reps": 10,
+              "weightKg": 125
+            },
+            {
+              "reps": 8,
+              "weightKg": 135
+            }
+          ]
+        },
+        {
+          "name": "Walking Lunge (Dumbbell)",
+          "sets": [
+            {
+              "reps": null,
+              "weightKg": 20
+            },
+            {
+              "reps": null,
+              "weightKg": 20
+            },
+            {
+              "reps": null,
+              "weightKg": 20
+            }
+          ]
+        },
+        {
+          "name": "Seated Calf Raise",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 30
+            },
+            {
+              "reps": 12,
+              "weightKg": 50
+            },
+            {
+              "reps": 10,
+              "weightKg": 40
+            }
+          ]
+        },
+        {
+          "name": "Leg Extension (Machine)",
+          "sets": [
+            {
+              "reps": 6,
+              "weightKg": 95
+            },
+            {
+              "reps": 7,
+              "weightKg": 87.5
+            }
+          ]
+        }
+      ],
+      "volumeKg": 6372
     }
   ],
   "prs": [
     {
-      "exercise": "Deadlift",
-      "weightKg": 150,
-      "reps": 3,
-      "date": "2026-12-06"
+      "exercise": "Leg Press (Machine)",
+      "weightKg": 160.0,
+      "reps": 12,
+      "date": "2026-11-23"
     },
     {
-      "exercise": "Back Squat",
-      "weightKg": 120,
-      "reps": 5,
-      "date": "2026-12-04"
+      "exercise": "Hip Thrust (Smith Machine)",
+      "weightKg": 90.0,
+      "reps": 11,
+      "date": "2026-09-23"
     },
     {
-      "exercise": "Barbell Bench Press",
-      "weightKg": 90,
-      "reps": 5,
-      "date": "2026-12-08"
+      "exercise": "Deadlift (Trap bar)",
+      "weightKg": 90.0,
+      "reps": 9,
+      "date": "2026-10-25"
     },
     {
-      "exercise": "Overhead Press",
-      "weightKg": 52.5,
-      "reps": 6,
-      "date": "2026-12-08"
+      "exercise": "Deadlift (Barbell)",
+      "weightKg": 70.0,
+      "reps": 9,
+      "date": "2026-07-18"
     },
     {
-      "exercise": "Weighted Pull-Up",
-      "weightKg": 20,
-      "reps": 6,
-      "date": "2026-12-06"
+      "exercise": "Lat Pulldown (Cable)",
+      "weightKg": 61.0,
+      "reps": 10,
+      "date": "2026-11-05"
+    },
+    {
+      "exercise": "Incline Bench Press (Dumbbell)",
+      "weightKg": 50.0,
+      "reps": 10,
+      "date": "2026-09-29"
+    },
+    {
+      "exercise": "Bench Press (Dumbbell)",
+      "weightKg": 50.0,
+      "reps": 9,
+      "date": "2026-04-10"
+    },
+    {
+      "exercise": "Bent Over Row (Barbell)",
+      "weightKg": 45.0,
+      "reps": 12,
+      "date": "2025-12-21"
     }
   ],
   "trends": {
-    "weight": [
-      {
-        "date": "2026-11-10",
-        "value": 83.5
-      },
-      {
-        "date": "2026-11-11",
-        "value": 83.3
-      },
-      {
-        "date": "2026-11-12",
-        "value": 83.5
-      },
-      {
-        "date": "2026-11-13",
-        "value": 83.3
-      },
-      {
-        "date": "2026-11-14",
-        "value": 82.9
-      },
-      {
-        "date": "2026-11-15",
-        "value": 83
-      },
-      {
-        "date": "2026-11-16",
-        "value": 82.8
-      },
-      {
-        "date": "2026-11-17",
-        "value": 83
-      },
-      {
-        "date": "2026-11-18",
-        "value": 83
-      },
-      {
-        "date": "2026-11-19",
-        "value": 82.7
-      },
-      {
-        "date": "2026-11-20",
-        "value": 82.5
-      },
-      {
-        "date": "2026-11-21",
-        "value": 82.8
-      },
-      {
-        "date": "2026-11-22",
-        "value": 82.7
-      },
-      {
-        "date": "2026-11-23",
-        "value": 82.3
-      },
-      {
-        "date": "2026-11-24",
-        "value": 82.1
-      },
-      {
-        "date": "2026-11-25",
-        "value": 82.3
-      },
-      {
-        "date": "2026-11-26",
-        "value": 82.3
-      },
-      {
-        "date": "2026-11-27",
-        "value": 82.2
-      },
-      {
-        "date": "2026-11-28",
-        "value": 81.7
-      },
-      {
-        "date": "2026-11-29",
-        "value": 81.9
-      },
-      {
-        "date": "2026-11-30",
-        "value": 82.1
-      },
-      {
-        "date": "2026-12-01",
-        "value": 81.5
-      },
-      {
-        "date": "2026-12-02",
-        "value": 81.8
-      },
-      {
-        "date": "2026-12-03",
-        "value": 81.3
-      },
-      {
-        "date": "2026-12-04",
-        "value": 81.4
-      },
-      {
-        "date": "2026-12-05",
-        "value": 81.2
-      },
-      {
-        "date": "2026-12-06",
-        "value": 81.2
-      },
-      {
-        "date": "2026-12-07",
-        "value": 81.6
-      },
-      {
-        "date": "2026-12-08",
-        "value": 81.3
-      },
-      {
-        "date": "2026-12-09",
-        "value": 81.2
-      }
-    ],
-    "steps": [
-      {
-        "date": "2026-11-10",
-        "value": 6250
-      },
-      {
-        "date": "2026-11-11",
-        "value": 11900
-      },
-      {
-        "date": "2026-11-12",
-        "value": 8900
-      },
-      {
-        "date": "2026-11-13",
-        "value": 11600
-      },
-      {
-        "date": "2026-11-14",
-        "value": 7500
-      },
-      {
-        "date": "2026-11-15",
-        "value": 8600
-      },
-      {
-        "date": "2026-11-16",
-        "value": 5100
-      },
-      {
-        "date": "2026-11-17",
-        "value": 5250
-      },
-      {
-        "date": "2026-11-18",
-        "value": 9500
-      },
-      {
-        "date": "2026-11-19",
-        "value": 9800
-      },
-      {
-        "date": "2026-11-20",
-        "value": 6850
-      },
-      {
-        "date": "2026-11-21",
-        "value": 10200
-      },
-      {
-        "date": "2026-11-22",
-        "value": 6550
-      },
-      {
-        "date": "2026-11-23",
-        "value": 7350
-      },
-      {
-        "date": "2026-11-24",
-        "value": 11000
-      },
-      {
-        "date": "2026-11-25",
-        "value": 12000
-      },
-      {
-        "date": "2026-11-26",
-        "value": 9050
-      },
-      {
-        "date": "2026-11-27",
-        "value": 6500
-      },
-      {
-        "date": "2026-11-28",
-        "value": 7200
-      },
-      {
-        "date": "2026-11-29",
-        "value": 7250
-      },
-      {
-        "date": "2026-11-30",
-        "value": 5450
-      },
-      {
-        "date": "2026-12-01",
-        "value": 10350
-      },
-      {
-        "date": "2026-12-02",
-        "value": 10500
-      },
-      {
-        "date": "2026-12-03",
-        "value": 10600
-      },
-      {
-        "date": "2026-12-04",
-        "value": 12600
-      },
-      {
-        "date": "2026-12-05",
-        "value": 5550
-      },
-      {
-        "date": "2026-12-06",
-        "value": 12750
-      },
-      {
-        "date": "2026-12-07",
-        "value": 8400
-      },
-      {
-        "date": "2026-12-08",
-        "value": 12700
-      },
-      {
-        "date": "2026-12-09",
-        "value": 7412
-      }
-    ],
-    "sleep": [
-      {
-        "date": "2026-11-10",
-        "value": 6
-      },
-      {
-        "date": "2026-11-11",
-        "value": 5.7
-      },
-      {
-        "date": "2026-11-12",
-        "value": 6.6
-      },
-      {
-        "date": "2026-11-13",
-        "value": 7
-      },
-      {
-        "date": "2026-11-14",
-        "value": 7.3
-      },
-      {
-        "date": "2026-11-15",
-        "value": 8
-      },
-      {
-        "date": "2026-11-16",
-        "value": 5.9
-      },
-      {
-        "date": "2026-11-17",
-        "value": 7.6
-      },
-      {
-        "date": "2026-11-18",
-        "value": 8.1
-      },
-      {
-        "date": "2026-11-19",
-        "value": 6.4
-      },
-      {
-        "date": "2026-11-20",
-        "value": 7.5
-      },
-      {
-        "date": "2026-11-21",
-        "value": 6.2
-      },
-      {
-        "date": "2026-11-22",
-        "value": 7.1
-      },
-      {
-        "date": "2026-11-23",
-        "value": 7.8
-      },
-      {
-        "date": "2026-11-24",
-        "value": 6
-      },
-      {
-        "date": "2026-11-25",
-        "value": 8.3
-      },
-      {
-        "date": "2026-11-26",
-        "value": 7.2
-      },
-      {
-        "date": "2026-11-27",
-        "value": 8.1
-      },
-      {
-        "date": "2026-11-28",
-        "value": 6.8
-      },
-      {
-        "date": "2026-11-29",
-        "value": 7.2
-      },
-      {
-        "date": "2026-11-30",
-        "value": 6.6
-      },
-      {
-        "date": "2026-12-01",
-        "value": 7.3
-      },
-      {
-        "date": "2026-12-02",
-        "value": 6.5
-      },
-      {
-        "date": "2026-12-03",
-        "value": 7.6
-      },
-      {
-        "date": "2026-12-04",
-        "value": 6.5
-      },
-      {
-        "date": "2026-12-05",
-        "value": 6.9
-      },
-      {
-        "date": "2026-12-06",
-        "value": 7.9
-      },
-      {
-        "date": "2026-12-07",
-        "value": 7.5
-      },
-      {
-        "date": "2026-12-08",
-        "value": 8.3
-      },
-      {
-        "date": "2026-12-09",
-        "value": 6.6
-      }
-    ],
-    "restingHr": [
-      {
-        "date": "2026-11-10",
-        "value": 60
-      },
-      {
-        "date": "2026-11-11",
-        "value": 60
-      },
-      {
-        "date": "2026-11-12",
-        "value": 59
-      },
-      {
-        "date": "2026-11-13",
-        "value": 58
-      },
-      {
-        "date": "2026-11-14",
-        "value": 60
-      },
-      {
-        "date": "2026-11-15",
-        "value": 59
-      },
-      {
-        "date": "2026-11-16",
-        "value": 61
-      },
-      {
-        "date": "2026-11-17",
-        "value": 61
-      },
-      {
-        "date": "2026-11-18",
-        "value": 58
-      },
-      {
-        "date": "2026-11-19",
-        "value": 59
-      },
-      {
-        "date": "2026-11-20",
-        "value": 60
-      },
-      {
-        "date": "2026-11-21",
-        "value": 57
-      },
-      {
-        "date": "2026-11-22",
-        "value": 61
-      },
-      {
-        "date": "2026-11-23",
-        "value": 57
-      },
-      {
-        "date": "2026-11-24",
-        "value": 59
-      },
-      {
-        "date": "2026-11-25",
-        "value": 59
-      },
-      {
-        "date": "2026-11-26",
-        "value": 57
-      },
-      {
-        "date": "2026-11-27",
-        "value": 58
-      },
-      {
-        "date": "2026-11-28",
-        "value": 57
-      },
-      {
-        "date": "2026-11-29",
-        "value": 59
-      },
-      {
-        "date": "2026-11-30",
-        "value": 57
-      },
-      {
-        "date": "2026-12-01",
-        "value": 57
-      },
-      {
-        "date": "2026-12-02",
-        "value": 58
-      },
-      {
-        "date": "2026-12-03",
-        "value": 59
-      },
-      {
-        "date": "2026-12-04",
-        "value": 57
-      },
-      {
-        "date": "2026-12-05",
-        "value": 59
-      },
-      {
-        "date": "2026-12-06",
-        "value": 57
-      },
-      {
-        "date": "2026-12-07",
-        "value": 56
-      },
-      {
-        "date": "2026-12-08",
-        "value": 59
-      },
-      {
-        "date": "2026-12-09",
-        "value": 57
-      }
-    ],
-    "hrv": [
-      {
-        "date": "2026-11-10",
-        "value": 45
-      },
-      {
-        "date": "2026-11-11",
-        "value": 56
-      },
-      {
-        "date": "2026-11-12",
-        "value": 54
-      },
-      {
-        "date": "2026-11-13",
-        "value": 58
-      },
-      {
-        "date": "2026-11-14",
-        "value": 59
-      },
-      {
-        "date": "2026-11-15",
-        "value": 49
-      },
-      {
-        "date": "2026-11-16",
-        "value": 55
-      },
-      {
-        "date": "2026-11-17",
-        "value": 53
-      },
-      {
-        "date": "2026-11-18",
-        "value": 49
-      },
-      {
-        "date": "2026-11-19",
-        "value": 48
-      },
-      {
-        "date": "2026-11-20",
-        "value": 57
-      },
-      {
-        "date": "2026-11-21",
-        "value": 57
-      },
-      {
-        "date": "2026-11-22",
-        "value": 52
-      },
-      {
-        "date": "2026-11-23",
-        "value": 52
-      },
-      {
-        "date": "2026-11-24",
-        "value": 53
-      },
-      {
-        "date": "2026-11-25",
-        "value": 49
-      },
-      {
-        "date": "2026-11-26",
-        "value": 51
-      },
-      {
-        "date": "2026-11-27",
-        "value": 62
-      },
-      {
-        "date": "2026-11-28",
-        "value": 57
-      },
-      {
-        "date": "2026-11-29",
-        "value": 63
-      },
-      {
-        "date": "2026-11-30",
-        "value": 51
-      },
-      {
-        "date": "2026-12-01",
-        "value": 52
-      },
-      {
-        "date": "2026-12-02",
-        "value": 57
-      },
-      {
-        "date": "2026-12-03",
-        "value": 54
-      },
-      {
-        "date": "2026-12-04",
-        "value": 55
-      },
-      {
-        "date": "2026-12-05",
-        "value": 56
-      },
-      {
-        "date": "2026-12-06",
-        "value": 56
-      },
-      {
-        "date": "2026-12-07",
-        "value": 60
-      },
-      {
-        "date": "2026-12-08",
-        "value": 56
-      },
-      {
-        "date": "2026-12-09",
-        "value": 54
-      }
-    ],
+    "weight": [],
+    "steps": [],
+    "sleep": [],
+    "restingHr": [],
+    "hrv": [],
     "weeklyVolume": [
       {
         "week": "2026-10-19",
-        "volumeKg": 31850
+        "volumeKg": 39202
       },
       {
         "week": "2026-10-26",
-        "volumeKg": 34200
+        "volumeKg": 33846
       },
       {
         "week": "2026-11-02",
-        "volumeKg": 33100
+        "volumeKg": 30634
       },
       {
         "week": "2026-11-09",
-        "volumeKg": 36900
+        "volumeKg": 34328
       },
       {
         "week": "2026-11-16",
-        "volumeKg": 38450
+        "volumeKg": 25532
       },
       {
         "week": "2026-11-23",
-        "volumeKg": 31922
+        "volumeKg": 36832
       },
       {
         "week": "2026-11-30",
-        "volumeKg": 35172
+        "volumeKg": 23565
       },
       {
         "week": "2026-12-07",
-        "volumeKg": 6324
+        "volumeKg": 14748
       }
     ]
   },
   "coach": {
-    "todayNote": "Solid day so far. Protein is on pace through lunch, but sleep was short at 6.6 h and HRV sits slightly below your weekly average. You still have about 30 g of protein to go, so make dinner a protein-forward meal, get outside for a 20-minute walk to close your steps, and aim to be in bed before 23:00.",
-    "weeklyReview": "Three heavy strength sessions landed this week with new PRs on deadlift, squat, bench and overhead press. Weight is down about 2.3 kg over 30 days, which is a sustainable pace of roughly 0.5 kg per week. Resting heart rate keeps drifting down and HRV is trending up, a good sign that recovery is keeping up with training. The weak spot is sleep consistency: several short nights. Fixing that is the highest-leverage change for next week.",
+    "todayNote": "Last session: Shoulders - Tri & ABS M2 on 2026-12-10, 57 min, 1,680 kg volume. You're on a 17-week streak of 3+ sessions. Keep it going, and give bench and rows a clear progression target. Calorie and macro targets are still pending, and there's no weight, steps, sleep or heart data yet.",
+    "weeklyReview": "Consistency is your strength right now: at least 3 sessions in each of the last 17 completed weeks, and you've trained every week for 25 weeks. That's 34 workouts in the last 8 weeks (4.25 per week) and 16 in the last 4 (4.0 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 10 (2026-12-07). The weak spots are upper-body pressing and rowing: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Weekly volume dipped in the last two weeks, mostly because the M2 split has more shoulder and isolation work, not because you trained less.",
     "nextWorkout": {
-      "title": "Leg Day · Strength",
+      "title": "Back & Hamstring M2",
       "exercises": [
-        "Back Squat: 5 sets of 5 at 122.5 kg",
-        "Romanian Deadlift: 3 sets of 8 at 92.5 kg",
-        "Leg Press: 3 sets of 12 at 185 kg",
-        "Walking Lunge: 3 sets of 12 at 24 kg",
-        "Standing Calf Raise: 4 sets of 15 at 60 kg"
+        "Lat Pulldown (Cable): 3 working sets of 5-9 reps at 61 kg",
+        "Bent Over Row (Barbell): 4 working sets of 6-12 reps at 40 kg",
+        "Seated Cable Row - Bar Grip: 3 working sets of 8-12 reps at 55 kg",
+        "Back pulldown close grip (Cable): 3 working sets of 7-9 reps at 54 kg",
+        "Seated Cable Row - V Grip (Cable): 3 working sets of 7-12 reps at 65 kg",
+        "Straight Arm Lat Pulldown (Cable): 3 working sets of 10 reps at 24 kg",
+        "Lying Leg Curl (Machine): 3 working sets of 6-8 reps at 50 kg",
+        "Seated Leg Curl (Machine): 3 working sets of 9-12 reps at 43 kg",
+        "Upright Row (Dumbbell): 2 working sets of 12 reps at 15 kg"
       ]
     },
     "flags": [
-      "Sleep under 7 h on 3 of the last 7 nights",
-      "HRV is about 4% below your 7-day average today",
-      "About 29 g of protein still to hit today's target",
-      "Weekly training volume is up 10%. Watch for fatigue before adding more load"
+      "Barbell bench stalled around 40-45 kg since late 2025",
+      "Barbell bent-over row below its Dec 2025 best (45 kg x 12)",
+      "Calorie and macro targets not set yet"
     ]
   }
 }
