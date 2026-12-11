@@ -4,6 +4,22 @@ import { Card, SectionTitle } from '../components/Card.jsx';
 import ChartCard from '../components/ChartCard.jsx';
 import { fmtDay, hasItems, nf, parseDay } from '../lib/fitness.js';
 
+function setLabel(s) {
+  const load = s.weightKg > 0 ? `${nf(s.weightKg, 1)} kg` : 'BW';
+  if (s.reps != null) return `${load} × ${s.reps}`;
+  if (s.distanceMeters != null) {
+    return s.distanceMeters >= 1000
+      ? `${load} × ${nf(s.distanceMeters / 1000, 2)} km`
+      : `${load} × ${nf(s.distanceMeters)} m`;
+  }
+  if (s.durationSeconds != null) {
+    const m = Math.floor(s.durationSeconds / 60);
+    const sec = Math.round(s.durationSeconds % 60);
+    return `${load} × ${m ? `${m}m ` : ''}${sec}s`;
+  }
+  return load;
+}
+
 function WorkoutCard({ w }) {
   const [open, setOpen] = useState(false);
   return (
@@ -41,14 +57,25 @@ function WorkoutCard({ w }) {
             <div key={ex.name}>
               <div className="text-sm font-semibold">{ex.name}</div>
               <div className="mt-2 flex flex-wrap gap-1.5">
-                {(ex.sets || []).map((s, i) => (
-                  <span
-                    key={i}
-                    className="rounded-lg bg-black/[0.04] px-2 py-1 text-xs font-medium tabular-nums dark:bg-white/[0.07]"
-                  >
-                    {s.weightKg > 0 ? `${nf(s.weightKg, 1)} kg` : 'BW'} × {s.reps}
-                  </span>
-                ))}
+                {(ex.sets || []).map((s, i) => {
+                  const warmup = s.type === 'warmup';
+                  return (
+                    <span
+                      key={i}
+                      className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium tabular-nums ${
+                        warmup
+                          ? 'border border-dashed border-black/20 text-muted dark:border-white/25'
+                          : 'bg-black/[0.04] dark:bg-white/[0.07]'
+                      }`}
+                      title={warmup ? 'Warm-up set' : s.type && s.type !== 'normal' ? s.type : undefined}
+                    >
+                      {warmup && <span className="text-[10px] font-bold uppercase tracking-wider">W</span>}
+                      {!warmup && s.type === 'dropset' && <span className="text-[10px] font-bold uppercase tracking-wider">D</span>}
+                      {!warmup && s.type === 'failure' && <span className="text-[10px] font-bold uppercase tracking-wider">F</span>}
+                      {setLabel(s)}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           ))}
@@ -78,6 +105,11 @@ export default function TrainingPage({ data }) {
           <SectionTitle icon={Dumbbell} aside="tap to expand">
             Recent workouts
           </SectionTitle>
+          {workouts.some((w) => (w.exercises || []).some((e) => (e.sets || []).some((st) => st.type === 'warmup'))) && (
+            <p className="-mt-1 text-xs text-muted">
+              <span className="font-bold uppercase tracking-wider">W</span> = warm-up set (dashed)
+            </p>
+          )}
           {[...workouts]
             .sort((a, b) => b.date.localeCompare(a.date))
             .map((w) => (

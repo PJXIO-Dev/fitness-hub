@@ -92,6 +92,10 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent
 .workout-log .section-title { margin-bottom: 5px; }
 .reading-text { font-size: 16px; line-height: 1.65; max-width: 78ch; overflow-wrap: anywhere; }
 .coach-flags { border-inline-start: 3px solid var(--accent); }
+.bodycomp-metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+@media (max-width: 680px) {
+  .bodycomp-metrics { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+}
 .updated { margin-top: 22px; padding-block: 12px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
 .refresh-error { margin-bottom: 12px; }
 .refresh-error button { min-height: 44px; color: var(--accent); text-decoration: underline; }

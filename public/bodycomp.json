@@ -1,0 +1,132 @@
+[
+  {
+    "date": "2024-01-06",
+    "weightKg": 66.6,
+    "muscleMassKg": 27.5,
+    "bodyFatMassKg": 17.1,
+    "bodyFatPct": 25.7,
+    "bmi": 22.0,
+    "visceralFat": 7,
+    "source": "manual"
+  },
+  {
+    "date": "2024-05-13",
+    "weightKg": 68.9,
+    "muscleMassKg": 30.6,
+    "bodyFatMassKg": 14.5,
+    "bodyFatPct": 21.1,
+    "bmi": 22.8,
+    "visceralFat": 6,
+    "source": "manual"
+  },
+  {
+    "date": "2024-11-02",
+    "weightKg": 69.2,
+    "muscleMassKg": 30.0,
+    "bodyFatMassKg": 15.9,
+    "bodyFatPct": 23.0,
+    "bmi": 22.9,
+    "visceralFat": 6,
+    "source": "manual"
+  },
+  {
+    "date": "2025-01-10",
+    "weightKg": 73.5,
+    "muscleMassKg": 31.5,
+    "bodyFatMassKg": 17.7,
+    "bodyFatPct": 24.1,
+    "bmi": 24.3,
+    "visceralFat": 7,
+    "source": "manual"
+  },
+  {
+    "date": "2025-04-12",
+    "weightKg": 71.3,
+    "muscleMassKg": 30.7,
+    "bodyFatMassKg": 16.8,
+    "bodyFatPct": 23.5,
+    "bmi": 23.6,
+    "visceralFat": 7,
+    "source": "manual"
+  },
+  {
+    "date": "2025-12-12",
+    "weightKg": 81.9,
+    "muscleMassKg": 33.4,
+    "bodyFatMassKg": 22.9,
+    "bodyFatPct": 28.0,
+    "bmi": 27.1,
+    "visceralFat": 10,
+    "source": "InBody270"
+  },
+  {
+    "date": "2026-01-16",
+    "weightKg": 78.1,
+    "muscleMassKg": 32.2,
+    "bodyFatMassKg": 21.1,
+    "bodyFatPct": 27.1,
+    "bmi": 25.8,
+    "visceralFat": 9,
+    "source": "InBody270"
+  },
+  {
+    "date": "2026-02-18",
+    "weightKg": 75.0,
+    "muscleMassKg": 31.5,
+    "bodyFatMassKg": 19.4,
+    "bodyFatPct": 25.8,
+    "bmi": 24.8,
+    "visceralFat": 8,
+    "source": "manual"
+  },
+  {
+    "date": "2026-03-18",
+    "weightKg": 72.9,
+    "muscleMassKg": 31.5,
+    "bodyFatMassKg": 17.1,
+    "bodyFatPct": 23.4,
+    "bmi": 24.1,
+    "visceralFat": 7,
+    "source": "InBody270"
+  },
+  {
+    "date": "2026-05-15",
+    "weightKg": 69.9,
+    "muscleMassKg": 31.6,
+    "bodyFatMassKg": 14.1,
+    "bodyFatPct": 20.2,
+    "bmi": 23.1,
+    "visceralFat": 6,
+    "source": "InBody270"
+  },
+  {
+    "date": "2026-07-03",
+    "weightKg": 68.5,
+    "muscleMassKg": 31.3,
+    "bodyFatMassKg": 12.6,
+    "bodyFatPct": 18.4,
+    "bmi": 22.6,
+    "visceralFat": 5,
+    "source": "InBody270S"
+  },
+  {
+    "date": "2026-09-04",
+    "weightKg": 66.6,
+    "muscleMassKg": 31.7,
+    "bodyFatMassKg": 10.6,
+    "bodyFatPct": 16.0,
+    "bmi": 22.0,
+    "visceralFat": 4,
+    "source": "InBody270"
+  },
+  {
+    "date": "2026-10-02",
+    "weightKg": 66.7,
+    "muscleMassKg": 31.7,
+    "bodyFatMassKg": 10.6,
+    "bodyFatPct": 15.9,
+    "bmi": 22.0,
+    "visceralFat": 4,
+    "source": "InBody270"
+  }
+]

@@ -2,6 +2,7 @@ import React from 'react';
 import { Droplets, Footprints, HeartPulse, Moon, Scale } from 'lucide-react';
 import ChartCard from '../components/ChartCard.jsx';
 import { hasItems, isNum } from '../lib/fitness.js';
+import BodyComposition from '../components/BodyComposition.jsx';
 
 export default function TrendsPage({ data }) {
   const { trends, profile, today } = data;
@@ -52,6 +53,7 @@ export default function TrendsPage({ data }) {
           showDelta={false}
         />
       )}
+      <BodyComposition />
     </div>
   );
 }

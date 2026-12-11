@@ -30,9 +30,8 @@ export function fmtUpdated(iso) {
   return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
 
-export function greeting(iso) {
-  const m = /T(\d{2}):/.exec(iso || '');
-  const h = m ? Number(m[1]) : new Date().getHours();
+export function greeting() {
+  const h = new Date().getHours();
   if (h < 12) return 'Good morning';
   if (h < 18) return 'Good afternoon';
   return 'Good evening';
