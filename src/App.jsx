@@ -58,8 +58,8 @@ function ErrorState({ onRetry }) {
 export default function App() {
   const [theme, setTheme] = useState(initialTheme);
   const [{ tab, workoutId }, setPage] = useState({ tab: 'today' });
-  const initials = data?.profile?.name?.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('');
   const [data, setData] = useState(null);
+  const initials = data?.profile?.name?.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('');
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
   const [reloadKey, setReloadKey] = useState(0);
 
