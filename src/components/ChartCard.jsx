@@ -12,7 +12,7 @@ import {
   YAxis,
 } from 'recharts';
 import { Card, Delta } from './Card.jsx';
-import { fmtDay, nf } from '../lib/fitness.js';
+import { fmtDay, isNum, nf } from '../lib/fitness.js';
 
 function ChartTooltip({ active, payload, unit, digits, xKey }) {
   if (!active || !payload?.length) return null;
@@ -35,6 +35,7 @@ function ChartTooltip({ active, payload, unit, digits, xKey }) {
 export default function ChartCard({
   title,
   icon: Icon,
+  tone = 'accent',
   data,
   color,
   unit = '',
@@ -46,14 +47,18 @@ export default function ChartCard({
   goalLabel,
   goodWhen = 'up',
   domain,
-  height = 160,
+  height = 170,
   showDelta = true,
   latestLabel,
 }) {
   const gid = `g-${useId().replace(/:/g, '')}`;
-  const last = data[data.length - 1]?.[yKey];
-  const first = data[0]?.[yKey];
+  const values = data.map((d) => d[yKey]).filter(isNum);
+  const last = values.at(-1);
+  const first = values[0];
   const delta = last != null && first != null ? last - first : null;
+  const min = values.length ? Math.min(...values) : null;
+  const max = values.length ? Math.max(...values) : null;
+  const mean = values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
 
   const common = {
     data,
@@ -89,7 +94,6 @@ export default function ChartCard({
           stroke={color}
           strokeDasharray="4 4"
           strokeOpacity={0.7}
-          label={{ value: goalLabel, position: 'insideTopRight', fill: 'currentColor', fontSize: 10, opacity: 0.6 }}
         />
       )}
     </>
@@ -97,28 +101,44 @@ export default function ChartCard({
 
   return (
     <Card>
-      <div className="mb-3 flex items-start justify-between gap-3">
+      <div className="chart-head">
         <div>
-          <h3 className="flex items-center gap-2 font-display text-[17px] font-bold tracking-tight">
-            {Icon && <Icon className="h-4 w-4" style={{ color }} strokeWidth={2.4} />}
+          <h3 className="chart-title font-display">
+            {Icon && (
+              <span className={`chip-icon sm tone-${tone}`}>
+                <Icon size={17} strokeWidth={2.3} aria-hidden="true" />
+              </span>
+            )}
             {title}
           </h3>
-          <div className="mt-1 flex items-baseline gap-1">
-            <span className="font-display text-2xl font-extrabold tabular-nums tracking-tight">
-              {nf(last, digits)}
-            </span>
-            <span className="text-xs font-medium text-muted">{unit}</span>
-            {latestLabel && (
-              <span className="ms-1 text-xs font-medium text-muted">· {latestLabel}</span>
-            )}
+          <div className="chart-value font-display">
+            {nf(last, digits)}
+            <small>{unit}</small>
+            {latestLabel && <small>· {latestLabel}</small>}
           </div>
+          {values.length > 1 && (
+            <div className="chart-stats">
+              <span>
+                Avg <b>{nf(mean, digits)}</b>
+              </span>
+              <span>
+                Low <b>{nf(min, digits)}</b>
+              </span>
+              <span>
+                High <b>{nf(max, digits)}</b>
+              </span>
+              {goal != null && (
+                <span>
+                  {goalLabel ? goalLabel[0].toUpperCase() + goalLabel.slice(1) : 'Goal'} <b>{nf(goal, digits)}</b>
+                </span>
+              )}
+            </div>
+          )}
         </div>
         {showDelta && delta != null && (
           <div className="text-end">
             <Delta value={delta} unit={` ${unit}`} goodWhen={goodWhen} digits={digits} />
-            <div className="text-[11px] text-muted">
-              since {fmtDay(data[0][xKey])}
-            </div>
+            <div className="text-[11px] text-muted">since {fmtDay(data[0][xKey])}</div>
           </div>
         )}
       </div>
