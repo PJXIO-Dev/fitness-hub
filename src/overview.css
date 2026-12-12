@@ -131,7 +131,6 @@
   flex: 1;
   height: 134px;
   min-height: 120px;
-  gap: 3px;
   background: repeating-linear-gradient(to top, var(--feature-line) 0 1px, transparent 1px 33.333%)
     0 0 / 100% calc(100% - 26px) no-repeat;
 }
@@ -175,8 +174,9 @@
   justify-content: space-between;
 }
 .panel-heading button {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -213,6 +213,7 @@
 }
 .nutrition-summary .macro-list {
   flex: 1;
+  min-width: 0;
   gap: 20px;
   margin: 0;
 }
@@ -226,7 +227,7 @@
 .recent-row {
   display: grid;
   width: 100%;
-  grid-template-columns: 45px 1fr auto;
+  grid-template-columns: 45px minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
   font-size: 14px;
@@ -304,6 +305,7 @@
     gap: 14px;
   }
   .welcome {
+    gap: 7px;
     margin-bottom: 4px;
   }
   .welcome > div {
@@ -315,33 +317,45 @@
     padding-left: 10px;
   }
   .next-session {
-    min-height: 248px;
-    padding: 22px;
-    background-position: center, 32% 26%;
+    min-height: clamp(210px, 58vw, 268px);
+    padding: clamp(18px, 5vw, 26px);
+    background-position: center, 22% 26%;
+    border-radius: 23px;
   }
   .next-session h2 {
-    font-size: 29px;
-    margin: 16px 0 10px;
+    max-width: 75%;
+    font-size: clamp(23px, 6.6vw, 32px);
+    margin: 15px 0 9px;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 65%);
   }
   .next-session p {
     font-size: 11px;
   }
   .session-facts {
-    margin-bottom: 20px;
+    margin-bottom: 17px;
     font-size: 13px;
   }
   .panel-heading h2, .weekly h2 {
     font-size: 17px;
   }
+  .panel-heading {
+    margin: -4px 0 9px;
+  }
   .volume-chart {
-    height: 114px;
-    min-height: 114px;
+    height: clamp(96px, 13svh, 126px);
+    min-height: 96px;
+    flex: none;
+  }
+  .volume-chart small {
+    font-size: clamp(10px, 2.8vw, 12px);
   }
   .weekly-value {
-    margin: 10px 0 14px;
+    margin: 8px 0 13px;
+    font-size: 12px;
   }
   .nutrition-summary {
     padding: 0 0 4px;
+    gap: clamp(12px, 4vw, 22px);
   }
   .nutrition-summary .macro-list {
     gap: 12px;
@@ -351,21 +365,19 @@
   .nutrition-summary .ring-center b {
     font-size: 19px;
   }
-  .next-session h2 {
-    text-shadow: 0 1px 12px rgb(0 0 0 / 65%);
-  }
 }
-@media (max-width: 365px) {
+@media (max-width: 359px) {
+  .weekly-value strong {
+    font-size: 25px;
+  }
   .volume-chart small {
-    font-size: 9px;
+    font-size: 9.5px;
   }
-  .nutrition-summary {
-    flex-direction: column;
+  .nutrition-summary .macro-line {
+    flex-wrap: wrap;
+    gap: 2px 6px;
   }
-  .nutrition-summary .progress-ring {
-    max-width: 115px;
-  }
-  .nutrition-summary .macro-list {
-    width: 100%;
+  .recent-row {
+    gap: 10px;
   }
 }

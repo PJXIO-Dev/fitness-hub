@@ -141,6 +141,8 @@ body {
 html {
   font-family: 'Manrope Variable', system-ui, sans-serif;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(86px + env(safe-area-inset-top));
+  -webkit-text-size-adjust: 100%;
 }
 /* Headings and large figures use the display face; everything else uses the text face. */
 h1,
@@ -202,7 +204,8 @@ button:focus-visible,
 .workspace {
   max-width: var(--measure);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 .mast-inner {
   display: flex;
@@ -321,6 +324,7 @@ button:focus-visible,
 }
 .dashboard-grid > * {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .page-heading,
 .wide-card,
@@ -411,7 +415,8 @@ button:focus-visible,
 
 .section-title {
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   margin-bottom: 16px;
 }
 .section-title h2,
@@ -848,17 +853,21 @@ button:focus-visible,
 }
 .step-columns > div {
   flex: 1;
+  min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   text-align: center;
 }
 .bar-slot {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   height: 20px;
   margin-bottom: 4px;
 }
 .bar-value {
+  justify-self: center;
   padding: 2px 7px;
   border-radius: 999px;
   background: var(--accent);
@@ -867,6 +876,12 @@ button:focus-visible,
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+.step-columns > div:first-child .bar-value {
+  justify-self: start;
+}
+.step-columns > div:last-child .bar-value {
+  justify-self: end;
 }
 /* Day strip: weekday over date, the selected day filled. */
 .day-strip {
@@ -1214,6 +1229,7 @@ button:focus-visible,
   font-weight: 600;
 }
 .exercise-name span {
+  flex-shrink: 0;
   font-size: 11px;
   font-weight: 500;
   color: var(--muted);
@@ -1432,6 +1448,7 @@ button:focus-visible,
 .pr-card .pr-value {
   margin-top: 10px;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 4px;
   font-size: 24px;
@@ -1604,6 +1621,7 @@ button:focus-visible,
    --------------------------------------------------------------- */
 .chart-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
@@ -1620,6 +1638,7 @@ button:focus-visible,
 .chart-value {
   margin-top: 8px;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 5px;
   font-size: 28px;
@@ -1760,7 +1779,11 @@ button:focus-visible,
   }
 }
 /* Phone and small tablet: floating bottom dock, thumb-sized controls */
-@media (max-width: 940px) {
+@media (max-width: 1024px) {
+  html {
+    --dock-space: calc(92px + env(safe-area-inset-bottom));
+    scroll-padding-block: calc(70px + env(safe-area-inset-top)) var(--dock-space);
+  }
   /* The dock is a fixed child of the header: a blurred ancestor would become its
      containing block and pin it to the header, so the phone bar stays opaque. */
   .topbar {
@@ -1768,17 +1791,20 @@ button:focus-visible,
     background: var(--surface);
   }
   .mast-inner {
-    min-height: 64px;
-    gap: 10px;
+    min-height: 58px;
+    gap: 6px;
   }
   .workspace {
-    padding-block: 16px calc(104px + env(safe-area-inset-bottom));
+    padding-block: 16px var(--dock-space);
   }
   .tab-nav {
     position: fixed;
     z-index: 30;
-    inset-inline: 12px;
-    bottom: calc(10px + env(safe-area-inset-bottom));
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    max-width: 530px;
+    margin-inline: auto;
+    bottom: max(8px, env(safe-area-inset-bottom));
     justify-content: space-between;
     gap: 2px;
     padding: 6px;
@@ -1790,9 +1816,10 @@ button:focus-visible,
   }
   .tab-nav button {
     flex: 1;
+    min-width: 0;
     max-width: none;
     padding-inline: 2px;
-    min-height: 54px;
+    min-height: 52px;
     flex-direction: column;
     justify-content: center;
     gap: 3px;
@@ -1813,12 +1840,19 @@ button:focus-visible,
     height: 34px;
   }
   .range-chips button {
-    min-height: 42px;
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 0 8px;
+  }
+  .calorie-hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .nutrition-total {
+    text-align: center;
   }
 }
 /* Phone: one column, two-up tiles */
-@media (max-width: 680px) {
+@media (max-width: 780px) {
   :root {
     --gutter: 14px;
   }
@@ -1829,7 +1863,7 @@ button:focus-visible,
   .workout-log {
     grid-row: auto;
   }
-  .dashboard-card:not(.training-totals),
+  .dashboard-card:where(:not(.training-totals, .workout-card, .meal-card)),
   .steps-panel {
     padding: 16px;
     border-radius: 24px;
@@ -1851,6 +1885,21 @@ button:focus-visible,
   }
   .section-title {
     margin-bottom: 14px;
+  }
+  .range-chips {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .range-chips button {
+    padding-inline: 2px;
+  }
+  .workout-meta {
+    gap: 5px 10px;
+  }
+  .day-strip,
+  .step-columns {
+    gap: 3px;
   }
 
   .hero {
@@ -1907,6 +1956,7 @@ button:focus-visible,
   .tile-value {
     margin-top: 10px;
     font-size: 23px;
+    flex-wrap: wrap;
   }
   .tile-label {
     font-size: 10.5px;
@@ -1928,10 +1978,6 @@ button:focus-visible,
     height: 38px;
   }
 
-  .calorie-hero {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-  }
   .macro-rings {
     gap: 8px;
   }
@@ -1993,6 +2039,20 @@ button:focus-visible,
   .plan-item,
   .flag-item {
     padding: 12px;
+    gap: 8px;
+  }
+  .plan-head {
+    padding: 12px;
+    gap: 10px;
+  }
+  .rx {
+    padding: 4px 7px;
+  }
+  .pr-card .pr-name {
+    padding-inline-end: 22px;
+  }
+  .pr-card .pr-value {
+    font-size: 21px;
   }
   .reading-text {
     font-size: 15.5px;
@@ -2007,13 +2067,20 @@ button:focus-visible,
 @media (max-width: 380px) {
   .brand {
     font-size: 18px;
+    gap: 7px;
   }
   .brand-mark {
     width: 32px;
     height: 32px;
   }
-  .tab-nav {
-    inset-inline: 8px;
+  .header-tools {
+    gap: 0;
+  }
+  .avatar {
+    width: 32px;
+    height: 32px;
+    margin-left: 2px;
+    font-size: 12px;
   }
   .tab-nav button {
     font-size: 10.5px;
@@ -2028,14 +2095,46 @@ button:focus-visible,
   .tile {
     padding: 10px;
   }
+  .training-totals .tile,
+  .pr-card {
+    padding: 11px;
+  }
+  .tile-top {
+    gap: 6px;
+  }
+  .muscle-item {
+    padding-inline: 6px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .workout-head {
+    padding: 12px;
+    gap: 8px;
+  }
   .tile-value {
     font-size: 21px;
   }
   .macro-rings {
     gap: 6px;
   }
-  .range-chips button {
-    padding: 0 9px;
+  .plan-head > .chip-icon {
+    display: none;
+  }
+  .plan-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 500px) and (max-width: 1024px) and (orientation: landscape) {
+  html {
+    scroll-padding-top: 8px;
+  }
+  .topbar {
+    position: static;
+  }
+  .tab-nav button {
+    min-height: 44px;
+    flex-direction: row;
+    gap: 5px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
