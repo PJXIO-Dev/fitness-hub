@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   BicepsFlexed,
@@ -19,7 +19,7 @@ import Note from '../components/Note.jsx';
 import PlanEditor from '../components/PlanEditor.jsx';
 import { options, revision } from '../lib/plan.js';
 import EmptyState from '../components/EmptyState.jsx';
-import { CoachArt } from '../components/Icons.jsx';
+import CoachBrief from '../components/CoachBrief.jsx';
 import { fmtDay, hasItems, hasObj, nf } from '../lib/fitness.js';
 import { MUSCLES, muscleOf, parsePlanLine, parsePrescription } from '../lib/insights.js';
 
@@ -32,7 +32,10 @@ function jumpTo(id) {
   section?.scrollIntoView({ block: 'start' });
 }
 
-export default function CoachPage({ data, plan: next, onChangePlan, onNavigate }) {
+export default function CoachPage({ data, plan: next, daily, section, onChangePlan, onNavigate }) {
+  useEffect(() => {
+    if (section) jumpTo(section);
+  }, [section]);
   const [editing, setEditing] = useState(false);
   const canEdit = options(data).length > 0;
   function finish(selection) {
@@ -58,33 +61,25 @@ export default function CoachPage({ data, plan: next, onChangePlan, onNavigate }
 
   return (
     <div className="dashboard-grid">
-      <section className="hero">
-        <div>
-          <p className="report-date">
-            <Speech size={15} />
-            {review ? 'Weekly review' : 'Your coach'}
-          </p>
-          <h1>Coach</h1>
-          <div className="coach-jumps">
-            {!!flags.length && (
-              <button onClick={() => jumpTo('flags')} aria-controls="flags">
-                <AlertTriangle size={17} />{flags.length} to watch<ArrowDown size={13} />
-              </button>
-            )}
-            {review && (
-              <button onClick={() => jumpTo('review')} aria-controls="review">
-                <ClipboardList size={17} />{readingMinutes(review)} min read<ArrowDown size={13} />
-              </button>
-            )}
-            {!!plan.length && (
-              <button onClick={() => jumpTo('next')} aria-controls="next">
-                <CalendarCheck size={17} />{plan.length} {plan.length === 1 ? 'exercise' : 'exercises'}<ArrowDown size={13} />
-              </button>
-            )}
-          </div>
+      <CoachBrief data={data} plan={next} daily={daily} onNavigate={onNavigate} viewPlan={() => jumpTo('next')}>
+        <div className="coach-jumps">
+          {!!flags.length && (
+            <button onClick={() => jumpTo('flags')} aria-controls="flags">
+              <AlertTriangle size={17} />{flags.length} to watch<ArrowDown size={13} />
+            </button>
+          )}
+          {review && (
+            <button onClick={() => jumpTo('review')} aria-controls="review">
+              <ClipboardList size={17} />{readingMinutes(review)} min read<ArrowDown size={13} />
+            </button>
+          )}
+          {!!plan.length && (
+            <button onClick={() => jumpTo('next')} aria-controls="next">
+              <CalendarCheck size={17} />{plan.length} {plan.length === 1 ? 'exercise' : 'exercises'}<ArrowDown size={13} />
+            </button>
+          )}
         </div>
-        <CoachArt />
-      </section>
+      </CoachBrief>
 
       {nothing && !coach?.todayNote && (
         <div className="wide-card">
@@ -101,7 +96,7 @@ export default function CoachPage({ data, plan: next, onChangePlan, onNavigate }
               <SlidersHorizontal size={15} />Change
             </button>
           }>
-            Next workout
+            {daily.resting ? 'After your rest day' : 'Next workout'}
           </SectionTitle>
           {editing ? (
             <PlanEditor key={revision(data)} data={data} plan={next} onDone={finish} />
@@ -177,7 +172,7 @@ export default function CoachPage({ data, plan: next, onChangePlan, onNavigate }
       {hasItems(flags) && (
         <Card className="wide-card" id="flags" tabIndex={-1} aria-label="Flags">
           <SectionTitle icon={AlertTriangle} tone="fuel" aside={`${flags.length} to watch`}>
-            Flags
+            What to watch
           </SectionTitle>
           <ul className="coach-flags">
             {flags.map((f, i) => <li key={i}><Note text={f} /></li>)}
@@ -187,7 +182,7 @@ export default function CoachPage({ data, plan: next, onChangePlan, onNavigate }
 
       {coach?.todayNote && (
         <Card className="wide-card">
-          <SectionTitle icon={Speech}>Today’s note</SectionTitle>
+          <SectionTitle icon={Speech}>Coach breakdown</SectionTitle>
           <Note text={coach.todayNote} />
         </Card>
       )}

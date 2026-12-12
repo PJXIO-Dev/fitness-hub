@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import {
-  ArrowRight, ArrowUpRight, Beef, CalendarDays, ChevronRight, Dumbbell,
+  ArrowRight, ArrowUpRight, Beef, Coffee, ChevronRight, Dumbbell,
   Flame, Footprints, HeartPulse, Moon, Percent, Scale, Sparkles, Target, Waves,
 } from 'lucide-react';
 import { Card, Delta, SectionTitle } from '../components/Card.jsx';
 import Ring from '../components/Ring.jsx';
 import ActivityRings from '../components/Rings.jsx';
 import Tile from '../components/Tile.jsx';
-import { avg, fmtDay, fmtLongDay, greeting, isNum, nf, parseDay, pct } from '../lib/fitness.js';
+import { avg, fmtDay, isNum, nf, parseDay, pct } from '../lib/fitness.js';
 import { fmtDuration, parsePlanLine, parsePrescription } from '../lib/insights.js';
-import Note from '../components/Note.jsx';
+import { briefing, checkProgress } from '../lib/daily.js';
 import { sleepGoal } from '../lib/sleep.js';
 import WeeklyVolume from '../components/WeeklyVolume.jsx';
 
@@ -24,25 +24,36 @@ function PanelHeading({ children, action, onClick }) {
   );
 }
 
-function NextWorkout({ plan, onNavigate }) {
+function NextWorkout({ plan, daily, onNavigate }) {
   const exercises = plan?.exercises || [];
   const hasPlan = !!plan?.title || exercises.length > 0;
   const sets = exercises.map((line) => parsePrescription(parsePlanLine(line).prescription).sets);
   const total = sets.every(isNum) ? sets.reduce((sum, value) => sum + value, 0) : null;
 
   return (
-    <section className="next-session">
-      <p><Dumbbell size={17} /> {hasPlan ? 'Next workout' : 'Training'}</p>
-      <h2>{hasPlan ? plan.title || 'Workout plan' : 'Training history'}</h2>
-      {exercises.length > 0 && (
-        <div className="session-facts">
-          {exercises.length} {exercises.length === 1 ? 'exercise' : 'exercises'}
-          {total > 0 && <span>{total} sets</span>}
-        </div>
-      )}
-      <button type="button" onClick={() => onNavigate(hasPlan ? 'coach' : 'training')}>
-        {hasPlan ? 'View workout' : 'View training'} <ArrowRight size={17} />
-      </button>
+    <section className={daily.resting ? 'next-session rest-day' : 'next-session'}>
+      {daily.resting ? <>
+        <p><Coffee size={17} /> Today</p>
+        <h1>Rest day</h1>
+        <div className="session-facts">{hasPlan ? 'Up next · ' + (plan.title || 'Workout plan') : 'Training resumes when you’re ready.'}</div>
+      </> : <>
+        <p><Dumbbell size={17} /> {hasPlan ? 'Next workout' : 'Training'}</p>
+        <h1>{hasPlan ? plan.title || 'Workout plan' : 'Training history'}</h1>
+        {exercises.length > 0 && (
+          <div className="session-facts">
+            {exercises.length} {exercises.length === 1 ? 'exercise' : 'exercises'}
+            {total > 0 && <span>{total} sets</span>}
+          </div>
+        )}
+      </>}
+      <div className="session-actions">
+        <button onClick={() => hasPlan ? onNavigate('coach', null, 'next') : onNavigate('training')}>
+          {hasPlan ? 'View workout' : 'View training'} <ArrowRight size={17} />
+        </button>
+        <button className="rest-toggle" onClick={daily.toggleRest}>
+          {daily.resting ? 'Undo rest' : 'Rest today'}
+        </button>
+      </div>
     </section>
   );
 }
@@ -227,7 +238,7 @@ function DailySteps({ today, trend }) {
   );
 }
 
-export default function TodayPage({ data, plan, onNavigate }) {
+export default function TodayPage({ data, plan, daily, onNavigate }) {
   const { profile, today = {}, targets = {}, macrosToday = {}, trends, coach, workouts = [] } = data;
   const t = trends || {};
   const spark = (key) => (t[key] || []).map((d) => d.value).filter(isNum);
@@ -283,8 +294,8 @@ export default function TodayPage({ data, plan, onNavigate }) {
   const weightGap =
     isNum(today?.weightKg) && isNum(profile?.targetWeightKg) ? today.weightKg - profile.targetWeightKg : null;
   const recent = [...workouts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-  // The feed's profile name can be a placeholder. Use the dashboard owner's handle.
-  const displayName = import.meta.env.VITE_DISPLAY_NAME || 'PJXIO';
+  const focus = briefing(data, plan, daily.resting);
+  const { done, total } = checkProgress(data, plan, daily);
   const hasNutrition = ['kcal', 'proteinG', 'carbsG', 'fatG'].some(
     (key) => isNum(targets?.[key]) || isNum(macrosToday?.[key]),
   );
@@ -385,26 +396,18 @@ export default function TodayPage({ data, plan, onNavigate }) {
 
   return (
     <div className="dashboard-grid overview">
-      <header className="welcome">
-        <h1>{greeting()}, {displayName}</h1>
-        <div>
-          {today.date && <time dateTime={today.date}><CalendarDays size={16} />{fmtLongDay(today.date)}</time>}
-          {profile?.goal && <span><Target size={16} />{profile.goal}</span>}
-        </div>
-      </header>
-      <NextWorkout plan={plan} onNavigate={onNavigate} />
+      <NextWorkout plan={plan} daily={daily} onNavigate={onNavigate} />
+      {(plan || coach?.todayNote || daily.resting) && (
+        <button className="coach-preview" onClick={() => onNavigate('coach')} aria-label="View coach">
+          <span><Sparkles size={16} /> Coach · {done} of {total} done</span>
+          <strong>{focus.title}</strong>
+          <small>{daily.resting ? focus.detail : focus.caption}</small>
+          <ArrowUpRight size={20} />
+        </button>
+      )}
       <WeeklyVolume series={t.weeklyVolume} />
       {hasNutrition && <DailyNutrition macros={macrosToday} targets={targets} onNavigate={onNavigate} />}
       {!!recent.length && <RecentWorkouts workouts={recent} onNavigate={onNavigate} />}
-
-      {coach?.todayNote && (
-        <Card className="coach-note">
-          <PanelHeading action="View coach" onClick={() => onNavigate('coach')}>
-            <Sparkles size={19} /> Coach note
-          </PanelHeading>
-          <Note text={coach.todayNote} />
-        </Card>
-      )}
       <DailySteps today={today} trend={t.steps} />
 
       {rings.some((item) => isNum(item.value) && item.value > 0) && (

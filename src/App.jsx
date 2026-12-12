@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { Clock, Moon, RefreshCw, Sun, WifiOff } from 'lucide-react';
+import useDailyPlan from './lib/useDailyPlan.js';
 import BottomDock from './components/BottomDock.jsx';
 import { Card } from './components/Card.jsx';
 import { LogoMark } from './components/Icons.jsx';
@@ -21,16 +22,6 @@ const PAGES = {
   trends: TrendsPage,
   coach: CoachPage,
 };
-
-function initialTheme() {
-  try {
-    const saved = localStorage.getItem('fitness-hub-theme');
-    if (saved === 'dark' || saved === 'light') return saved;
-  } catch {
-    // ignore storage failure
-  }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
 
 function LoadingState() {
   return (
@@ -59,8 +50,8 @@ function ErrorState({ onRetry }) {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState(initialTheme);
-  const [{ tab, workoutId }, setPage] = useState({ tab: 'today' });
+  const [theme, setTheme] = useState(() => document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  const [{ tab, workoutId, section }, setPage] = useState({ tab: 'today' });
   const [data, setData] = useState(null);
   const [choice, setChoice] = useState(readChoice);
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
@@ -90,6 +81,22 @@ export default function App() {
     return () => controller.abort();
   }, [reloadKey]);
 
+  useEffect(() => {
+    function refreshOnReturn() {
+      if (document.visibilityState === 'visible') setReloadKey(k => k + 1);
+    }
+    function resume(event) {
+      if (event.persisted) refreshOnReturn();
+    }
+    document.addEventListener('visibilitychange', refreshOnReturn);
+    window.addEventListener('pageshow', resume);
+    return () => {
+      document.removeEventListener('visibilitychange', refreshOnReturn);
+      window.removeEventListener('pageshow', resume);
+    };
+  }, []);
+
+  const daily = useDailyPlan();
   const Page = PAGES[tab];
   const plan = data && resolvePlan(data, choice);
 
@@ -98,9 +105,9 @@ export default function App() {
     setChoice(selection);
   }
 
-  function navigate(next, workoutId) {
-    setPage({ tab: next, workoutId });
-    window.scrollTo({ top: 0 });
+  function navigate(next, workoutId, section) {
+    setPage({ tab: next, workoutId, section });
+    if (!section) window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   return (
@@ -139,7 +146,8 @@ export default function App() {
         )}
         {data && (
           <Suspense fallback={<LoadingState />}>
-            <Page key={tab} data={data} plan={plan} onChangePlan={changePlan} workoutId={workoutId} onNavigate={navigate} />
+            <Page key={tab} data={data} plan={plan} onChangePlan={changePlan}
+              daily={daily} section={section} workoutId={workoutId} onNavigate={navigate} />
           </Suspense>
         )}
         {data?.lastUpdated && (

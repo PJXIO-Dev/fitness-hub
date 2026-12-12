@@ -30,13 +30,6 @@ export function fmtUpdated(iso) {
   return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
 
-export function greeting() {
-  const h = new Date().getHours();
-  if (h < 12) return 'Good morning';
-  if (h < 18) return 'Good afternoon';
-  return 'Good evening';
-}
-
 export const pct = (value, goal) => (isNum(value) && isNum(goal) && goal > 0 ? (value / goal) * 100 : 0);
 
 export function avg(arr, n = 7) {

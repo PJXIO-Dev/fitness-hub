@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { briefing, checkProgress, dailyState } from './daily.js';
 import { sleepReport, duration } from './sleep.js';
 import { options, resolvePlan, revision } from './plan.js';
 
@@ -50,4 +51,38 @@ test('Repeat uses the latest session with that title and keeps the logged set de
   assert.equal(plan.title, 'Lower');
   assert.match(plan.exercises[0], /6 reps × 40 kg/);
   assert.equal(resolvePlan({}, null), undefined);
+});
+
+test('Rest and checks expire at local midnight, independent of the feed date', () => {
+  const now = new Date(2026, 11, 31, 23, 59);
+  const state = { ...dailyState(null, now), resting: true, checks: ['sleep'] };
+  assert.equal(dailyState(state, now), state);
+  const tomorrow = dailyState(state, new Date(2027, 0, 1, 0, 0));
+  assert.equal(tomorrow.resting, false);
+  assert.deepEqual(tomorrow.checks, []);
+  assert.equal(dailyState({ date: state.date }, now).resting, false);
+});
+
+test('A rest day preserves the plan and replaces only the training check', () => {
+  const plan = resolvePlan(data, null);
+  const today = dailyState();
+  const { training } = checkProgress(data, plan, today);
+  today.checks = [training, 'sleep'];
+  assert.equal(checkProgress(data, plan, today).done, 2);
+  const rest = { ...today, resting: true };
+  assert.equal(checkProgress(data, plan, rest).done, 1);
+  assert.match(briefing(data, plan, true).caption, /Upper/);
+  assert.equal(briefing(data, plan, false).title, 'Press');
+});
+
+test('Coach uses a matching working weight and respects the planned rep ceiling', () => {
+  const plan = { exercises: ['Press', 'Squat: 2 sets of 5-8 reps at 40 kg'] };
+  const sample = { ...data, coach: { todayNote: 'Focus on squats.' } };
+  assert.equal(briefing(sample, plan, false).title, 'Squat');
+  assert.match(briefing(sample, plan, false).detail, /Aim for 7 reps/);
+  const capped = { exercises: ['Squat: 2 sets of 5-6 reps at 40 kg'] };
+  assert.doesNotMatch(briefing(sample, capped, false).detail, /Aim for 7 reps/);
+  const changed = { exercises: ['Squat: 2 sets of 5-8 reps at 50 kg'] };
+  assert.doesNotMatch(briefing(sample, changed, false).detail, /Last time/);
+  assert.equal(briefing(sample, options(sample)[0], false).title, 'Squat');
 });
