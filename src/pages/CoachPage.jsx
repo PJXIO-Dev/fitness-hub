@@ -37,11 +37,6 @@ export default function CoachPage({ data }) {
   const totalSets = plan.reduce((t, p) => t + (p.rx.sets || 0), 0);
   const nothing = !hasItems(flags) && !review && !hasNext;
 
-  const lead =
-    hasNext && next.title
-      ? `Next up: ${next.title}${plan.length ? ` — ${plan.length} exercises, ${totalSets} working sets.` : '.'}`
-      : 'Weekly review, watch-outs and the plan for your next session.';
-
   return (
     <div className="dashboard-grid">
       <section className="hero">
@@ -51,7 +46,6 @@ export default function CoachPage({ data }) {
             {review ? 'Weekly review' : 'Your coach'}
           </p>
           <h1>Coach</h1>
-          <p className="lead">{lead}</p>
           <div className="hero-chips">
             {hasItems(flags) && (
               <span className="hero-chip is-gold">
@@ -76,42 +70,12 @@ export default function CoachPage({ data }) {
         <CoachArt />
       </section>
 
-      {nothing && (
+      {nothing && !coach?.todayNote && (
         <div className="wide-card">
           <EmptyState icon={Speech} title="Nothing from your coach yet">
-            Reviews, flags and the next workout plan appear here once they are written into your data file.
+            Your next workout and weekly review will appear here.
           </EmptyState>
         </div>
-      )}
-
-      {hasItems(flags) && (
-        <Card className="wide-card">
-          <SectionTitle icon={AlertTriangle} tone="fuel" aside={`${flags.length} to watch`}>
-            Flags
-          </SectionTitle>
-          <ul className="coach-flags">
-            {flags.map((f) => (
-              <li key={f} className="flag-item">
-                <span className="chip-icon sm tone-fuel" aria-hidden="true">
-                  <AlertTriangle size={16} strokeWidth={2.3} />
-                </span>
-                <span>{f}</span>
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
-
-      {review && (
-        <Card className="wide-card quote-card">
-          <SectionTitle icon={ClipboardList} aside={`this week · ${readingMinutes(review)} min read`}>
-            Weekly review
-          </SectionTitle>
-          <div className="quote-mark" aria-hidden="true">
-            &ldquo;
-          </div>
-          <p className="reading-text -mt-2">{review}</p>
-        </Card>
       )}
 
       {hasNext && (
@@ -144,7 +108,7 @@ export default function CoachPage({ data }) {
           {!!plan.length && (
             <ol className="plan-list">
               {plan.map((p, i) => (
-                <li key={p.name} className="plan-item">
+                <li key={`${p.name}-${i}`} className="plan-item">
                   <span className="plan-num">{i + 1}</span>
                   <span className="plan-body">
                     <b>{p.name}</b>
@@ -175,6 +139,43 @@ export default function CoachPage({ data }) {
               ))}
             </ol>
           )}
+        </Card>
+      )}
+
+      {hasItems(flags) && (
+        <Card className="wide-card">
+          <SectionTitle icon={AlertTriangle} tone="fuel" aside={`${flags.length} to watch`}>
+            Flags
+          </SectionTitle>
+          <ul className="coach-flags">
+            {flags.map((f) => (
+              <li key={f} className="flag-item">
+                <span className="chip-icon sm tone-fuel" aria-hidden="true">
+                  <AlertTriangle size={16} strokeWidth={2.3} />
+                </span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
+      {coach?.todayNote && (
+        <Card className="wide-card">
+          <SectionTitle icon={Speech}>Today’s note</SectionTitle>
+          <p className="reading-text">{coach.todayNote}</p>
+        </Card>
+      )}
+
+      {review && (
+        <Card className="wide-card quote-card">
+          <SectionTitle icon={ClipboardList} aside={`this week · ${readingMinutes(review)} min read`}>
+            Weekly review
+          </SectionTitle>
+          <div className="quote-mark" aria-hidden="true">
+            &ldquo;
+          </div>
+          <p className="reading-text -mt-2">{review}</p>
         </Card>
       )}
     </div>

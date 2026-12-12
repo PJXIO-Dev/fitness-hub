@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Droplets, Footprints, HeartPulse, Moon, Scale, TrendingUp } from 'lucide-react';
 import ChartCard from '../components/ChartCard.jsx';
+import WeeklyVolume from '../components/WeeklyVolume.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import { hasItems, isNum } from '../lib/fitness.js';
 
@@ -15,6 +16,7 @@ export default function TrendsPage({ data }) {
   const { trends, profile, today } = data;
   const t = trends || {};
   const [range, setRange] = useState(30);
+  const hasWeekly = t.weeklyVolume?.some((w) => w.week && isNum(w.volumeKg));
   const nothing = !['weight', 'sleep', 'restingHr', 'hrv', 'steps'].some((k) => hasItems(t[k]));
   const longest = Math.max(0, ...['weight', 'sleep', 'restingHr', 'hrv', 'steps'].map((k) => (t[k] || []).length));
   const slice = (series) => (series || []).slice(-range);
@@ -29,7 +31,7 @@ export default function TrendsPage({ data }) {
           </span>
           <div>
             <h1>Trends</h1>
-            <p>{span} of body, recovery and activity data.</p>
+            <p>{nothing && hasWeekly ? 'Training volume by week' : `${span} of body, recovery and activity data`}</p>
           </div>
         </div>
         {longest > 7 && (
@@ -43,10 +45,15 @@ export default function TrendsPage({ data }) {
         )}
       </header>
 
-      {nothing && (
+      {hasWeekly && nothing && (
+        <div className="wide-card">
+          <WeeklyVolume series={t.weeklyVolume} />
+        </div>
+      )}
+      {nothing && !hasWeekly && (
         <div className="wide-card">
           <EmptyState icon={TrendingUp} title="No trend data yet">
-            Weight, sleep, heart rate and steps charts appear once your data file includes a few days of history.
+            Track changes here once your first readings sync.
           </EmptyState>
         </div>
       )}

@@ -61,13 +61,13 @@ export default function NutritionPage({ data }) {
           </span>
           <div>
             <h1>Nutrition</h1>
-            <p>Calories, macros and every meal logged today.</p>
+            <p>Today’s intake and targets</p>
           </div>
         </div>
       </header>
 
       {hasMacros && hasTarget && (
-        <Card>
+        <Card className="intake-card">
           <SectionTitle icon={Flame} tone="fuel" aside={`${nf(targets.kcal)} kcal target`}>
             Calories
           </SectionTitle>
@@ -119,7 +119,7 @@ export default function NutritionPage({ data }) {
 
       {hasMacros && (
         <Card>
-          <SectionTitle icon={PieChart} tone="protein" aside="share of calories">
+          <SectionTitle icon={PieChart} tone="protein" aside={kcalFromMacros > 0 ? "share of calories" : "daily targets"}>
             Macro breakdown
           </SectionTitle>
           {kcalFromMacros > 0 && (
@@ -183,7 +183,7 @@ export default function NutritionPage({ data }) {
           ))
         ) : (
           <EmptyState icon={UtensilsCrossed} title="No meals logged yet">
-            Meals show up here with their calories and macros as soon as they are added to your data file.
+            Your meals will appear here with calories and macros.
           </EmptyState>
         )}
       </div>

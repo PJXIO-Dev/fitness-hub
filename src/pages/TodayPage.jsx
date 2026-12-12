@@ -1,101 +1,119 @@
 import React, { useState } from 'react';
 import {
-  ArrowUpRight,
-  Beef,
-  Clock,
-  Dumbbell,
-  Flame,
-  Footprints,
-  HeartPulse,
-  Layers,
-  Moon,
-  NotebookPen,
-  Percent,
-  Scale,
-  Target,
-  Timer,
-  Utensils,
-  Waves,
-  Weight,
+  ArrowRight, ArrowUpRight, Beef, CalendarDays, ChevronRight, Dumbbell,
+  Flame, Footprints, HeartPulse, Moon, Percent, Scale, Sparkles, Target, Waves,
 } from 'lucide-react';
 import { Card, Delta, SectionTitle } from '../components/Card.jsx';
-import EmptyState from '../components/EmptyState.jsx';
-import { HeroArt } from '../components/Icons.jsx';
 import Ring from '../components/Ring.jsx';
 import ActivityRings from '../components/Rings.jsx';
 import Tile from '../components/Tile.jsx';
 import { avg, fmtDay, fmtLongDay, greeting, isNum, nf, parseDay, pct } from '../lib/fitness.js';
-import { fmtDuration, setsOf, workoutGroups } from '../lib/insights.js';
+import { fmtDuration, parsePlanLine, parsePrescription } from '../lib/insights.js';
+import WeeklyVolume from '../components/WeeklyVolume.jsx';
 
-function SectionLink({ children, onClick }) {
+function PanelHeading({ children, action, onClick }) {
   return (
-    <button className="section-link" type="button" onClick={onClick}>
-      {children}
-      <ArrowUpRight size={16} />
-    </button>
+    <div className="panel-heading">
+      <h2>{children}</h2>
+      <button type="button" onClick={onClick} aria-label={action}>
+        <ArrowUpRight size={19} />
+      </button>
+    </div>
   );
 }
 
-function Hero({ data }) {
-  const { profile, today = {}, targets = {}, workouts = [] } = data;
-  const firstName = profile?.name?.split(' ')[0];
-  const initials = (profile?.name || '')
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join('');
-  const last = [...workouts].sort((a, b) => b.date.localeCompare(a.date))[0];
-  const daysAgo =
-    last && today.date ? Math.round((parseDay(today.date) - parseDay(last.date)) / 86400000) : null;
-  const lead =
-    isNum(targets?.kcal) && isNum(targets?.proteinG)
-      ? `Today's target is ${nf(targets.kcal)} kcal with ${nf(targets.proteinG)} g of protein.`
-      : profile?.goal
-        ? `Working toward: ${profile.goal}.`
-        : 'Your training, nutrition and recovery in one place.';
-  const lastLabel =
-    daysAgo == null ? null : daysAgo <= 0 ? 'Last session today' : daysAgo === 1 ? 'Last session yesterday' : `Last session ${daysAgo} days ago`;
+function NextWorkout({ plan, onNavigate }) {
+  const exercises = plan?.exercises || [];
+  const hasPlan = !!plan?.title || exercises.length > 0;
+  const sets = exercises.map((line) => parsePrescription(parsePlanLine(line).prescription).sets);
+  const total = sets.every(isNum) ? sets.reduce((sum, value) => sum + value, 0) : null;
 
   return (
-    <section className="hero">
-      <div>
-        <div className="hero-top">
-          {initials && (
-            <span className="avatar" aria-hidden="true">
-              {initials}
-            </span>
-          )}
-          {today.date && <p className="report-date">{fmtLongDay(today.date)}</p>}
+    <section className="next-session">
+      <p><Dumbbell size={17} /> {hasPlan ? 'Next workout' : 'Training'}</p>
+      <h2>{hasPlan ? plan.title || 'Workout plan' : 'Training history'}</h2>
+      {exercises.length > 0 && (
+        <div className="session-facts">
+          {exercises.length} {exercises.length === 1 ? 'exercise' : 'exercises'}
+          {total > 0 && <span>{total} sets</span>}
         </div>
-        <h1>
-          {greeting(data.lastUpdated)}
-          {firstName ? `, ${firstName}` : ''}
-        </h1>
-        <p className="lead">{lead}</p>
-        <div className="hero-chips">
-          {profile?.goal && (
-            <span className="hero-chip is-gold">
-              <Target size={15} />
-              {profile.goal}
-            </span>
-          )}
-          {workouts.length > 0 && (
-            <span className="hero-chip">
-              <Dumbbell size={15} />
-              {workouts.length} sessions logged
-            </span>
-          )}
-          {lastLabel && (
-            <span className="hero-chip">
-              <Timer size={15} />
-              {lastLabel}
-            </span>
-          )}
+      )}
+      <button type="button" onClick={() => onNavigate(hasPlan ? 'coach' : 'training')}>
+        {hasPlan ? 'View workout' : 'View training'} <ArrowRight size={17} />
+      </button>
+    </section>
+  );
+}
+
+function DailyNutrition({ macros, targets, onNavigate }) {
+  const remaining = isNum(targets?.kcal) && isNum(macros?.kcal) ? targets.kcal - macros.kcal : null;
+  const calories = remaining == null ? macros?.kcal ?? targets?.kcal : Math.abs(remaining);
+  const caption = remaining == null
+    ? (isNum(macros?.kcal) ? 'kcal logged' : 'kcal target')
+    : (remaining < 0 ? 'kcal over' : 'kcal left');
+
+  return (
+    <Card>
+      <PanelHeading action="View nutrition" onClick={() => onNavigate('nutrition')}>Daily nutrition</PanelHeading>
+      <div className="nutrition-summary">
+        {isNum(calories) && (
+          <Ring value={macros?.kcal} goal={targets?.kcal} size={164} stroke={12}
+            color="var(--fuel)" label={`${nf(calories)} ${caption}`}>
+            <Flame size={22} />
+            <b>{nf(calories)}</b>
+            <small>{caption}</small>
+          </Ring>
+        )}
+        <div className="macro-list">
+          {[
+            ['proteinG', 'Protein', 'protein'],
+            ['carbsG', 'Carbs', 'carbs'],
+            ['fatG', 'Fat', 'fat'],
+          ].map(([key, label, tone]) => {
+            const value = macros?.[key];
+            const goal = targets?.[key];
+            if (!isNum(value) && !isNum(goal)) return null;
+            return (
+              <div key={key} className={`tone-${tone}`}>
+                <div className="macro-line">
+                  <b><i className="macro-dot" />{label}</b>
+                  <span>{nf(value)}{isNum(goal) && ` / ${nf(goal)}`} g</span>
+                </div>
+                {goal > 0 && (
+                  <div className="meter">
+                    <i style={{ width: `${Math.min(100, pct(value, goal))}%` }} />
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
-      <HeroArt />
-    </section>
+    </Card>
+  );
+}
+
+function RecentWorkouts({ workouts, onNavigate }) {
+  return (
+    <Card>
+      <PanelHeading action="View all training" onClick={() => onNavigate('training')}>Recent workouts</PanelHeading>
+      {workouts.map((workout) => (
+        <button className="recent-row" key={workout.id} onClick={() => onNavigate('training', workout.id)}>
+          <span className="recent-date">
+            {fmtDay(workout.date, { month: 'short' })}
+            <b>{parseDay(workout.date).getDate()}</b>
+          </span>
+          <span>
+            <b>{workout.title}</b>
+            <small>{[
+              fmtDuration(workout.durationMin),
+              isNum(workout.volumeKg) && `${nf(workout.volumeKg)} kg`,
+            ].filter(Boolean).join(' · ')}</small>
+          </span>
+          <ChevronRight size={17} />
+        </button>
+      ))}
+    </Card>
   );
 }
 
@@ -122,6 +140,18 @@ function DailySteps({ today, trend }) {
     : sel.isToday
       ? 'No steps recorded yet today'
       : 'No steps recorded';
+
+  if (!withValues.length) {
+    return (
+      <Card className="quiet-steps">
+        <SectionTitle icon={Footprints} tone="move">Daily steps</SectionTitle>
+        <strong className="font-display">{hasGoal ? nf(today.stepsGoal) : '–'}</strong>
+        <span>{hasGoal ? ' step goal' : ' steps'}</span>
+        <p>No steps recorded in the last seven days.</p>
+        {isNum(today.activeKcal) && <p>{nf(today.activeKcal)} active kcal today</p>}
+      </Card>
+    );
+  }
 
   return (
     <section className="steps-panel">
@@ -156,42 +186,34 @@ function DailySteps({ today, trend }) {
             size={92}
             stroke={9}
             color="var(--accent)"
-            label={`${nf(pct(sel.value || 0, today.stepsGoal))}% of step goal`}
+            label={hasSteps ? `${nf(pct(sel.value, today.stepsGoal))}% of step goal` : 'No steps recorded'}
           >
-            <b>{hasSteps ? `${nf(pct(sel.value, today.stepsGoal))}%` : '0%'}</b>
+            <b>{hasSteps ? `${nf(pct(sel.value, today.stepsGoal))}%` : '–'}</b>
           </Ring>
         )}
       </div>
-      {!!withValues.length && (
-        <figure className="steps-history">
-          <figcaption>
-            {fmtDay(sel.date, { weekday: 'short', month: 'short', day: 'numeric' })}
-            <span>last 7 days</span>
-          </figcaption>
-          <div className="step-columns">
-            {days.map((d) => (
-              <div key={d.date} title={isNum(d.value) ? `${fmtDay(d.date)} · ${nf(d.value)} steps` : fmtDay(d.date)}>
-                <span className="bar-slot">
-                  {d.date === sel.date && isNum(d.value) && <b className="bar-value">{nf(d.value)}</b>}
-                </span>
-                <span className="bar-well">
-                  <i
-                    style={{ height: `${isNum(d.value) ? (100 * d.value) / max : 0}%` }}
-                    className={d.date === sel.date ? 'current-bar' : ''}
-                  />
-                </span>
-                <small>{fmtDay(d.date, { weekday: 'short' })}</small>
-              </div>
-            ))}
-          </div>
-        </figure>
-      )}
-      {!withValues.length && (
-        <p className="steps-empty">
-          <Footprints size={15} aria-hidden="true" />
-          Your last seven days of steps appear here once your data syncs.
-        </p>
-      )}
+      <figure className="steps-history">
+        <figcaption>
+          {fmtDay(sel.date, { weekday: 'short', month: 'short', day: 'numeric' })}
+          <span>last 7 days</span>
+        </figcaption>
+        <div className="step-columns">
+          {days.map((d) => (
+            <div key={d.date} title={isNum(d.value) ? `${fmtDay(d.date)} · ${nf(d.value)} steps` : fmtDay(d.date)}>
+              <span className="bar-slot">
+                {d.date === sel.date && isNum(d.value) && <b className="bar-value">{nf(d.value)}</b>}
+              </span>
+              <span className="bar-well">
+                <i
+                  style={{ height: `${isNum(d.value) ? (100 * d.value) / max : 0}%` }}
+                  className={d.date === sel.date ? 'current-bar' : ''}
+                />
+              </span>
+              <small>{fmtDay(d.date, { weekday: 'short' })}</small>
+            </div>
+          ))}
+        </div>
+      </figure>
       {isNum(today.activeKcal) && (
         <div className="active-energy">
           <Flame size={16} />
@@ -200,49 +222,6 @@ function DailySteps({ today, trend }) {
         </div>
       )}
     </section>
-  );
-}
-
-function LatestSession({ workout, onNavigate }) {
-  if (!workout) return null;
-  const groups = workoutGroups(workout);
-  const sets = (workout.exercises || []).reduce((t, e) => t + setsOf(e), 0);
-  return (
-    <Card className="is-interactive">
-      <SectionTitle icon={Dumbbell} tone="move" aside={fmtDay(workout.date, { weekday: 'short', month: 'short', day: 'numeric' })}>
-        Latest session
-      </SectionTitle>
-      <h3 className="font-display text-xl font-bold tracking-tight">{workout.title}</h3>
-      <div className="workout-meta">
-        {isNum(workout.durationMin) && (
-          <span>
-            <Clock size={13} /> {fmtDuration(workout.durationMin)}
-          </span>
-        )}
-        {isNum(workout.volumeKg) && (
-          <span>
-            <Weight size={13} /> {nf(workout.volumeKg)} kg
-          </span>
-        )}
-        {sets > 0 && (
-          <span>
-            <Layers size={13} /> {sets} sets
-          </span>
-        )}
-      </div>
-      {!!groups.length && (
-        <div className="workout-chips">
-          {groups.map((g) => (
-            <span key={g.id} className="chip">
-              {g.label} · {g.sets}
-            </span>
-          ))}
-        </div>
-      )}
-      <div className="mt-2">
-        <SectionLink onClick={() => onNavigate('training')}>View training</SectionLink>
-      </div>
-    </Card>
   );
 }
 
@@ -295,19 +274,17 @@ export default function TodayPage({ data, onNavigate }) {
     },
   ].filter(Boolean);
 
-  const macros = [
-    ['proteinG', 'Protein', 'var(--protein)', 'tone-protein'],
-    ['carbsG', 'Carbs', 'var(--carbs)', 'tone-carbs'],
-    ['fatG', 'Fat', 'var(--fat)', 'tone-fat'],
-  ].filter(([key]) => isNum(macrosToday?.[key]) || isNum(targets?.[key]));
-
   const sleepMinutes = isNum(today?.sleepHours) ? Math.round(today.sleepHours * 60) : null;
   const sleepAvg = avg(t.sleep);
   const hrAvg = avg(t.restingHr);
   const hrvAvg = avg(t.hrv);
   const weightGap =
     isNum(today?.weightKg) && isNum(profile?.targetWeightKg) ? today.weightKg - profile.targetWeightKg : null;
-  const latest = [...workouts].sort((a, b) => b.date.localeCompare(a.date))[0];
+  const recent = [...workouts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const firstName = profile?.name?.trim().split(/\s+/)[0];
+  const hasNutrition = ['kcal', 'proteinG', 'carbsG', 'fatG'].some(
+    (key) => isNum(targets?.[key]) || isNum(macrosToday?.[key]),
+  );
   const notYet = 'Not logged yet';
 
   const tiles = [
@@ -404,103 +381,58 @@ export default function TodayPage({ data, onNavigate }) {
   ];
 
   return (
-    <div className="dashboard-grid">
-      <Hero data={data} />
+    <div className="dashboard-grid overview">
+      <header className="welcome">
+        <h1>{greeting(data.lastUpdated)}{firstName && `, ${firstName}`}</h1>
+        <div>
+          {today.date && <time dateTime={today.date}><CalendarDays size={16} />{fmtLongDay(today.date)}</time>}
+          {profile?.goal && <span><Target size={16} />{profile.goal}</span>}
+        </div>
+      </header>
+      <NextWorkout plan={coach?.nextWorkout} onNavigate={onNavigate} />
+      <WeeklyVolume series={t.weeklyVolume} />
+      {hasNutrition && <DailyNutrition macros={macrosToday} targets={targets} onNavigate={onNavigate} />}
+      {!!recent.length && <RecentWorkouts workouts={recent} onNavigate={onNavigate} />}
 
-      {!!rings.length && (
+      {coach?.todayNote && (
+        <Card className="coach-note">
+          <PanelHeading action="View coach" onClick={() => onNavigate('coach')}>
+            <Sparkles size={19} /> Coach note
+          </PanelHeading>
+          <p>{coach.todayNote}</p>
+        </Card>
+      )}
+      <DailySteps today={today} trend={t.steps} />
+
+      {rings.some((item) => isNum(item.value) && item.value > 0) && (
         <Card>
-          <SectionTitle icon={Target} aside="today">
-            Daily goals
-          </SectionTitle>
+          <SectionTitle icon={Target}>Daily goals</SectionTitle>
           <ActivityRings rings={rings} />
         </Card>
       )}
-
-      <DailySteps today={today} trend={t.steps} />
-
-      {macros.length > 0 && (
-        <Card>
-          <SectionTitle icon={Utensils} tone="fuel" aside={isNum(targets?.kcal) ? `${nf(targets.kcal)} kcal target` : undefined}>
-            Daily nutrition
-          </SectionTitle>
-          {isNum(macrosToday?.kcal) && (
-            <div className="nutrition-total">
-              <strong>{nf(macrosToday.kcal)}</strong> kcal
-              {isNum(targets?.kcal) && (
-                <p>
-                  {macrosToday.kcal > targets.kcal
-                    ? `${nf(macrosToday.kcal - targets.kcal)} kcal over ${nf(targets.kcal)}`
-                    : `${nf(targets.kcal - macrosToday.kcal)} kcal remaining of ${nf(targets.kcal)}`}
-                </p>
-              )}
-            </div>
-          )}
-          <div className="macro-list">
-            {macros.map(([key, label, color, tone]) => (
-              <div key={key}>
-                <div className="macro-line">
-                  <b>
-                    <i className="macro-dot" style={{ background: color }} />
-                    {label}
-                  </b>
-                  <span>
-                    {nf(macrosToday?.[key])}
-                    {isNum(targets?.[key]) && ` / ${nf(targets[key])}`} g
-                  </span>
-                </div>
-                {isNum(macrosToday?.[key]) && targets?.[key] > 0 && (
-                  <div className={`meter ${tone}`}>
-                    <i style={{ width: `${Math.min(100, pct(macrosToday[key], targets[key]))}%`, background: color }} />
-                  </div>
-                )}
-              </div>
+      <Card className="wide-card">
+        <SectionTitle icon={HeartPulse} tone="heart">Body &amp; recovery</SectionTitle>
+        {tiles.some((tile) => !tile.empty) ? (
+          <div className="tiles">
+            {tiles.map((tile) => (
+              <Tile
+                key={tile.key}
+                icon={tile.icon}
+                tone={tile.tone}
+                label={tile.label}
+                value={tile.value}
+                unit={tile.unit}
+                sub={tile.sub}
+                spark={tile.spark}
+                sparkColor={tile.sparkColor}
+                empty={tile.empty}
+              />
             ))}
           </div>
-          <SectionLink onClick={() => onNavigate('nutrition')}>View nutrition</SectionLink>
-        </Card>
-      )}
-
-      <Card>
-        <SectionTitle icon={HeartPulse} tone="heart" aside="latest readings">
-          Body &amp; recovery
-        </SectionTitle>
-        <div className="tiles">
-          {tiles.map((tile) => (
-            <Tile
-              key={tile.key}
-              icon={tile.icon}
-              tone={tile.tone}
-              label={tile.label}
-              value={tile.value}
-              unit={tile.unit}
-              sub={tile.sub}
-              spark={tile.spark}
-              sparkColor={tile.sparkColor}
-              empty={tile.empty}
-            />
-          ))}
-        </div>
+        ) : (
+          <p className="text-sm text-muted">No weight, body fat, sleep or heart readings yet.</p>
+        )}
       </Card>
-
-      <LatestSession workout={latest} onNavigate={onNavigate} />
-
-      {coach?.todayNote ? (
-        <Card className="quote-card">
-          <SectionTitle icon={NotebookPen}>Coach note</SectionTitle>
-          <div className="quote-mark" aria-hidden="true">
-            &ldquo;
-          </div>
-          <p className="reading-text -mt-2">{coach.todayNote}</p>
-          <SectionLink onClick={() => onNavigate('coach')}>View coach</SectionLink>
-        </Card>
-      ) : (
-        <Card>
-          <SectionTitle icon={NotebookPen}>Coach note</SectionTitle>
-          <EmptyState icon={NotebookPen} title="No note for today">
-            Your coach notes appear here once a review has been written.
-          </EmptyState>
-        </Card>
-      )}
     </div>
   );
 }
