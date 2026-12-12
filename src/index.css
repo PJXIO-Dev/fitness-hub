@@ -2148,3 +2148,31 @@ button:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
+.bodycomp-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 680px) {
+  .bodycomp-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+.set-pill.is-warmup {
+  border-style: dashed;
+  color: var(--muted);
+  background: transparent;
+}
+.set-marker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.set-legend {
+  margin: -4px 0 2px;
+  color: var(--muted);
+  font-size: 12px;
+}

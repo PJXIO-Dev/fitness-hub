@@ -19,6 +19,30 @@ import Tile from '../components/Tile.jsx';
 import { fmtDay, hasItems, isNum, nf, parseDay } from '../lib/fitness.js';
 import { fmtDuration, muscleSets, setsOf, trainingSummary, weeklySessions, workoutGroups } from '../lib/insights.js';
 
+function loadLabel(s) {
+  return s.weightKg > 0 ? `${nf(s.weightKg, 1)} kg` : 'BW';
+}
+
+function setMeasure(s) {
+  if (s.reps != null) return String(s.reps);
+  if (s.distanceMeters != null) {
+    return s.distanceMeters >= 1000 ? `${nf(s.distanceMeters / 1000, 2)} km` : `${nf(s.distanceMeters)} m`;
+  }
+  if (s.durationSeconds != null) {
+    const m = Math.floor(s.durationSeconds / 60);
+    const sec = Math.round(s.durationSeconds % 60);
+    return `${m ? `${m}m ` : ''}${sec}s`;
+  }
+  return null;
+}
+
+function setMarker(s) {
+  if (s.type === 'warmup') return 'W';
+  if (s.type === 'dropset') return 'D';
+  if (s.type === 'failure') return 'F';
+  return null;
+}
+
 function WorkoutCard({ w, maxVolume, selected }) {
   const [open, setOpen] = useState(selected);
   const button = React.useRef(null);
@@ -78,16 +102,26 @@ function WorkoutCard({ w, maxVolume, selected }) {
                 <span>{setsOf(ex)} sets</span>
               </div>
               <div className="set-row">
-                {(ex.sets || []).map((s, j) => (
-                  <span key={j} className="set-pill">
-                    {s.weightKg > 0 ? `${nf(s.weightKg, 1)} kg` : 'BW'}
-                    {isNum(s.reps) && (
-                      <>
-                        <small>×</small> {s.reps}
-                      </>
-                    )}
-                  </span>
-                ))}
+                {(ex.sets || []).map((s, j) => {
+                  const marker = setMarker(s);
+                  const measure = setMeasure(s);
+                  const warmup = s.type === 'warmup';
+                  return (
+                    <span
+                      key={j}
+                      className={`set-pill${warmup ? ' is-warmup' : ''}`}
+                      title={warmup ? 'Warm-up set' : s.type && s.type !== 'normal' ? s.type : undefined}
+                    >
+                      {marker && <small className="set-marker">{marker}</small>}
+                      {loadLabel(s)}
+                      {measure != null && (
+                        <>
+                          <small>×</small> {measure}
+                        </>
+                      )}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           ))}
@@ -195,6 +229,11 @@ export default function TrainingPage({ data, workoutId }) {
           <SectionTitle icon={Dumbbell} tone="move" aside="tap a session to expand">
             Recent workouts
           </SectionTitle>
+          {sorted.some((w) => (w.exercises || []).some((e) => (e.sets || []).some((st) => st.type === 'warmup'))) && (
+            <p className="set-legend">
+              <span className="set-marker">W</span> = warm-up set (dashed)
+            </p>
+          )}
           {sorted.map((w) => (
             <WorkoutCard selected={!!workoutId && workoutId === w.id} key={w.id} w={w} maxVolume={maxVolume} />
           ))}

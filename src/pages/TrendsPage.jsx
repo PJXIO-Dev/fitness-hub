@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Droplets, Footprints, HeartPulse, Moon, Scale, TrendingUp } from 'lucide-react';
+import BodyComposition from '../components/BodyComposition.jsx';
 import ChartCard from '../components/ChartCard.jsx';
 import WeeklyVolume from '../components/WeeklyVolume.jsx';
 import WorkoutReports from '../components/WorkoutReports.jsx';
@@ -122,6 +123,7 @@ export default function TrendsPage({ data }) {
           )}
         </>
       )}
+      <BodyComposition />
     </div>
   );
 }
