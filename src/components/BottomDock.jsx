@@ -1,11 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { LayoutGrid, Dumbbell, Salad, Sparkles, TrendingUp } from 'lucide-react';
+import { LayoutGrid, Dumbbell, Salad, BedDouble, Sparkles, TrendingUp } from 'lucide-react';
 
 const tabs = [
   { id: 'today', label: 'Today', Icon: LayoutGrid },
   { id: 'training', label: 'Training', Icon: Dumbbell },
   { id: 'nutrition', label: 'Nutrition', Icon: Salad },
+  { id: 'sleep', label: 'Sleep', Icon: BedDouble },
   { id: 'trends', label: 'Trends', Icon: TrendingUp },
   { id: 'coach', label: 'Coach', Icon: Sparkles },
 ];

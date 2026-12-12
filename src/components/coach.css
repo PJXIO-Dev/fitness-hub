@@ -1,0 +1,82 @@
+.coach-jumps {
+  display: flex;
+  gap: 7px;
+  margin-top: 18px;
+}
+.coach-jumps button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  max-width: 152px;
+  min-height: 46px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--feature-chip);
+  border: 1px solid var(--feature-line);
+  border-radius: 16px;
+  gap: 6px;
+}
+.coach-jumps svg { color: var(--accent); }
+.coach-jumps button:active, .coach-jumps button:hover { border-color: var(--accent); }
+.note-sections { display: grid; gap: 14px; }
+.note-sections h3 { font-weight: 800; color: var(--accent); font-size: 14px; margin-bottom: 3px; }
+.note-sections p { font-size: 15px; line-height: 1.58; max-width: 70ch; }
+.note-sections > div + div { border-top: 1px solid var(--line); padding-top: 14px; }
+.coach-flags { display: grid; gap: 16px; }
+.coach-flags li { border-left: 3px solid color-mix(in srgb,var(--fuel) 65%,var(--surface)); padding-left: 13px; }
+.coach-flags h3 { color: var(--fuel); }
+.sleep-link, .tile-link, .plan-edit, .editor-actions button, .custom-notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 750;
+}
+.sleep-link { background: var(--sleep-soft); color: var(--sleep); padding: 18px; border-radius: var(--radius-sm); gap: 12px; }
+.sleep-link svg:last-child { margin-left: auto; }
+.tile-link { gap: 2px; }
+.tile-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.plan-edit, .editor-actions button { font-size: 13px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); padding: 0 12px; min-height: 44px; }
+.custom-notice { justify-content: space-between; color: var(--muted); font-size: 13px; margin: -8px 0 6px; }
+.custom-notice button { min-height: 44px; color: var(--accent); flex-shrink: 0; }
+.plan-editor h3 { font-size: 14px; font-weight: 750; margin-bottom: 8px; }
+.plan-editor details { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; }
+.plan-editor summary, .plan-editor details button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.plan-editor details svg { flex-shrink: 0; }
+.plan-editor details button { border-top: 1px solid var(--line); }
+.plan-editor summary::-webkit-details-marker { display: none; }
+.plan-editor details[open] summary svg { transform: rotate(180deg); }
+.plan-editor details small { display: block; color: var(--muted); font-size: 12px; }
+.plan-editor details [aria-pressed=true] { color: var(--accent); }
+.plan-editor p { color: var(--muted); font-size: 13px; margin-bottom: 12px; max-width: 60ch; }
+.plan-editor li { display: flex; align-items: center; border-top: 1px solid var(--line); font-size: 14px; font-weight: 650; padding: 5px 0; gap: 4px; }
+.plan-editor li span { flex: 1; }
+.plan-editor li button { display: grid; place-items: center; width: 44px; height: 44px; background: var(--surface-2); border-radius: 14px; color: var(--accent); }
+.plan-editor li button:disabled { opacity: .3; }
+.editor-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+.editor-actions button:last-child { color: #17241e; background: var(--lime); }
+@media (min-width: 781px) {
+  .wide-card > .note-sections, .coach-flags { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .wide-card > .note-sections > div + div { border-top: none; padding-top: 0; }
+}
+@media (max-width: 1120px) {
+  .coach-jumps button { flex-direction: column; gap: 5px; padding: 10px 0; font-size: clamp(11px,3.2vw,13px); }
+  .coach-jumps svg:last-child { display: none; }
+}
+@media (max-width: 375px) {
+  .coach-jumps { gap: 4px; }
+  .plan-edit { font-size: 12px; padding-inline: 8px; }
+  #next .section-title { gap: 5px; }
+  #next .section-title h2 { gap: 6px; font-size: 15px; }
+}

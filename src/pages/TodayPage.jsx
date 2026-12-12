@@ -9,6 +9,8 @@ import ActivityRings from '../components/Rings.jsx';
 import Tile from '../components/Tile.jsx';
 import { avg, fmtDay, fmtLongDay, greeting, isNum, nf, parseDay, pct } from '../lib/fitness.js';
 import { fmtDuration, parsePlanLine, parsePrescription } from '../lib/insights.js';
+import Note from '../components/Note.jsx';
+import { sleepGoal } from '../lib/sleep.js';
 import WeeklyVolume from '../components/WeeklyVolume.jsx';
 
 function PanelHeading({ children, action, onClick }) {
@@ -225,7 +227,7 @@ function DailySteps({ today, trend }) {
   );
 }
 
-export default function TodayPage({ data, onNavigate }) {
+export default function TodayPage({ data, plan, onNavigate }) {
   const { profile, today = {}, targets = {}, macrosToday = {}, trends, coach, workouts = [] } = data;
   const t = trends || {};
   const spark = (key) => (t[key] || []).map((d) => d.value).filter(isNum);
@@ -268,7 +270,7 @@ export default function TodayPage({ data, onNavigate }) {
       tone: 'sleep',
       color: 'var(--sleep)',
       value: today.sleepHours,
-      goal: 8,
+      goal: sleepGoal(data) / 60,
       unit: 'h',
       digits: 1,
     },
@@ -281,7 +283,8 @@ export default function TodayPage({ data, onNavigate }) {
   const weightGap =
     isNum(today?.weightKg) && isNum(profile?.targetWeightKg) ? today.weightKg - profile.targetWeightKg : null;
   const recent = [...workouts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
-  const firstName = profile?.name?.trim().split(/\s+/)[0];
+  // The feed's profile name can be a placeholder. Use the dashboard owner's handle.
+  const displayName = import.meta.env.VITE_DISPLAY_NAME || 'PJXIO';
   const hasNutrition = ['kcal', 'proteinG', 'carbsG', 'fatG'].some(
     (key) => isNum(targets?.[key]) || isNum(macrosToday?.[key]),
   );
@@ -383,13 +386,13 @@ export default function TodayPage({ data, onNavigate }) {
   return (
     <div className="dashboard-grid overview">
       <header className="welcome">
-        <h1>{greeting(data.lastUpdated)}{firstName && `, ${firstName}`}</h1>
+        <h1>{greeting()}, {displayName}</h1>
         <div>
           {today.date && <time dateTime={today.date}><CalendarDays size={16} />{fmtLongDay(today.date)}</time>}
           {profile?.goal && <span><Target size={16} />{profile.goal}</span>}
         </div>
       </header>
-      <NextWorkout plan={coach?.nextWorkout} onNavigate={onNavigate} />
+      <NextWorkout plan={plan} onNavigate={onNavigate} />
       <WeeklyVolume series={t.weeklyVolume} />
       {hasNutrition && <DailyNutrition macros={macrosToday} targets={targets} onNavigate={onNavigate} />}
       {!!recent.length && <RecentWorkouts workouts={recent} onNavigate={onNavigate} />}
@@ -399,7 +402,7 @@ export default function TodayPage({ data, onNavigate }) {
           <PanelHeading action="View coach" onClick={() => onNavigate('coach')}>
             <Sparkles size={19} /> Coach note
           </PanelHeading>
-          <p>{coach.todayNote}</p>
+          <Note text={coach.todayNote} />
         </Card>
       )}
       <DailySteps today={today} trend={t.steps} />
@@ -417,6 +420,7 @@ export default function TodayPage({ data, onNavigate }) {
             {tiles.map((tile) => (
               <Tile
                 key={tile.key}
+                onClick={tile.key === 'sleep' ? () => onNavigate('sleep') : undefined}
                 icon={tile.icon}
                 tone={tile.tone}
                 label={tile.label}

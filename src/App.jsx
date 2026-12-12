@@ -7,7 +7,9 @@ import TodayPage from './pages/TodayPage.jsx';
 import NutritionPage from './pages/NutritionPage.jsx';
 import CoachPage from './pages/CoachPage.jsx';
 import { fmtUpdated, loadFitness } from './lib/fitness.js';
+import { readChoice, saveChoice, resolvePlan } from './lib/plan.js';
 
+const SleepPage = lazy(() => import('./pages/SleepPage.jsx'));
 const TrainingPage = lazy(() => import('./pages/TrainingPage.jsx'));
 const TrendsPage = lazy(() => import('./pages/TrendsPage.jsx'));
 
@@ -15,6 +17,7 @@ const PAGES = {
   today: TodayPage,
   training: TrainingPage,
   nutrition: NutritionPage,
+  sleep: SleepPage,
   trends: TrendsPage,
   coach: CoachPage,
 };
@@ -59,7 +62,7 @@ export default function App() {
   const [theme, setTheme] = useState(initialTheme);
   const [{ tab, workoutId }, setPage] = useState({ tab: 'today' });
   const [data, setData] = useState(null);
-  const initials = data?.profile?.name?.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('');
+  const [choice, setChoice] = useState(readChoice);
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -88,6 +91,12 @@ export default function App() {
   }, [reloadKey]);
 
   const Page = PAGES[tab];
+  const plan = data && resolvePlan(data, choice);
+
+  function changePlan(selection) {
+    saveChoice(selection);
+    setChoice(selection);
+  }
 
   function navigate(next, workoutId) {
     setPage({ tab: next, workoutId });
@@ -116,7 +125,6 @@ export default function App() {
             >
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            {initials && <span className="avatar" title={data.profile.name}>{initials}</span>}
           </div>
         </div>
       </header>
@@ -131,7 +139,7 @@ export default function App() {
         )}
         {data && (
           <Suspense fallback={<LoadingState />}>
-            <Page key={tab} data={data} workoutId={workoutId} onNavigate={navigate} />
+            <Page key={tab} data={data} plan={plan} onChangePlan={changePlan} workoutId={workoutId} onNavigate={navigate} />
           </Suspense>
         )}
         {data?.lastUpdated && (

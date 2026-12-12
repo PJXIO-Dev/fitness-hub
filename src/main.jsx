@@ -5,6 +5,7 @@ import '@fontsource-variable/sora';
 import App from './App.jsx';
 import './index.css';
 import './overview.css';
+import './components/coach.css';
 import './components/reports.css';
 
 createRoot(document.getElementById('root')).render(
