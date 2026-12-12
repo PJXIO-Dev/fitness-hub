@@ -1,13 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Activity, Dumbbell, Salad, Speech, TrendingUp } from 'lucide-react';
+import { LayoutGrid, Dumbbell, Salad, Sparkles, TrendingUp } from 'lucide-react';
 
 const tabs = [
-  { id: 'today', label: 'Today', Icon: Activity },
+  { id: 'today', label: 'Today', Icon: LayoutGrid },
   { id: 'training', label: 'Training', Icon: Dumbbell },
   { id: 'nutrition', label: 'Nutrition', Icon: Salad },
   { id: 'trends', label: 'Trends', Icon: TrendingUp },
-  { id: 'coach', label: 'Coach', Icon: Speech },
+  { id: 'coach', label: 'Coach', Icon: Sparkles },
 ];
 
 export default function BottomDock({ activeTab, onChangeTab }) {

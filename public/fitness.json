@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T00:42:29+03:00",
+  "lastUpdated": "2026-12-12T22:55:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -8,15 +8,15 @@
   },
   "today": {
     "date": "2026-12-12",
-    "steps": null,
+    "steps": 8768,
     "stepsGoal": 10000,
-    "activeKcal": null,
-    "restingHr": null,
-    "hrv": null,
-    "sleepHours": null,
+    "activeKcal": 376,
+    "restingHr": 63,
+    "hrv": 78,
+    "sleepHours": 7.6,
     "sleepScore": null,
-    "weightKg": null,
-    "bodyFatPct": null
+    "weightKg": 68.1,
+    "bodyFatPct": 15.9
   },
   "targets": {
     "kcal": 2800,
@@ -32,6 +32,83 @@
     "fatG": 0
   },
   "workouts": [
+    {
+      "id": "29b13249-c391-4bbe-8e15-28e2dce71396",
+      "date": "2026-12-12",
+      "title": "Quads - Calvs & ABS M2",
+      "durationMin": 91,
+      "exercises": [
+        {
+          "name": "Standing Calf Raise (Machine)",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 65
+            },
+            {
+              "reps": 12,
+              "weightKg": 135
+            },
+            {
+              "reps": 7,
+              "weightKg": 135
+            },
+            {
+              "reps": 8,
+              "weightKg": 105
+            }
+          ]
+        },
+        {
+          "name": "Walking Lunge (Dumbbell)",
+          "sets": [
+            {
+              "reps": null,
+              "weightKg": 20
+            },
+            {
+              "reps": null,
+              "weightKg": 20
+            }
+          ]
+        },
+        {
+          "name": "Seated Calf Raise",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 35
+            },
+            {
+              "reps": 12,
+              "weightKg": 40
+            },
+            {
+              "reps": 10,
+              "weightKg": 40
+            }
+          ]
+        },
+        {
+          "name": "Leg Extension (Machine)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 95
+            },
+            {
+              "reps": 8,
+              "weightKg": 95
+            },
+            {
+              "reps": 5,
+              "weightKg": 95
+            }
+          ]
+        }
+      ],
+      "volumeKg": 7080
+    },
     {
       "id": "7f43dff9-0071-4b9e-bf32-63e7ada39314",
       "date": "2026-12-10",
@@ -972,11 +1049,584 @@
     }
   ],
   "trends": {
-    "weight": [],
-    "steps": [],
-    "sleep": [],
-    "restingHr": [],
-    "hrv": [],
+    "weight": [
+      {
+        "date": "2026-11-15",
+        "value": 68
+      },
+      {
+        "date": "2026-11-20",
+        "value": 67.4
+      },
+      {
+        "date": "2026-11-22",
+        "value": 68.1
+      },
+      {
+        "date": "2026-11-23",
+        "value": 67.6
+      },
+      {
+        "date": "2026-11-24",
+        "value": 68.1
+      },
+      {
+        "date": "2026-11-27",
+        "value": 67.4
+      },
+      {
+        "date": "2026-11-28",
+        "value": 67.7
+      },
+      {
+        "date": "2026-11-29",
+        "value": 68.1
+      },
+      {
+        "date": "2026-11-30",
+        "value": 67.9
+      },
+      {
+        "date": "2026-12-01",
+        "value": 68.6
+      },
+      {
+        "date": "2026-12-02",
+        "value": 68.3
+      },
+      {
+        "date": "2026-12-04",
+        "value": 68.2
+      },
+      {
+        "date": "2026-12-05",
+        "value": 67.9
+      },
+      {
+        "date": "2026-12-06",
+        "value": 68.4
+      },
+      {
+        "date": "2026-12-07",
+        "value": 68.9
+      },
+      {
+        "date": "2026-12-08",
+        "value": 68.3
+      },
+      {
+        "date": "2026-12-10",
+        "value": 68.8
+      },
+      {
+        "date": "2026-12-11",
+        "value": 68.1
+      }
+    ],
+    "steps": [
+      {
+        "date": "2026-11-12",
+        "value": 11019
+      },
+      {
+        "date": "2026-11-13",
+        "value": 6541
+      },
+      {
+        "date": "2026-11-14",
+        "value": 10757
+      },
+      {
+        "date": "2026-11-15",
+        "value": 11615
+      },
+      {
+        "date": "2026-11-16",
+        "value": 11319
+      },
+      {
+        "date": "2026-11-17",
+        "value": 13314
+      },
+      {
+        "date": "2026-11-18",
+        "value": 21306
+      },
+      {
+        "date": "2026-11-19",
+        "value": 14043
+      },
+      {
+        "date": "2026-11-20",
+        "value": 6123
+      },
+      {
+        "date": "2026-11-21",
+        "value": 9198
+      },
+      {
+        "date": "2026-11-22",
+        "value": 10919
+      },
+      {
+        "date": "2026-11-23",
+        "value": 10741
+      },
+      {
+        "date": "2026-11-24",
+        "value": 11258
+      },
+      {
+        "date": "2026-11-25",
+        "value": 9972
+      },
+      {
+        "date": "2026-11-26",
+        "value": 9290
+      },
+      {
+        "date": "2026-11-27",
+        "value": 8938
+      },
+      {
+        "date": "2026-11-28",
+        "value": 8045
+      },
+      {
+        "date": "2026-11-29",
+        "value": 11575
+      },
+      {
+        "date": "2026-11-30",
+        "value": 11073
+      },
+      {
+        "date": "2026-12-01",
+        "value": 8941
+      },
+      {
+        "date": "2026-12-02",
+        "value": 13232
+      },
+      {
+        "date": "2026-12-03",
+        "value": 8243
+      },
+      {
+        "date": "2026-12-04",
+        "value": 10150
+      },
+      {
+        "date": "2026-12-05",
+        "value": 8649
+      },
+      {
+        "date": "2026-12-06",
+        "value": 11370
+      },
+      {
+        "date": "2026-12-07",
+        "value": 12506
+      },
+      {
+        "date": "2026-12-08",
+        "value": 10826
+      },
+      {
+        "date": "2026-12-09",
+        "value": 10964
+      },
+      {
+        "date": "2026-12-10",
+        "value": 10231
+      },
+      {
+        "date": "2026-12-11",
+        "value": 7754
+      },
+      {
+        "date": "2026-12-12",
+        "value": 8768
+      }
+    ],
+    "sleep": [
+      {
+        "date": "2026-11-12",
+        "value": 6.52
+      },
+      {
+        "date": "2026-11-13",
+        "value": 4.77
+      },
+      {
+        "date": "2026-11-14",
+        "value": 6.98
+      },
+      {
+        "date": "2026-11-15",
+        "value": 4.47
+      },
+      {
+        "date": "2026-11-16",
+        "value": 4.88
+      },
+      {
+        "date": "2026-11-17",
+        "value": 4.68
+      },
+      {
+        "date": "2026-11-18",
+        "value": 5.3
+      },
+      {
+        "date": "2026-11-19",
+        "value": 5.9
+      },
+      {
+        "date": "2026-11-20",
+        "value": 9.17
+      },
+      {
+        "date": "2026-11-21",
+        "value": 3.15
+      },
+      {
+        "date": "2026-11-22",
+        "value": 5.07
+      },
+      {
+        "date": "2026-11-23",
+        "value": 6.2
+      },
+      {
+        "date": "2026-11-24",
+        "value": 6.02
+      },
+      {
+        "date": "2026-11-25",
+        "value": 8.43
+      },
+      {
+        "date": "2026-11-26",
+        "value": 5.28
+      },
+      {
+        "date": "2026-11-27",
+        "value": 5.92
+      },
+      {
+        "date": "2026-11-28",
+        "value": 8.48
+      },
+      {
+        "date": "2026-11-29",
+        "value": 4.65
+      },
+      {
+        "date": "2026-11-30",
+        "value": 6.27
+      },
+      {
+        "date": "2026-12-01",
+        "value": 6.22
+      },
+      {
+        "date": "2026-12-02",
+        "value": 6.3
+      },
+      {
+        "date": "2026-12-03",
+        "value": 5.92
+      },
+      {
+        "date": "2026-12-04",
+        "value": 5.92
+      },
+      {
+        "date": "2026-12-05",
+        "value": 7.32
+      },
+      {
+        "date": "2026-12-06",
+        "value": 4.83
+      },
+      {
+        "date": "2026-12-07",
+        "value": 6.55
+      },
+      {
+        "date": "2026-12-08",
+        "value": 5.6
+      },
+      {
+        "date": "2026-12-09",
+        "value": 5.47
+      },
+      {
+        "date": "2026-12-10",
+        "value": 6.1
+      },
+      {
+        "date": "2026-12-11",
+        "value": 2.88
+      },
+      {
+        "date": "2026-12-12",
+        "value": 7.6
+      }
+    ],
+    "restingHr": [
+      {
+        "date": "2026-11-12",
+        "value": 59
+      },
+      {
+        "date": "2026-11-13",
+        "value": 51
+      },
+      {
+        "date": "2026-11-14",
+        "value": 57
+      },
+      {
+        "date": "2026-11-15",
+        "value": 55
+      },
+      {
+        "date": "2026-11-16",
+        "value": 58
+      },
+      {
+        "date": "2026-11-17",
+        "value": 55
+      },
+      {
+        "date": "2026-11-18",
+        "value": 53
+      },
+      {
+        "date": "2026-11-19",
+        "value": 53
+      },
+      {
+        "date": "2026-11-20",
+        "value": 55
+      },
+      {
+        "date": "2026-11-21",
+        "value": 59
+      },
+      {
+        "date": "2026-11-22",
+        "value": 55
+      },
+      {
+        "date": "2026-11-23",
+        "value": 59
+      },
+      {
+        "date": "2026-11-24",
+        "value": 54
+      },
+      {
+        "date": "2026-11-25",
+        "value": 57
+      },
+      {
+        "date": "2026-11-26",
+        "value": 52
+      },
+      {
+        "date": "2026-11-27",
+        "value": 54
+      },
+      {
+        "date": "2026-11-28",
+        "value": 57
+      },
+      {
+        "date": "2026-11-29",
+        "value": 55
+      },
+      {
+        "date": "2026-11-30",
+        "value": 55
+      },
+      {
+        "date": "2026-12-01",
+        "value": 52
+      },
+      {
+        "date": "2026-12-02",
+        "value": 56
+      },
+      {
+        "date": "2026-12-03",
+        "value": 55
+      },
+      {
+        "date": "2026-12-04",
+        "value": 55
+      },
+      {
+        "date": "2026-12-05",
+        "value": 63
+      },
+      {
+        "date": "2026-12-06",
+        "value": 58
+      },
+      {
+        "date": "2026-12-07",
+        "value": 56
+      },
+      {
+        "date": "2026-12-08",
+        "value": 56
+      },
+      {
+        "date": "2026-12-09",
+        "value": 59
+      },
+      {
+        "date": "2026-12-10",
+        "value": 58
+      },
+      {
+        "date": "2026-12-11",
+        "value": 58
+      },
+      {
+        "date": "2026-12-12",
+        "value": 63
+      }
+    ],
+    "hrv": [
+      {
+        "date": "2026-11-12",
+        "value": 64
+      },
+      {
+        "date": "2026-11-13",
+        "value": 67
+      },
+      {
+        "date": "2026-11-14",
+        "value": 70
+      },
+      {
+        "date": "2026-11-15",
+        "value": 60
+      },
+      {
+        "date": "2026-11-16",
+        "value": 75
+      },
+      {
+        "date": "2026-11-17",
+        "value": 67
+      },
+      {
+        "date": "2026-11-18",
+        "value": 65
+      },
+      {
+        "date": "2026-11-19",
+        "value": 58
+      },
+      {
+        "date": "2026-11-20",
+        "value": 70
+      },
+      {
+        "date": "2026-11-21",
+        "value": 73
+      },
+      {
+        "date": "2026-11-22",
+        "value": 62
+      },
+      {
+        "date": "2026-11-23",
+        "value": 63
+      },
+      {
+        "date": "2026-11-24",
+        "value": 61
+      },
+      {
+        "date": "2026-11-25",
+        "value": 64
+      },
+      {
+        "date": "2026-11-26",
+        "value": 72
+      },
+      {
+        "date": "2026-11-27",
+        "value": 80
+      },
+      {
+        "date": "2026-11-28",
+        "value": 73
+      },
+      {
+        "date": "2026-11-29",
+        "value": 63
+      },
+      {
+        "date": "2026-11-30",
+        "value": 72
+      },
+      {
+        "date": "2026-12-01",
+        "value": 67
+      },
+      {
+        "date": "2026-12-02",
+        "value": 69
+      },
+      {
+        "date": "2026-12-03",
+        "value": 63
+      },
+      {
+        "date": "2026-12-04",
+        "value": 58
+      },
+      {
+        "date": "2026-12-05",
+        "value": 64
+      },
+      {
+        "date": "2026-12-06",
+        "value": 69
+      },
+      {
+        "date": "2026-12-07",
+        "value": 70
+      },
+      {
+        "date": "2026-12-08",
+        "value": 60
+      },
+      {
+        "date": "2026-12-09",
+        "value": 64
+      },
+      {
+        "date": "2026-12-10",
+        "value": 61
+      },
+      {
+        "date": "2026-12-11",
+        "value": 72
+      },
+      {
+        "date": "2026-12-12",
+        "value": 78
+      }
+    ],
     "weeklyVolume": [
       {
         "week": "2026-10-19",
@@ -1008,13 +1658,13 @@
       },
       {
         "week": "2026-12-07",
-        "volumeKg": 14748
+        "volumeKg": 21828
       }
     ]
   },
   "coach": {
-    "todayNote": "Last session: Shoulders - Tri & ABS M2 on 2026-12-10, 57 min, 1,680 kg volume. You're on a 17-week streak of 3+ sessions. Lean bulk targets: 2,800 kcal and 140 g protein today. In training, the priority is progressing bench and rows.",
-    "weeklyReview": "Body composition: you're starting a lean bulk at about 68.5 kg after a big cut, from 81.9 kg at 28% body fat in Dec 2025 down to 66.7 kg at 15.9% in Oct 2026, while muscle mass held at about 31.5-31.7 kg. Targets are set: 2,800 kcal, 140 g protein, 390 g carbs, 75 g fat, aiming to gain 0.25-0.35 kg per week. Training consistency is strong: at least 3 sessions in each of the last 17 completed weeks, and you've trained every week for 25 weeks (34 workouts in the last 8 weeks, 4.25 per week; 16 in the last 4, 4.0 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 10 (2026-12-07). Key training focus now is bench and row progression: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Give both a clear progression plan, adding reps or small load increases week to week.",
+    "todayNote": "Last session: Quads - Calvs & ABS M2 on 2026-12-12, 91 min, 7,080 kg volume. You're on a 17-week streak of 3+ sessions. Lean bulk targets: 2,800 kcal and 140 g protein today. In training, the priority is progressing bench and rows.",
+    "weeklyReview": "Body composition: you're starting a lean bulk at about 68.5 kg after a big cut, from 81.9 kg at 28% body fat in Dec 2025 down to 66.7 kg at 15.9% in Oct 2026, while muscle mass held at about 31.5-31.7 kg. Targets are set: 2,800 kcal, 140 g protein, 390 g carbs, 75 g fat, aiming to gain 0.25-0.35 kg per week. Training consistency is strong: at least 3 sessions in each of the last 17 completed weeks, and you've trained every week for 25 weeks (35 workouts in the last 8 weeks, 4.38 per week; 17 in the last 4, 4.2 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 12 (2026-12-12). Key training focus now is bench and row progression: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Give both a clear progression plan, adding reps or small load increases week to week.",
     "nextWorkout": {
       "title": "Back & Hamstring M2",
       "exercises": [

@@ -43,14 +43,18 @@ function setMarker(s) {
   return null;
 }
 
-function WorkoutCard({ w, maxVolume }) {
-  const [open, setOpen] = useState(false);
+function WorkoutCard({ w, maxVolume, selected }) {
+  const [open, setOpen] = useState(selected);
+  const button = React.useRef(null);
+  React.useEffect(() => {
+    if (selected) button.current?.scrollIntoView({ block: 'center' });
+  }, [selected]);
   const groups = workoutGroups(w);
   const sets = (w.exercises || []).reduce((t, e) => t + setsOf(e), 0);
   const d = parseDay(w.date);
   return (
     <Card className="workout-card is-interactive">
-      <button type="button" className="workout-head" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+      <button type="button" ref={button} className="workout-head" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <span className="date-badge" aria-hidden="true">
           <small>{d.toLocaleDateString('en-US', { month: 'short' })}</small>
           <b>{d.getDate()}</b>
@@ -172,7 +176,7 @@ function Consistency({ weeks }) {
   );
 }
 
-export default function TrainingPage({ data }) {
+export default function TrainingPage({ data, workoutId }) {
   const { workouts = [], prs = [], trends } = data;
   const sorted = [...workouts].sort((a, b) => b.date.localeCompare(a.date));
   const summary = trainingSummary(workouts);
@@ -191,13 +195,13 @@ export default function TrainingPage({ data }) {
           </span>
           <div>
             <h1>Training</h1>
-            <p>Every logged session, the muscles behind them and your best lifts.</p>
+            <p>Session history, muscle groups and personal records.</p>
           </div>
         </div>
       </header>
 
       {hasItems(workouts) && (
-        <Card className="wide-card">
+        <Card className="wide-card training-totals">
           <div className="tiles">
             <Tile icon={Dumbbell} tone="move" label="Sessions" value={nf(summary.sessions)} sub="logged in total" />
             <Tile
@@ -231,7 +235,7 @@ export default function TrainingPage({ data }) {
             </p>
           )}
           {sorted.map((w) => (
-            <WorkoutCard key={w.id} w={w} maxVolume={maxVolume} />
+            <WorkoutCard selected={!!workoutId && workoutId === w.id} key={w.id} w={w} maxVolume={maxVolume} />
           ))}
         </div>
       ) : (

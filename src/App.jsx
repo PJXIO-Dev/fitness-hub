@@ -57,14 +57,15 @@ function ErrorState({ onRetry }) {
 
 export default function App() {
   const [theme, setTheme] = useState(initialTheme);
-  const [tab, setTab] = useState('today');
+  const [{ tab, workoutId }, setPage] = useState({ tab: 'today' });
   const [data, setData] = useState(null);
+  const initials = data?.profile?.name?.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('');
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#11141a' : '#f4f0e7');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#101312' : '#f5f7f6');
     try {
       localStorage.setItem('fitness-hub-theme', theme);
     } catch {
@@ -88,8 +89,8 @@ export default function App() {
 
   const Page = PAGES[tab];
 
-  function navigate(next) {
-    setTab(next);
+  function navigate(next, workoutId) {
+    setPage({ tab: next, workoutId });
     window.scrollTo({ top: 0 });
   }
 
@@ -101,10 +102,7 @@ export default function App() {
             <span className="brand-mark">
               <LogoMark size={21} />
             </span>
-            <span className="brand-text">
-              Fitness Hub
-              <small>Personal dashboard</small>
-            </span>
+            <span className="brand-text">Fitness Hub</span>
           </button>
           <BottomDock activeTab={tab} onChangeTab={navigate} />
           <div className="header-tools">
@@ -118,6 +116,7 @@ export default function App() {
             >
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
+            {initials && <span className="avatar" title={data.profile.name}>{initials}</span>}
           </div>
         </div>
       </header>
@@ -132,7 +131,7 @@ export default function App() {
         )}
         {data && (
           <Suspense fallback={<LoadingState />}>
-            <Page key={tab} data={data} onNavigate={navigate} />
+            <Page key={tab} data={data} workoutId={workoutId} onNavigate={navigate} />
           </Suspense>
         )}
         {data?.lastUpdated && (

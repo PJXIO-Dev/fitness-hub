@@ -1,64 +1,72 @@
 import React from 'react';
 import { MUSCLES } from '../lib/insights.js';
 
-// One body outline for both views (viewBox 120 x 220, centre line x = 60).
+// Curves for the left half of the figure, mirrored along the spine.
 const OUTLINE = [
-  ['body-head', 'M60 7a13 13 0 1 0 0 26a13 13 0 1 0 0-26z'],
-  ['body-base', 'M55 29h10l2 14H53z'],
-  ['body-base', 'M40 46c0-4 4-6 8-6h24c4 0 8 2 8 6l-1 26c-1 12-4 20-4 28l1 18H43l1-18c0-8-3-16-4-28z'],
-  ['body-base', 'M33 52c0-6 14-6 14 0l-3 34-3 32c0 5-10 5-10 0l-3-32z'],
-  ['body-base', 'M45 120h14.5l-1 46c0 4-1 6-2 8l-1 28c0 6-10 6-10 0l-1-28c0-2 0-4 0-8z'],
+  ['body-head', 'M60 3Q48 3 49 16Q47 18 51 22Q53 30 60 31Z'],
+  ['body-base', 'M60 27L54 25L53 31Q52 34 38 38Q27 40 26 56Q22 66 21 77Q16 85 15 100L12 109L13 118L18 121L21 119L19 111L22 109L21 103Q29 92 30 80L37 66Q39 78 43 88L41 104Q36 121 43 151Q44 157 42 165Q38 178 46 199L45 207L39 214Q38 218 50 216L54 212L53 203Q59 174 55 161L57 152Q59 144 59 119L60 116Z'],
 ];
 
-// Muscle shapes for the left half; the right half is the same list mirrored.
-const SHOULDER = 'M32 54c0-9 15-11 17-2c1 6-2 12-6 14c-6 2-11-3-11-12z';
-const UPPER_ARM = 'M32 66h11.5l-1 20H30z';
-const FOREARM = 'M30.2 90h11.3l-2 26h-8.8z';
-const THIGH = 'M46.5 124H58l-.5 40h-11z';
-const CALF = 'M47 174h8.5l-.5 26h-8z';
-
+const LIMBS = [
+  ['shoulders', 'M39 38Q27 39 26 57L35 52L43 42Z'],
+  ['arms', 'M34 53Q25 56 23 74Q31 75 36 58Z'],
+  ['arms', 'M22 76Q17 82 16 101L19 102L28 82L29 76Z'],
+  ['arms', 'M29 81L20 102Q28 94 29 81Z'],
+  ['calves', 'M47 163Q43 174 49 191L50 200Q53 189 54 174L53 163Z'],
+  ['calves', 'M45 162Q38 174 46 194L48 196L45 178Z'],
+];
 const FRONT_HALF = [
-  ['shoulders', SHOULDER],
-  ['chest', 'M47 46h13v27c-6 4-14 2-16-5c-1-8 0-16 3-22z'],
-  ['arms', UPPER_ARM],
-  ['arms', FOREARM],
-  ['legs', THIGH],
-  ['calves', CALF],
+  ...LIMBS,
+  ['chest', 'M59 45Q50 40 43 43L35 54Q43 64 58 59Z'],
+  ['core', 'M42 61L49 63L48 86L44 81Z'],
+  ['core', 'M45 84L50 88L55 104L45 96Z'],
+  ['core', 'M51 63L59 61L59 69L51 70Z'],
+  ['core', 'M51 72L59 71L59 79L51 80Z'],
+  ['core', 'M51 82L59 81L59 90L52 89Z'],
+  ['core', 'M53 91L59 92L59 107Z'],
+  ['legs', 'M42 104Q36 127 45 148L48 147L45 122Z'],
+  ['legs', 'M44 102Q55 116 51 144Q45 138 44 102Z'],
+  ['legs', 'M48 105L58 115L57 132Q52 115 48 105Z'],
+  ['legs', 'M56 129L52 144L53 150Q57 153 56 129Z'],
 ];
-const FRONT_CENTER = [['core', 'M47 78h26l-1 36H48z']];
 
 const BACK_HALF = [
-  ['shoulders', SHOULDER],
-  ['arms', UPPER_ARM],
-  ['arms', FOREARM],
-  ['legs', 'M45 102h13.5v18H45.5z'],
-  ['legs', THIGH],
-  ['calves', CALF],
+  ...LIMBS,
+  ['back', 'M54 32L59 35L59 68L43 44L38 39Z'],
+  ['back', 'M45 48L37 56Q42 73 47 81L58 71Z'],
+  ['back', 'M49 83L58 73L59 100L52 95Z'],
+  ['legs', 'M44 99Q54 93 59 106L58 116Q49 120 41 112Z'],
+  ['legs', 'M42 115L48 119L47 149Q39 136 42 115Z'],
+  ['legs', 'M50 120L58 118Q59 137 53 149Q50 134 50 120Z'],
+  ['calves', 'M47 163Q54 158 55 177Q49 185 47 163Z'],
 ];
-const BACK_CENTER = [['back', 'M44 46h32l-2 50c-6 4-22 4-28 0z']];
 
-function Figure({ title, half, center, intensity }) {
-  const segment = ([group, d]) => {
-    const t = intensity[group] || 0;
-    return (
-      <path
-        key={`${group}-${d}`}
-        d={d}
-        className="body-seg"
-        style={t > 0 ? { fill: 'var(--accent)', fillOpacity: 0.35 + 0.65 * t } : undefined}
-      />
-    );
-  };
-  const outline = (key) => OUTLINE.map(([cls, d]) => <path key={`${key}-${d}`} d={d} className={cls} />);
-
+function Figure({ title, half, intensity }) {
+  const shade = React.useId();
+  const side = (
+    <>
+      {OUTLINE.map(([cls, d]) => <path key={cls} className={cls} d={d} />)}
+      {half.map(([group, d]) => (
+        <path key={d} d={d} className="body-seg" style={{
+          fill: intensity[group] ? 'var(--map-color)' : 'var(--line-strong)',
+          fillOpacity: intensity[group] ? .32 + .68 * intensity[group] : .6,
+        }} />
+      ))}
+      {half.map(([, d]) => <path key={d} d={d} fill={`url(#${shade})`} />)}
+    </>
+  );
   return (
     <div className="body-figure">
       <svg viewBox="0 0 120 220" role="img" aria-label={`${title} view of trained muscles`}>
-        {outline('l')}
-        <g transform="translate(120 0) scale(-1 1)">{outline('r')}</g>
-        {half.map(segment)}
-        <g transform="translate(120 0) scale(-1 1)">{half.map(segment)}</g>
-        {center.map(segment)}
+        <defs>
+          <linearGradient id={shade} x1="0%" y1="0%" x2="100%" y2="20%">
+            <stop stopColor="#102239" stopOpacity=".24" />
+            <stop offset=".48" stopColor="#fff" stopOpacity=".19" />
+            <stop offset="1" stopColor="#102239" stopOpacity=".14" />
+          </linearGradient>
+        </defs>
+        {side}
+        <g transform="translate(120 0) scale(-1 1)">{side}</g>
       </svg>
       <span>{title}</span>
     </div>
@@ -75,14 +83,14 @@ export default function MuscleMap({ sets = {} }) {
   return (
     <div>
       <div className="body-map">
-        <Figure title="Front" half={FRONT_HALF} center={FRONT_CENTER} intensity={intensity} />
-        <Figure title="Back" half={BACK_HALF} center={BACK_CENTER} intensity={intensity} />
+        <Figure title="Front" half={FRONT_HALF} intensity={intensity} />
+        <Figure title="Back" half={BACK_HALF} intensity={intensity} />
       </div>
       {active.length ? (
         <ul className="muscle-legend">
           {active.map((m) => (
             <li key={m.id} className="muscle-item">
-              <i style={{ background: 'var(--accent)', opacity: 0.35 + 0.65 * intensity[m.id] }} />
+              <i style={{ background: 'var(--map-color)', opacity: 0.35 + 0.65 * intensity[m.id] }} />
               {m.label}
               <span>{sets[m.id]} sets</span>
             </li>

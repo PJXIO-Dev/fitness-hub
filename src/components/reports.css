@@ -1,0 +1,300 @@
+.history-span, .report p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.report-switch, .report {
+  --report-soft: #e2f1ff;
+}
+.dark .report-switch, .report {
+  --report-soft: #16344f;
+}
+.report h2 {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+.report h3 {
+  margin: 20px 0 6px;
+  font-weight: 650;
+}
+.report p {
+  margin: 10px 0;
+}
+.report-month, .report-switch, .month-bars {
+  display: flex;
+}
+.report-month {
+  justify-content: space-between;
+  align-items: center;
+  margin: -6px -4px 12px;
+}
+.report-month button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  background: var(--surface-2);
+  border-radius: 50%;
+}
+.report-month button:disabled {
+  opacity: .32;
+}
+.report-total {
+  font: 650 clamp(26px, 6.7vw, 36px)/1.3 'Sora Variable', sans-serif;
+  letter-spacing: -.04em;
+}
+.report-total small {
+  font: 600 13px 'Manrope Variable', sans-serif;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+.month-bars {
+  height: 155px;
+  margin: 16px 0 12px;
+  background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 33.33%) 0 0 / 100% 126px no-repeat;
+}
+.month-bars button {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 126px 29px;
+  align-items: center;
+  justify-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+.month-bars span {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  width: min(65%, 28px);
+  border-bottom: 2px solid var(--line-strong);
+}
+.month-bars i {
+  width: 100%;
+  background: var(--line-strong);
+  border-radius: 5px 5px 0 0;
+}
+.month-bars button[aria-pressed=true] {
+  color: var(--map-color);
+}
+.month-bars button[aria-pressed=true] span {
+  border-color: currentColor;
+}
+.month-bars button[aria-pressed=true] i {
+  background: currentColor;
+}
+.report-switch {
+  background: var(--surface-2);
+  border-radius: 16px;
+  padding: 3px;
+}
+.report-switch button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding-inline: 4px;
+  font-size: clamp(11.5px, 3.25vw, 14px);
+  font-weight: 700;
+  border-radius: 13px;
+  color: var(--muted);
+}
+.report-switch button[aria-pressed=true] {
+  background: var(--report-soft);
+  color: var(--map-color);
+}
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.report-stats div {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: clamp(10px, 3vw, 16px);
+}
+.report-stats dt, .report-delta {
+  font-size: 13px;
+  color: var(--muted);
+}
+.report-stats dd:first-of-type {
+  font: 650 clamp(16px, 4.45vw, 23px)/1.4 'Sora Variable', sans-serif;
+  letter-spacing: -.04em;
+  margin-block: 5px;
+}
+.report-delta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.report select {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  width: 100%;
+  padding: 10px 12px;
+  min-height: 46px;
+  margin: 14px 0;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+.report-radar {
+  width: 100%;
+  display: block;
+  max-width: 430px;
+  margin: 12px auto;
+  font-size: 14px;
+  font-weight: 600;
+}
+.set-comparison {
+  font-size: 13px;
+  width: 100%;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.set-comparison th, .set-comparison td {
+  padding-block: 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.set-comparison th:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+}
+.set-comparison :is(th, td):nth-child(2) {
+  font-weight: 800;
+  color: var(--map-color);
+}
+.set-comparison thead th:not(:first-child)::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (max-width: 359px) {
+  .report-switch button {
+    padding-inline: 2px;
+  }
+  .report-stats div {
+    padding: 9px;
+  }
+  .month-bars {
+    margin-inline: -6px;
+  }
+}
+.highlights h3, .exercise-bests summary, .exercise-bests summary span,
+.best-line > div, .share-report {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.highlights h3 svg, .exercise-bests svg.lucide-trophy, .exercise-bests summary span {
+  color: var(--carbs);
+}
+.highlights h3 svg.lucide-flame {
+  color: var(--fuel);
+}
+.exercise-bests {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.exercise-bests summary {
+  min-height: 50px;
+  cursor: pointer;
+  list-style: none;
+  padding-block: 8px;
+}
+.exercise-bests summary::-webkit-details-marker {
+  display: none;
+}
+.exercise-bests summary b {
+  flex: 1;
+}
+.exercise-bests[open] summary > svg {
+  transform: rotate(180deg);
+}
+.best-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.best-line small {
+  color: var(--muted);
+  grid-column: 1 / -1;
+  font-size: 12px;
+}
+.show-records, .share-report {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 750;
+  background: var(--surface-2);
+}
+.share-report {
+  margin-top: 16px;
+  background: var(--report-soft);
+  color: var(--map-color);
+  justify-content: center;
+}
+.report textarea {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 125px;
+  font-size: 16px;
+}
+.workout-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  gap: 4px 2px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.workout-calendar b, .workout-calendar span {
+  color: var(--muted);
+}
+.workout-calendar span, .workout-calendar button {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+}
+.workout-calendar button {
+  border-radius: 12px;
+  background: var(--report-soft);
+  color: var(--map-color);
+  font-weight: 800;
+}
+.workout-calendar button[aria-pressed=true] {
+  background: var(--map-color);
+  color: var(--surface);
+}
+
+.report-content, .dashboard-grid > .report-switch, .history-span {
+  width: 100%;
+  max-width: 760px;
+  justify-self: center;
+}
+.dashboard-grid > .report-switch {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 4px;
+}
+.dashboard-grid > .report-switch button {
+  flex: 1;
+  font-size: 14px;
+}
+.dashboard-grid > .report-switch button[aria-pressed=true] {
+  background: var(--lime);
+  color: #14201d;
+}
