@@ -5,8 +5,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Thmanyah Sans', 'system-ui', 'sans-serif'],
-        sans: ['Thmanyah Sans', 'system-ui', 'sans-serif'],
+        display: ['Sora Variable', 'system-ui', 'sans-serif'],
+        sans: ['Manrope Variable', 'system-ui', 'sans-serif'],
       },
       colors: {
         ink: 'var(--ink)', muted: 'var(--muted)', surface: 'var(--surface)', tint: 'var(--tint)',

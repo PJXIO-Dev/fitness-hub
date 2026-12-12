@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2026-12-12T00:29:42+03:00",
+  "lastUpdated": "2026-12-12T00:42:29+03:00",
   "profile": {
     "name": "Alex Morgan",
-    "goal": null,
-    "heightCm": null,
+    "goal": "Lean bulk",
+    "heightCm": 174,
     "targetWeightKg": null
   },
   "today": {
     "date": "2026-12-12",
     "steps": null,
-    "stepsGoal": null,
+    "stepsGoal": 10000,
     "activeKcal": null,
     "restingHr": null,
     "hrv": null,
@@ -19,17 +19,17 @@
     "bodyFatPct": null
   },
   "targets": {
-    "kcal": null,
-    "proteinG": null,
-    "carbsG": null,
-    "fatG": null
+    "kcal": 2800,
+    "proteinG": 140,
+    "carbsG": 390,
+    "fatG": 75
   },
   "meals": [],
   "macrosToday": {
-    "kcal": null,
-    "proteinG": null,
-    "carbsG": null,
-    "fatG": null
+    "kcal": 0,
+    "proteinG": 0,
+    "carbsG": 0,
+    "fatG": 0
   },
   "workouts": [
     {
@@ -1013,8 +1013,8 @@
     ]
   },
   "coach": {
-    "todayNote": "Last session: Shoulders - Tri & ABS M2 on 2026-12-10, 57 min, 1,680 kg volume. You're on a 17-week streak of 3+ sessions. Keep it going, and give bench and rows a clear progression target. Calorie and macro targets are still pending, and there's no weight, steps, sleep or heart data yet.",
-    "weeklyReview": "Consistency is your strength right now: at least 3 sessions in each of the last 17 completed weeks, and you've trained every week for 25 weeks. That's 34 workouts in the last 8 weeks (4.25 per week) and 16 in the last 4 (4.0 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 10 (2026-12-07). The weak spots are upper-body pressing and rowing: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Weekly volume dipped in the last two weeks, mostly because the M2 split has more shoulder and isolation work, not because you trained less.",
+    "todayNote": "Last session: Shoulders - Tri & ABS M2 on 2026-12-10, 57 min, 1,680 kg volume. You're on a 17-week streak of 3+ sessions. Lean bulk targets: 2,800 kcal and 140 g protein today. In training, the priority is progressing bench and rows.",
+    "weeklyReview": "Body composition: you're starting a lean bulk at about 68.5 kg after a big cut, from 81.9 kg at 28% body fat in Dec 2025 down to 66.7 kg at 15.9% in Oct 2026, while muscle mass held at about 31.5-31.7 kg. Targets are set: 2,800 kcal, 140 g protein, 390 g carbs, 75 g fat, aiming to gain 0.25-0.35 kg per week. Training consistency is strong: at least 3 sessions in each of the last 17 completed weeks, and you've trained every week for 25 weeks (34 workouts in the last 8 weeks, 4.25 per week; 16 in the last 4, 4.0 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 10 (2026-12-07). Key training focus now is bench and row progression: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Give both a clear progression plan, adding reps or small load increases week to week.",
     "nextWorkout": {
       "title": "Back & Hamstring M2",
       "exercises": [
@@ -1030,9 +1030,8 @@
       ]
     },
     "flags": [
-      "Barbell bench stalled around 40-45 kg since late 2025",
-      "Barbell bent-over row below its Dec 2025 best (45 kg x 12)",
-      "Calorie and macro targets not set yet"
+      "Bench and row progression is the key training focus: barbell bench stalled around 40-45 kg, row below its Dec 2025 best (45 kg x 12)",
+      "Lean bulk: aim for 0.25-0.35 kg gain per week; review targets every 2 weeks"
     ]
   }
 }

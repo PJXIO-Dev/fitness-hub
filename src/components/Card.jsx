@@ -2,23 +2,24 @@ import React from 'react';
 
 export function Card({ className = '', children, as: Tag = 'section', ...rest }) {
   return (
-    <Tag
-      className={`dashboard-card ${className}`}
-      {...rest}
-    >
+    <Tag className={`dashboard-card ${className}`} {...rest}>
       {children}
     </Tag>
   );
 }
 
-export function SectionTitle({ icon: Icon, children, aside }) {
+export function SectionTitle({ icon: Icon, tone = 'accent', children, aside }) {
   return (
     <div className="section-title">
-      <h2 className="flex items-center gap-2 font-display text-[17px] font-bold tracking-tight">
-        {Icon && <Icon className="h-4 w-4 text-muted" strokeWidth={2.2} />}
+      <h2 className="font-display">
+        {Icon && (
+          <span className={`chip-icon sm tone-${tone}`}>
+            <Icon size={17} strokeWidth={2.3} aria-hidden="true" />
+          </span>
+        )}
         {children}
       </h2>
-      {aside && <span className="text-xs font-medium text-muted">{aside}</span>}
+      {aside && <span>{aside}</span>}
     </div>
   );
 }
