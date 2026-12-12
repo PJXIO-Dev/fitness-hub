@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-12T00:42:29+03:00",
+  "lastUpdated": "2026-12-12T20:51:45+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -32,6 +32,83 @@
     "fatG": 0
   },
   "workouts": [
+    {
+      "id": "29b13249-c391-4bbe-8e15-28e2dce71396",
+      "date": "2026-12-12",
+      "title": "Quads - Calvs & ABS M2",
+      "durationMin": 91,
+      "exercises": [
+        {
+          "name": "Standing Calf Raise (Machine)",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 65
+            },
+            {
+              "reps": 12,
+              "weightKg": 135
+            },
+            {
+              "reps": 7,
+              "weightKg": 135
+            },
+            {
+              "reps": 8,
+              "weightKg": 105
+            }
+          ]
+        },
+        {
+          "name": "Walking Lunge (Dumbbell)",
+          "sets": [
+            {
+              "reps": null,
+              "weightKg": 20
+            },
+            {
+              "reps": null,
+              "weightKg": 20
+            }
+          ]
+        },
+        {
+          "name": "Seated Calf Raise",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 35
+            },
+            {
+              "reps": 12,
+              "weightKg": 40
+            },
+            {
+              "reps": 10,
+              "weightKg": 40
+            }
+          ]
+        },
+        {
+          "name": "Leg Extension (Machine)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 95
+            },
+            {
+              "reps": 8,
+              "weightKg": 95
+            },
+            {
+              "reps": 5,
+              "weightKg": 95
+            }
+          ]
+        }
+      ],
+      "volumeKg": 7080
+    },
     {
       "id": "7f43dff9-0071-4b9e-bf32-63e7ada39314",
       "date": "2026-12-10",
@@ -1008,13 +1085,13 @@
       },
       {
         "week": "2026-12-07",
-        "volumeKg": 14748
+        "volumeKg": 21828
       }
     ]
   },
   "coach": {
-    "todayNote": "Last session: Shoulders - Tri & ABS M2 on 2026-12-10, 57 min, 1,680 kg volume. You're on a 17-week streak of 3+ sessions. Lean bulk targets: 2,800 kcal and 140 g protein today. In training, the priority is progressing bench and rows.",
-    "weeklyReview": "Body composition: you're starting a lean bulk at about 68.5 kg after a big cut, from 81.9 kg at 28% body fat in Dec 2025 down to 66.7 kg at 15.9% in Oct 2026, while muscle mass held at about 31.5-31.7 kg. Targets are set: 2,800 kcal, 140 g protein, 390 g carbs, 75 g fat, aiming to gain 0.25-0.35 kg per week. Training consistency is strong: at least 3 sessions in each of the last 17 completed weeks, and you've trained every week for 25 weeks (34 workouts in the last 8 weeks, 4.25 per week; 16 in the last 4, 4.0 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 10 (2026-12-07). Key training focus now is bench and row progression: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Give both a clear progression plan, adding reps or small load increases week to week.",
+    "todayNote": "Last session: Quads - Calvs & ABS M2 on 2026-12-12, 91 min, 7,080 kg volume. You're on a 17-week streak of 3+ sessions. Lean bulk targets: 2,800 kcal and 140 g protein today. In training, the priority is progressing bench and rows.",
+    "weeklyReview": "Body composition: you're starting a lean bulk at about 68.5 kg after a big cut, from 81.9 kg at 28% body fat in Dec 2025 down to 66.7 kg at 15.9% in Oct 2026, while muscle mass held at about 31.5-31.7 kg. Targets are set: 2,800 kcal, 140 g protein, 390 g carbs, 75 g fat, aiming to gain 0.25-0.35 kg per week. Training consistency is strong: at least 3 sessions in each of the last 17 completed weeks, and you've trained every week for 25 weeks (35 workouts in the last 8 weeks, 4.38 per week; 17 in the last 4, 4.2 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 12 (2026-12-12). Key training focus now is bench and row progression: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Give both a clear progression plan, adding reps or small load increases week to week.",
     "nextWorkout": {
       "title": "Back & Hamstring M2",
       "exercises": [
