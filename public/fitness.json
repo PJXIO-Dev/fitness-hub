@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T21:05:00+03:00",
+  "lastUpdated": "2026-12-13T21:11:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -25,6 +25,15 @@
     "fatG": 75
   },
   "meals": [
+    {
+      "id": "2026-12-13-0",
+      "time": "Morning",
+      "name": "Dates, 3 pieces (est.)",
+      "kcal": 70,
+      "proteinG": 0.6,
+      "carbsG": 18,
+      "fatG": 0.1
+    },
     {
       "id": "2026-12-13-1",
       "time": "20:43",
@@ -81,10 +90,10 @@
     }
   ],
   "macrosToday": {
-    "kcal": 2329,
-    "proteinG": 184.4,
-    "carbsG": 278.4,
-    "fatG": 51.4
+    "kcal": 2399,
+    "proteinG": 185.0,
+    "carbsG": 296.4,
+    "fatG": 51.5
   },
   "workouts": [
     {
