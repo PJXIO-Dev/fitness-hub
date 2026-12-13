@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T21:38:00+03:00",
+  "lastUpdated": "2026-12-13T22:12:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -87,13 +87,31 @@
       "proteinG": 0,
       "carbsG": 50,
       "fatG": 0
+    },
+    {
+      "id": "2026-12-13-7",
+      "time": "22:12",
+      "name": "Al Safi full-fat milk 180 ml",
+      "kcal": 112,
+      "proteinG": 5.4,
+      "carbsG": 8.3,
+      "fatG": 6.3
+    },
+    {
+      "id": "2026-12-13-8",
+      "time": "22:12",
+      "name": "Almonds, 7 pieces (est.)",
+      "kcal": 49,
+      "proteinG": 1.8,
+      "carbsG": 1.8,
+      "fatG": 4.2
     }
   ],
   "macrosToday": {
-    "kcal": 2399,
-    "proteinG": 185.0,
-    "carbsG": 296.4,
-    "fatG": 51.5
+    "kcal": 2560,
+    "proteinG": 192.2,
+    "carbsG": 306.5,
+    "fatG": 62.0
   },
   "workouts": [
     {
