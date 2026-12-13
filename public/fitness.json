@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T20:52:00+03:00",
+  "lastUpdated": "2026-12-13T21:05:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -69,12 +69,21 @@
       "proteinG": 56,
       "carbsG": 83,
       "fatG": 13
+    },
+    {
+      "id": "2026-12-13-6",
+      "time": "21:05",
+      "name": "EFX Karbolyn Fuel, 1 scoop",
+      "kcal": 200,
+      "proteinG": 0,
+      "carbsG": 50,
+      "fatG": 0
     }
   ],
   "macrosToday": {
-    "kcal": 2129,
+    "kcal": 2329,
     "proteinG": 184.4,
-    "carbsG": 228.4,
+    "carbsG": 278.4,
     "fatG": 51.4
   },
   "workouts": [
