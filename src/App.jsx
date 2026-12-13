@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { Clock, Moon, RefreshCw, Sun, WifiOff } from 'lucide-react';
+import { readStages, saveStages } from './lib/stages.js';
 import useDailyPlan from './lib/useDailyPlan.js';
 import BottomDock from './components/BottomDock.jsx';
 import { Card } from './components/Card.jsx';
@@ -49,10 +50,28 @@ function ErrorState({ onRetry }) {
   );
 }
 
+class PageBoundary extends React.Component {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <Card role="alert">
+        <h2 className="font-display font-bold">This tab couldn’t load</h2>
+        <p className="my-2 text-sm text-muted">You can still open the other tabs.</p>
+        <a className="underline" href={'?refresh=' + Date.now()}>Reload Fitness Hub</a>
+      </Card>
+    );
+  }
+}
+
 export default function App() {
   const [theme, setTheme] = useState(() => document.documentElement.classList.contains('dark') ? 'dark' : 'light');
   const [{ tab, workoutId, section }, setPage] = useState({ tab: 'today' });
   const [data, setData] = useState(null);
+  const [savedStages, setSavedStages] = useState(readStages);
   const [choice, setChoice] = useState(readChoice);
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
   const [reloadKey, setReloadKey] = useState(0);
@@ -100,6 +119,16 @@ export default function App() {
   const Page = PAGES[tab];
   const plan = data && resolvePlan(data, choice);
 
+  function updateStages(next) {
+    setSavedStages(next);
+    try {
+      saveStages(next);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   function changePlan(selection) {
     saveChoice(selection);
     setChoice(selection);
@@ -145,10 +174,13 @@ export default function App() {
           </p>
         )}
         {data && (
-          <Suspense fallback={<LoadingState />}>
-            <Page key={tab} data={data} plan={plan} onChangePlan={changePlan}
-              daily={daily} section={section} workoutId={workoutId} onNavigate={navigate} />
-          </Suspense>
+          <PageBoundary key={tab}>
+            <Suspense fallback={<LoadingState />}>
+              <Page key={tab} data={data} plan={plan} onChangePlan={changePlan}
+                savedStages={savedStages} updateStages={updateStages}
+                daily={daily} section={section} workoutId={workoutId} onNavigate={navigate} />
+            </Suspense>
+          </PageBoundary>
         )}
         {data?.lastUpdated && (
           <footer className="updated">

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { BedDouble, ChartNoAxesColumn, Clock, MoonStar, Sparkles } from 'lucide-react';
 import { Card, SectionTitle } from '../components/Card.jsx';
-import EmptyState from '../components/EmptyState.jsx';
+import SleepStages from '../components/SleepStages.jsx';
+import { stageNights } from '../lib/stages.js';
 import Note from '../components/Note.jsx';
 import { fmtDay, fmtLongDay } from '../lib/fitness.js';
 import { duration, sleepReport } from '../lib/sleep.js';
@@ -24,8 +25,10 @@ function NightSky() {
   );
 }
 
-function SleepNotes({ report, note }) {
+function SleepNotes({ report, note, nights }) {
   const { latest, goal, average, logged, met } = report;
+  const tracked = report.days.map(d => nights[d.date]).filter(d => d?.rem != null && d?.deep != null && d?.core != null);
+  const stageAvg = id => duration(Math.round(tracked.reduce((sum, d) => sum + d[id], 0) / tracked.length));
   const gap = goal - latest.minutes;
   const difference = goal - average;
   return (
@@ -43,6 +46,11 @@ function SleepNotes({ report, note }) {
           You reached your goal on {met} of {logged.length} recorded nights. {difference === 0
             ? 'Your average matched your goal.'
             : `Your average was ${duration(Math.abs(difference))} ${difference > 0 ? 'below' : 'above'} it.`}
+        </p>
+      )}
+      {tracked.length > 0 && (
+        <p><b>Stage averages · {tracked.length} {tracked.length === 1 ? 'night' : 'nights'}</b>
+          REM {stageAvg('rem')} · Core {stageAvg('core')} · Deep {stageAvg('deep')}
         </p>
       )}
       {logged.length > 0 && (
@@ -90,19 +98,19 @@ function History({ report }) {
   );
 }
 
-export default function SleepPage({ data }) {
+export default function SleepPage({ data, savedStages, updateStages }) {
   const [count, setCount] = useState(7);
-  const report = sleepReport(data, count);
+  const [selected, select] = useState(null);
+  const nights = stageNights(data, savedStages);
+  const source = sleepReport(data, 30, nights) ? data : {
+    ...data, today: { ...data.today, date: new Date().toLocaleDateString('sv-SE') },
+  };
+  const history = sleepReport(source, 30, nights);
+  const report = count === 30 ? history : sleepReport(source, count, nights);
+  const dates = [...new Set([...history.days.map(d => d.date), ...Object.keys(nights)])].sort();
+  const date = dates.includes(selected) ? selected : Object.keys(nights).sort().at(-1) || dates.at(-1);
+  const total = history.days.find(day => day.date === date)?.minutes;
   const note = data.coach?.sleepNote;
-  if (!report || !sleepReport(data, 30).logged.length) return (
-    <Card>
-      <h1 className="font-display text-2xl font-bold">Sleep</h1>
-      <EmptyState icon={BedDouble} title="No sleep logged in the past 30 days">
-        Sleep trends will appear when the next reading arrives.
-      </EmptyState>
-      {note && <Note text={note} />}
-    </Card>
-  );
   const { latest, goal, days } = report;
   return (
     <div className="dashboard-grid sleep-page">
@@ -115,17 +123,22 @@ export default function SleepPage({ data }) {
           <p>Sleep goal · {duration(goal)}</p>
         </div>
       </section>
+      <SleepStages date={date} dates={dates} select={select} total={total}
+        nights={nights} saved={savedStages} update={updateStages} />
       <div className="wide-card night-range" role="group" aria-label="Sleep history range">
         {[7,14,30].map(n => <button key={n} aria-pressed={n === count} onClick={() => setCount(n)}>{n} days</button>)}
       </div>
       <History report={report} />
-      <SleepNotes report={report} note={note} />
+      <SleepNotes report={report} note={note} nights={nights} />
       <Card className="wide-card">
         <SectionTitle icon={Clock} tone="sleep">Nightly log</SectionTitle>
         <ul className="night-log">
           {days.slice().reverse().map(({ date, minutes }) => (
             <li key={date}>
-              <time dateTime={date}>{fmtDay(date, { weekday: 'short', day: 'numeric', month: 'short' })}</time>
+              <time dateTime={date}>
+                {fmtDay(date, { weekday: 'short', day: 'numeric', month: 'short' })}
+                {nights[date] && <small className="stage-marker">Stages</small>}
+              </time>
               {minutes != null ? <>
                 <b>{duration(minutes)}</b>
                 <span className={minutes >= goal ? 'reached' : ''}>

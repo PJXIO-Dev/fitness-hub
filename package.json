@@ -5,12 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5175 --host",
+    "test": "node --test src/lib/*.test.js",
+    "prebuild": "npm test",
     "build": "vite build",
     "preview": "vite preview --port 5175"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
     "@fontsource-variable/sora": "^5.3.1",
+    "@zip.js/zip.js": "^2.25.1",
     "framer-motion": "^11.15.0",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",

@@ -9,14 +9,18 @@ export function duration(minutes) {
     .filter(Boolean).join(' ');
 }
 
-export function sleepReport(data, count) {
+export function sleepReport(data, count, nights = {}) {
   const entries = new Map();
   for (const { date, value } of data.trends?.sleep || []) {
     if (date && valid(value)) entries.set(date, value);
   }
-  const date = data.today?.date || [...entries.keys()].sort().at(-1);
+  if (data.today?.date && valid(data.today.sleepHours)) entries.set(data.today.date, data.today.sleepHours);
+  // Published totals may also include periods without stage records.
+  for (const [date, night] of Object.entries(nights)) {
+    if (!entries.has(date)) entries.set(date, night.asleep / 60);
+  }
+  const date = [...entries.keys(), data.today?.date].filter(Boolean).sort().at(-1);
   if (!date) return null;
-  if (valid(data.today?.sleepHours)) entries.set(date, data.today.sleepHours);
   const goal = sleepGoal(data);
   const end = parseDay(date);
   const days = Array.from({ length: count }, (_, i) => {

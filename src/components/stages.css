@@ -1,0 +1,109 @@
+.stages-card {
+  --stage-line: color-mix(in srgb, var(--sleep) 18%, var(--line));
+  background: linear-gradient(155deg,var(--surface),color-mix(in srgb, var(--sleep-soft) 28%, var(--surface)));
+  font-variant-numeric: tabular-nums;
+}
+.stages-card .section-title { margin-bottom: 10px; }
+.stages-card button { min-height: 44px; }
+.stages-card button:disabled { opacity: .35; cursor: default; }
+.stage-date, .stage-help, .stage-actions, .stage-actions button, .stage-clear,
+.stage-grid span, .stage-inputs span, .stage-plot figcaption, .stage-total {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.stage-date, .stage-help, .stage-plot figcaption { justify-content: space-between; }
+.stage-date {
+  border-block: 1px solid var(--line);
+  font-weight: 750;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+.stage-date label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  min-height: 44px;
+  text-align: center;
+}
+.stage-date select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.stage-date label:focus-within { outline: 2px solid var(--sleep); }
+.stage-date button, .stage-help button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  flex-shrink: 0;
+  color: var(--sleep);
+}
+.stage-total { color: var(--muted); font-size: 14px; margin-bottom: 12px; align-items: baseline; }
+.stage-total strong { font: 650 25px 'Sora Variable',sans-serif; color: var(--ink); letter-spacing: -.04em; }
+.stage-plot { margin: 10px 0 18px; --axis: 54px; color: var(--muted); font-size: 11px; }
+.stage-plot:has(> div:nth-of-type(5)) { --axis: 71px; }
+.stage-plot > div { display: grid; grid-template-columns: var(--axis) 1fr; align-items: center; }
+.stage-track {
+  height: 34px;
+  position: relative;
+  background: repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 25%);
+  border-bottom: 1px solid var(--line);
+}
+.stage-track i { position: absolute; inset-block: 4px; min-width: 1px; border-radius: 4px; }
+.stage-plot figcaption { margin: 7px 0 0 var(--axis); }
+.stage-bar { display: flex; overflow: hidden; border-radius: 7px; height: 14px; gap: 2px; margin-bottom: 14px; }
+.stage-grid, .stage-inputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.stage-grid > div {
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--stage-line);
+}
+.stage-grid span, .stage-form label { font-size: 13px; font-weight: 700; }
+.stage-grid i, .stage-inputs i { height: 9px; width: 9px; border-radius: 50%; }
+.stage-grid strong { display: inline-block; margin: 4px 7px 0 0; font-size: 18px; letter-spacing: -.03em; }
+.stage-grid small { font-size: 12px; color: var(--muted); }
+.stage-hint, .stages-card [role=alert] { color: var(--muted); font-size: 13px; margin-top: 14px; line-height: 1.55; max-width: 68ch; }
+.stages-card [role=alert] { color: var(--heart); }
+.stage-actions { margin-top: 15px; flex-wrap: wrap; }
+.stage-actions button {
+  padding: 0 12px;
+  flex: 1 0 auto;
+  max-width: 100%;
+  justify-content: center;
+  font-size: 14px;
+  border-radius: 16px;
+  font-weight: 750;
+  background: var(--sleep-soft);
+  color: var(--sleep);
+}
+.stage-actions .stage-primary { color: #fff; background: #365f96; }
+.dark .stage-actions .stage-primary { color: #13233a; background: #a3ccff; }
+.stage-form input {
+  display: block;
+  margin-top: 6px;
+  border: 1px solid var(--stage-line);
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  font-size: 16px;
+  font-weight: 550;
+  min-height: 45px;
+}
+.stage-inputs { margin-top: 12px; }
+.stage-clear { margin: 7px auto -8px; color: var(--muted); font-size: 12px; font-weight: 650; }
+.night-log .stage-marker { display: block; color: var(--sleep); text-align: left; font-size: 11px; }
+@media (max-width: 380px) {
+  .stage-grid > div { padding: 9px 10px; }
+  .stage-grid strong { font-size: 16px; }
+  .stage-grid small { font-size: 11px; }
+  .stage-actions button { font-size: 12px; padding: 0 8px; }
+  .stage-date { gap: 0; font-size: 12px; }
+  .stage-plot { font-size: 10px; --axis: 45px; }
+}
+@media (min-width: 700px) {
+  .stage-grid { grid-template-columns: repeat(auto-fit,minmax(120px, 1fr)); }
+  .stage-actions button { max-width: 230px; }
+  .stage-clear { margin-left: 0; }
+}
