@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-13T15:10:00+03:00",
+  "lastUpdated": "2026-12-13T20:52:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -24,12 +24,58 @@
     "carbsG": 390,
     "fatG": 75
   },
-  "meals": [],
+  "meals": [
+    {
+      "id": "2026-12-13-1",
+      "time": "20:43",
+      "name": "Almarai Muscle Milk Chocolate 400 ml",
+      "kcal": 272,
+      "proteinG": 40,
+      "carbsG": 24.4,
+      "fatG": 1.2
+    },
+    {
+      "id": "2026-12-13-2",
+      "time": "20:43",
+      "name": "Nada Protein Coffee Milk 320 ml",
+      "kcal": 250,
+      "proteinG": 30.4,
+      "carbsG": 32,
+      "fatG": 0.2
+    },
+    {
+      "id": "2026-12-13-3",
+      "time": "20:43",
+      "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+      "kcal": 88,
+      "proteinG": 5,
+      "carbsG": 8,
+      "fatG": 4
+    },
+    {
+      "id": "2026-12-13-4",
+      "time": "20:47",
+      "name": "Kudu Lafino Chicken sandwich (no combo)",
+      "kcal": 828,
+      "proteinG": 53,
+      "carbsG": 81,
+      "fatG": 33
+    },
+    {
+      "id": "2026-12-13-5",
+      "time": "20:48",
+      "name": "Beef Teriyaki with Broccoli & Rice",
+      "kcal": 691,
+      "proteinG": 56,
+      "carbsG": 83,
+      "fatG": 13
+    }
+  ],
   "macrosToday": {
-    "kcal": 0,
-    "proteinG": 0,
-    "carbsG": 0,
-    "fatG": 0
+    "kcal": 2129,
+    "proteinG": 184.4,
+    "carbsG": 228.4,
+    "fatG": 51.4
   },
   "workouts": [
     {
