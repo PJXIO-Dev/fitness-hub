@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BedDouble, ChartNoAxesColumn, Clock, MoonStar, Sparkles } from 'lucide-react';
 import { Card, SectionTitle } from '../components/Card.jsx';
 import SleepStages from '../components/SleepStages.jsx';
-import { stageNights } from '../lib/stages.js';
+import { sleepFileNights, stageNights, stages } from '../lib/stages.js';
 import Note from '../components/Note.jsx';
 import { fmtDay, fmtLongDay } from '../lib/fitness.js';
 import { duration, sleepReport } from '../lib/sleep.js';
@@ -65,6 +65,63 @@ function SleepNotes({ report, note, nights }) {
   );
 }
 
+function usePublishedSleep() {
+  const [nights, setNights] = useState({});
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${import.meta.env.BASE_URL}sleep.json`, { cache: 'no-store', signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((payload) => setNights(sleepFileNights(payload)))
+      .catch((err) => {
+        if (err.name !== 'AbortError') setNights({});
+      });
+    return () => controller.abort();
+  }, []);
+  return nights;
+}
+
+const stageOrder = ['awake', 'rem', 'core', 'deep'];
+
+function StageTrend({ days, nights }) {
+  const rows = days.map((day) => ({ date: day.date, night: nights[day.date] })).filter((row) => row.night);
+  if (!rows.length) return null;
+  const totalOf = (night) => stageOrder.reduce((sum, id) => sum + (night[id] || 0), 0);
+  const max = Math.max(...rows.map((row) => totalOf(row.night)));
+  return (
+    <Card>
+      <SectionTitle icon={ChartNoAxesColumn} tone="sleep" aside={`${rows.length} nights`}>
+        Stage trend
+      </SectionTitle>
+      <div className="stage-trend" aria-hidden="true">
+        {days.map(({ date }) => {
+          const night = nights[date];
+          const total = night ? totalOf(night) : 0;
+          return (
+            <div key={date} title={night ? `${fmtDay(date)} · asleep ${duration(night.asleep)}` : fmtDay(date)}>
+              {night && <b style={{ flex: Math.max(0, max - total) }} />}
+              {night && stageOrder.map((id) => night[id] > 0 && (
+                <i key={id} style={{ flex: night[id], background: stages.find((s) => s.id === id).color }} />
+              ))}
+            </div>
+          );
+        })}
+      </div>
+      <div className="night-axis" aria-hidden="true">
+        {days.map(({ date }, i) => (
+          <span key={date}>{days.length === 7 ? fmtDay(date, { weekday: 'short' }) :
+            i % (days.length === 14 ? 2 : 5) === 0 ? Number(date.slice(-2)) : ''}</span>
+        ))}
+      </div>
+      <p className="stage-trend-key">
+        {['deep', 'core', 'rem', 'awake'].map((id) => {
+          const stage = stages.find((s) => s.id === id);
+          return <span key={id}><i style={{ background: stage.color }} />{stage.label}</span>;
+        })}
+      </p>
+    </Card>
+  );
+}
+
 function History({ report }) {
   const { days, logged, average, goal, met } = report;
   const max = Math.max(goal, ...logged.map(d => d.minutes)) * 1.12;
@@ -101,7 +158,8 @@ function History({ report }) {
 export default function SleepPage({ data, savedStages, updateStages }) {
   const [count, setCount] = useState(7);
   const [selected, select] = useState(null);
-  const nights = stageNights(data, savedStages);
+  const published = usePublishedSleep();
+  const nights = stageNights(data, savedStages, published);
   const source = sleepReport(data, 30, nights) ? data : {
     ...data, today: { ...data.today, date: new Date().toLocaleDateString('sv-SE') },
   };
@@ -128,6 +186,7 @@ export default function SleepPage({ data, savedStages, updateStages }) {
       <div className="wide-card night-range" role="group" aria-label="Sleep history range">
         {[7,14,30].map(n => <button key={n} aria-pressed={n === count} onClick={() => setCount(n)}>{n} days</button>)}
       </div>
+      <StageTrend days={report.days} nights={nights} />
       <History report={report} />
       <SleepNotes report={report} note={note} nights={nights} />
       <Card className="wide-card">

@@ -31,8 +31,20 @@ export function summary(input) {
   return { ...values, asleep };
 }
 
+// Published sleep.json nights. Invalid or missing files become an empty map.
+export function sleepFileNights(payload) {
+  const list = Array.isArray(payload?.nights) ? payload.nights : Array.isArray(payload) ? payload : [];
+  const nights = {};
+  for (const night of list) {
+    if (night && validDate(night.date)) nights[night.date] = night;
+  }
+  return nights;
+}
+
 // A total-only feed stays intact. Never generate stages from a sleep duration.
-export function stageNights(data, saved = {}) {
+// Published nights are the primary source. Saved browser entries override them
+// and fill dates the file does not cover.
+export function stageNights(data, saved = {}, published = {}) {
   const nights = {};
   function add(date, input, local = false) {
     const values = summary(input);
@@ -49,6 +61,7 @@ export function stageNights(data, saved = {}) {
     for (const [date, values] of Object.entries(history)) add(date, values);
   }
   add(data.today?.date, data.today?.sleepStages ?? data.today);
+  for (const [date, value] of Object.entries(published)) add(date, value, false);
   for (const [date, value] of Object.entries(saved)) add(date, value, true);
   return nights;
 }
