@@ -1,14 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { LayoutGrid, Dumbbell, Salad, BedDouble, Sparkles, TrendingUp } from 'lucide-react';
+import { House, Dumbbell, Salad, BedDouble } from 'lucide-react';
 
 const tabs = [
-  { id: 'today', label: 'Today', Icon: LayoutGrid },
+  { id: 'today', label: 'Today', Icon: House },
   { id: 'training', label: 'Training', Icon: Dumbbell },
   { id: 'nutrition', label: 'Nutrition', Icon: Salad },
   { id: 'sleep', label: 'Sleep', Icon: BedDouble },
-  { id: 'trends', label: 'Trends', Icon: TrendingUp },
-  { id: 'coach', label: 'Coach', Icon: Sparkles },
 ];
 
 export default function BottomDock({ activeTab, onChangeTab }) {
@@ -30,7 +28,7 @@ export default function BottomDock({ activeTab, onChangeTab }) {
                 transition={{ type: 'spring', stiffness: 420, damping: 34 }}
               />
             )}
-            <Icon size={18} aria-hidden="true" />
+            <Icon size={20} aria-hidden="true" />
             <span>{label}</span>
           </button>
         );

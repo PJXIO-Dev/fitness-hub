@@ -77,12 +77,11 @@ export default function BodyCompChart({ title, icon: Icon, data, color, unit = '
             <span className="text-xs font-medium text-muted">{unit}</span>
           </div>
         </div>
-        {change != null && (
-          <div className="text-end">
+        {change != null && Number(change.toFixed(digits)) !== 0 && (
+          <div className="text-end" title={'Change since ' + fmtDay(prev.date)}>
             <span className="text-xs font-semibold tabular-nums text-muted">
               {change > 0 ? '▲' : change < 0 ? '▼' : ''} {nf(Math.abs(change), digits)} {unit}
             </span>
-            <div className="text-[11px] text-muted">vs previous entry</div>
           </div>
         )}
       </div>

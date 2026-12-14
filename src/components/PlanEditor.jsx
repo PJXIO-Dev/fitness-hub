@@ -1,60 +1,29 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { ChevronUp, ChevronDown, Check } from 'lucide-react';
-import { fmtDay } from '../lib/fitness.js';
 import { parsePlanLine } from '../lib/insights.js';
-import { options, revision } from '../lib/plan.js';
+import { revision } from '../lib/plan.js';
 
 export default function PlanEditor({ data, plan, onDone }) {
-  const sources = options(data);
-  const picker = useRef(null);
-  const [id, setId] = useState(plan?.id ?? sources[0].id);
-  const source = sources.find(p => p.id === id) ?? sources[0];
-  const [order, setOrder] = useState(() => plan?.order || source.exercises.map((_, i) => i));
+  const [order, setOrder] = useState(() => plan.exercises.map((_, i) => i));
 
-  function choose(id) {
-    picker.current.open = false;
-    picker.current.querySelector('summary').focus();
-    if (id === source.id) return;
-    setId(id);
-    setOrder(sources.find(p => p.id === id).exercises.map((_, i) => i));
-  }
   function move(i, by) {
     const next = [...order];
     next.splice(i + by, 0, ...next.splice(i, 1));
     setOrder(next);
   }
+
   function save() {
-    const original = id === 'coach' && order.every((n, i) => n === i);
-    onDone(original ? null : { id, order, revision: revision(data) });
+    const sourceOrder = order.map(i => plan.order?.[i] ?? i);
+    const original = plan.id === 'coach' && sourceOrder.every((n, i) => n === i);
+    onDone(original ? null : { id: plan.id, order: sourceOrder, revision: revision(data) });
   }
 
   return (
     <div className="plan-editor">
-      <details ref={picker}>
-        <summary>
-          <span>
-            <small>{source.date ? 'Repeat · ' + fmtDay(source.date) : 'Coach plan'}</small>
-            {source.title || 'Workout'}
-          </span>
-          <ChevronDown size={18} />
-        </summary>
-        {sources.map(p => (
-          <button key={p.id} aria-pressed={id === p.id} onClick={() => choose(p.id)}>
-            <span>
-              <small>{p.date ? 'Repeat · ' + fmtDay(p.date) : 'Coach plan'}</small>
-              {p.title || 'Workout'}
-            </span>
-            {id === p.id && <Check size={17} />}
-          </button>
-        ))}
-      </details>
-      <p>{source.date ? 'Uses the sets you logged on ' + fmtDay(source.date) + '. ' : ''}
-        Changes stay in this browser until a new workout or coach plan is published. Hevy stays unchanged.
-      </p>
-      <h3>Exercise order</h3>
+      <h2>Exercise order</h2>
       <ol aria-live="polite">
         {order.map((n, i) => {
-          const name = parsePlanLine(source.exercises[n]).name;
+          const name = parsePlanLine(plan.exercises[n]).name;
           return (
             <li key={n}>
               <span>{i + 1}. {name}</span>

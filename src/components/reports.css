@@ -1,4 +1,4 @@
-.history-span, .report p {
+.report p {
   font-size: 13px;
   line-height: 1.5;
   color: var(--muted);
@@ -280,7 +280,7 @@
   color: var(--surface);
 }
 
-.report-content, .dashboard-grid > .report-switch, .history-span {
+.report-content, .dashboard-grid > .report-switch {
   width: 100%;
   max-width: 760px;
   justify-self: center;

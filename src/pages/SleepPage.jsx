@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { BedDouble, ChartNoAxesColumn, Clock, MoonStar, Sparkles } from 'lucide-react';
 import { Card, SectionTitle } from '../components/Card.jsx';
 import SleepStages from '../components/SleepStages.jsx';
-import { sleepFileNights, stageNights, stages } from '../lib/stages.js';
+import { stageNights, stages } from '../lib/stages.js';
 import Note from '../components/Note.jsx';
 import { fmtDay, fmtLongDay } from '../lib/fitness.js';
 import { duration, sleepReport } from '../lib/sleep.js';
@@ -63,21 +63,6 @@ function SleepNotes({ report, note, nights }) {
       {!logged.length && !note && <p>No sleep readings in this period. Try a longer range.</p>}
     </Card>
   );
-}
-
-function usePublishedSleep() {
-  const [nights, setNights] = useState({});
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(`${import.meta.env.BASE_URL}sleep.json`, { cache: 'no-store', signal: controller.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((payload) => setNights(sleepFileNights(payload)))
-      .catch((err) => {
-        if (err.name !== 'AbortError') setNights({});
-      });
-    return () => controller.abort();
-  }, []);
-  return nights;
 }
 
 const stageOrder = ['awake', 'rem', 'core', 'deep'];
@@ -149,17 +134,15 @@ function History({ report }) {
               i % (days.length === 14 ? 2 : 5) === 0 ? Number(date.slice(-2)) : ''}</span>
           ))}
         </div>
-        <p className="night-key">{duration(goal)} goal · {logged.length} nights logged</p>
+        <p className="night-key">{duration(goal)} goal</p>
       </> : <p>No readings in this period.</p>}
     </Card>
   );
 }
 
-export default function SleepPage({ data, savedStages, updateStages }) {
+export default function SleepPage({ data, savedStages, updateStages, nights = stageNights(data, savedStages) }) {
   const [count, setCount] = useState(7);
   const [selected, select] = useState(null);
-  const published = usePublishedSleep();
-  const nights = stageNights(data, savedStages, published);
   const source = sleepReport(data, 30, nights) ? data : {
     ...data, today: { ...data.today, date: new Date().toLocaleDateString('sv-SE') },
   };
@@ -175,10 +158,11 @@ export default function SleepPage({ data, savedStages, updateStages }) {
       <section className="wide-card night-banner">
         <NightSky />
         <div>
-          <h1><MoonStar size={18} /> Sleep</h1>
-          <p>{fmtLongDay(latest.date)}</p>
+          <header>
+            <h1><MoonStar size={18} /> Sleep</h1>
+            <time dateTime={latest.date} title={fmtLongDay(latest.date)}>{fmtDay(latest.date)}</time>
+          </header>
           <strong>{latest.minutes ? duration(latest.minutes) : 'No reading'}</strong>
-          <p>Sleep goal · {duration(goal)}</p>
         </div>
       </section>
       <SleepStages date={date} dates={dates} select={select} total={total}

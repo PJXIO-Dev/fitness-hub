@@ -1,27 +1,33 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
-import { Clock, Moon, RefreshCw, Sun, WifiOff } from 'lucide-react';
-import { readStages, saveStages } from './lib/stages.js';
+import { ChevronLeft, Moon, RefreshCw, Sun, UserRound, WifiOff } from 'lucide-react';
+import { readStages, saveStages, stageNights } from './lib/stages.js';
 import useDailyPlan from './lib/useDailyPlan.js';
+import useNutritionHistory from './lib/useNutritionHistory.js';
+import usePublishedSleep from './lib/usePublishedSleep.js';
 import BottomDock from './components/BottomDock.jsx';
 import { Card } from './components/Card.jsx';
 import { LogoMark } from './components/Icons.jsx';
 import TodayPage from './pages/TodayPage.jsx';
 import NutritionPage from './pages/NutritionPage.jsx';
 import CoachPage from './pages/CoachPage.jsx';
+import ProfilePage from './pages/ProfilePage.jsx';
 import { fmtUpdated, loadFitness } from './lib/fitness.js';
 import { readChoice, saveChoice, resolvePlan } from './lib/plan.js';
 
 const SleepPage = lazy(() => import('./pages/SleepPage.jsx'));
 const TrainingPage = lazy(() => import('./pages/TrainingPage.jsx'));
+const WorkoutHistoryPage = lazy(() => import('./pages/WorkoutHistoryPage.jsx'));
 const TrendsPage = lazy(() => import('./pages/TrendsPage.jsx'));
 
 const PAGES = {
   today: TodayPage,
   training: TrainingPage,
+  history: WorkoutHistoryPage,
   nutrition: NutritionPage,
   sleep: SleepPage,
   trends: TrendsPage,
   coach: CoachPage,
+  profile: ProfilePage,
 };
 
 function LoadingState() {
@@ -75,6 +81,9 @@ export default function App() {
   const [choice, setChoice] = useState(readChoice);
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
   const [reloadKey, setReloadKey] = useState(0);
+  const daily = useDailyPlan();
+  const nutrition = useNutritionHistory(data);
+  const published = usePublishedSleep(reloadKey, daily.date);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -98,7 +107,7 @@ export default function App() {
         if (err.name !== 'AbortError') setStatus('error');
       });
     return () => controller.abort();
-  }, [reloadKey]);
+  }, [reloadKey, daily.date]);
 
   useEffect(() => {
     function refreshOnReturn() {
@@ -115,9 +124,10 @@ export default function App() {
     };
   }, []);
 
-  const daily = useDailyPlan();
+  const nights = data && stageNights(data, savedStages, published);
   const Page = PAGES[tab];
-  const plan = data && resolvePlan(data, choice);
+  const plan = data && resolvePlan(data, choice, daily.date);
+  const profileChild = tab === 'coach' || tab === 'trends' || tab === 'history';
 
   function updateStages(next) {
     setSavedStages(next);
@@ -136,7 +146,7 @@ export default function App() {
 
   function navigate(next, workoutId, section) {
     setPage({ tab: next, workoutId, section });
-    if (!section) window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   return (
@@ -151,7 +161,8 @@ export default function App() {
           </button>
           <BottomDock activeTab={tab} onChangeTab={navigate} />
           <div className="header-tools">
-            <button onClick={() => setReloadKey((k) => k + 1)} aria-label="Refresh data" title="Refresh data">
+            <button onClick={() => setReloadKey((k) => k + 1)} aria-label="Refresh data"
+              title={data?.lastUpdated ? 'Refresh data · Updated ' + fmtUpdated(data.lastUpdated) : 'Refresh data'}>
               <RefreshCw size={17} className={status === 'loading' ? 'animate-spin' : ''} />
             </button>
             <button
@@ -160,6 +171,11 @@ export default function App() {
               title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
             >
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+            <button className="profile-button" aria-label="Profile and reports" title="Profile and reports"
+              aria-current={tab === 'profile' ? 'page' : profileChild ? 'location' : undefined}
+              onClick={() => navigate('profile')}>
+              <span><UserRound size={20} strokeWidth={2.1} /></span>
             </button>
           </div>
         </div>
@@ -174,19 +190,18 @@ export default function App() {
           </p>
         )}
         {data && (
-          <PageBoundary key={tab}>
+          <PageBoundary key={tab + (section || '')}>
+            {profileChild && (
+              <button className="profile-back" onClick={() => navigate('profile')}>
+                <ChevronLeft size={17} /> Profile
+              </button>
+            )}
             <Suspense fallback={<LoadingState />}>
               <Page key={tab} data={data} plan={plan} onChangePlan={changePlan}
-                savedStages={savedStages} updateStages={updateStages}
-                daily={daily} section={section} workoutId={workoutId} onNavigate={navigate} />
+                savedStages={savedStages} updateStages={updateStages} nights={nights}
+                daily={daily} nutrition={nutrition} section={section} workoutId={workoutId} onNavigate={navigate} />
             </Suspense>
           </PageBoundary>
-        )}
-        {data?.lastUpdated && (
-          <footer className="updated">
-            <Clock size={13} aria-hidden="true" />
-            Updated <time dateTime={data.lastUpdated}>{fmtUpdated(data.lastUpdated)}</time>
-          </footer>
         )}
       </main>
     </>

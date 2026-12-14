@@ -55,12 +55,9 @@ function Breakdown({ value, total }) {
           </div>
         ))}
       </div>
-      <p className="stage-hint">
-        {!value ? 'No stages recorded for this date. Add the readings from Apple Health.' :
-          'Awake time is separate. Percentages use time asleep.'}
-        {value && total != null && Math.abs(total - value.asleep) > 1 &&
-          ' The daily total is ' + duration(total) + ' and may include different readings.'}
-      </p>
+      {!value && <p className="stage-hint">No stages recorded</p>}
+      {value && total != null && Math.abs(total - value.asleep) > 1 &&
+        <p className="stage-hint">Daily total differs · {duration(total)}</p>}
     </>
   );
 }

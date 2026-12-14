@@ -136,9 +136,8 @@ export default function ChartCard({
           )}
         </div>
         {showDelta && delta != null && (
-          <div className="text-end">
+          <div className="text-end" title={'Change since ' + fmtDay(data[0][xKey])}>
             <Delta value={delta} unit={` ${unit}`} goodWhen={goodWhen} digits={digits} />
-            <div className="text-[11px] text-muted">since {fmtDay(data[0][xKey])}</div>
           </div>
         )}
       </div>

@@ -18,15 +18,70 @@ test('the published feed can render every dashboard tab', async t => {
     optimizeDeps: { noDiscovery: true },
   });
   try {
-    for (const name of ['Today', 'Training', 'Nutrition', 'Sleep', 'Trends', 'Coach']) {
-      await t.test(name, async () => {
+    const screens = ['Today', 'Training', 'WorkoutHistory', 'Nutrition', 'Sleep', 'Profile', 'Coach', 'Trends:Activity',
+      'Trends:Monthly', 'Trends:Muscles', 'Trends:Body'];
+    for (const screen of screens) {
+      const [name, section] = screen.split(':');
+      await t.test(screen, async () => {
         const { default: Page } = await server.ssrLoadModule('/src/pages/' + name + 'Page.jsx');
         const content = renderToStaticMarkup(React.createElement(Page, {
-          data, plan: resolvePlan(data, null), daily: dailyState(), savedStages: {},
+          data, plan: resolvePlan(data, null), daily: dailyState(), section, savedStages: {},
         }));
         assert.ok(content.includes('<h1'), 'Page should render a heading');
       });
     }
+    await t.test('Training starts the workout and Profile opens the history report', async () => {
+      const daily = dailyState(null, new Date(2026, 2, 12));
+      const sample = {
+        today: { date: daily.date },
+        workouts: [{ id: '1', title: 'Old session', date: '2026-03-11', volumeKg: 400, durationMin: 45 }],
+        coach: { nextWorkout: { title: 'Pull', exercises: ['Row: 3 sets of 5-9 reps at 20 kg'] } },
+      };
+      async function render(name) {
+        const { default: Page } = await server.ssrLoadModule('/src/pages/' + name + 'Page.jsx');
+        return renderToStaticMarkup(React.createElement(Page, { data: sample, daily, plan: resolvePlan(sample, null) }));
+      }
+      const training = await render('Training');
+      assert.match(training, /Start workout/);
+      assert.match(training, /3 sets · 5–9 reps/);
+      assert.doesNotMatch(training, /Volume lifted|Time under the bar|Recent workouts|Weekly volume|Personal records/);
+      assert.match(await render('Profile'), /Workout history/);
+      const history = await render('WorkoutHistory');
+      for (const label of ['Sessions', 'Volume lifted', 'Time under the bar', 'Working sets', 'Recent workouts']) {
+        assert.ok(history.includes(label), label);
+      }
+    });
+    await t.test('Nutrition shows a dated lunch and omits unavailable macro estimates', async () => {
+      const daily = dailyState(null, new Date(2026, 2, 12));
+      const sample = { today: { date: daily.date }, meals: [{ name: 'Lunch', time: '12:30', kcal: 400 }] };
+      const { default: Nutrition } = await server.ssrLoadModule('/src/pages/NutritionPage.jsx');
+      const html = renderToStaticMarkup(React.createElement(Nutrition, { data: sample, daily }));
+      assert.match(html, /Lunch/);
+      assert.match(html, /Previous day/);
+      assert.match(html, /Logged days \(1\)/);
+      assert.doesNotMatch(html, /Calories by macro/);
+    });
+    await t.test('Today keeps only current readings and the session', async () => {
+      const { default: Today } = await server.ssrLoadModule('/src/pages/TodayPage.jsx');
+      const { default: Dock } = await server.ssrLoadModule('/src/components/BottomDock.jsx');
+      const daily = dailyState(null, new Date(2026, 2, 12));
+      const sample = {
+        today: { date: daily.date, steps: 3251 },
+        trends: { steps: [{ date: '2026-03-11', value: 15260 }] },
+        workouts: [{ title: 'Old session', date: '2026-03-11' }],
+        coach: { nextWorkout: { title: 'Upper body' } },
+      };
+      const show = resting => renderToStaticMarkup(React.createElement(Today, {
+        data: sample, plan: resolvePlan(sample, null), daily: { ...daily, resting },
+      }));
+      assert.match(show(false), /3,251/);
+      assert.match(show(false), /Upper body/);
+      assert.match(show(true), /rest-day/);
+      assert.doesNotMatch(show(false), /15,260|Daily goals|Body &amp; recovery|Old session|Weekly volume|Recent workouts/);
+      const nav = renderToStaticMarkup(React.createElement(Dock, { activeTab: 'today' }));
+      assert.equal(nav.match(/<button/g).length, 4);
+      assert.doesNotMatch(nav, />Coach<|>Trends</);
+    });
   } finally {
     await server.close();
   }

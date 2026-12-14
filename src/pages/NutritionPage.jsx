@@ -1,19 +1,23 @@
-import React from 'react';
-import { Apple, Coffee, Flame, PieChart, Salad, UtensilsCrossed } from 'lucide-react';
+import React, { useState } from 'react';
+import { Apple, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Coffee, Flame, History, Salad, UtensilsCrossed } from 'lucide-react';
 import { Card, SectionTitle } from '../components/Card.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import Ring from '../components/Ring.jsx';
-import { hasItems, hasObj, isNum, nf, pct } from '../lib/fitness.js';
+import { fmtDay, fmtUpdated, isNum, nf, parseDay, pct } from '../lib/fitness.js';
+import { nutritionEntries, nutritionWeek, offsetDay } from '../lib/nutrition.js';
+import { validDate } from '../lib/stages.js';
+import './nutrition.css';
 
 const MACROS = [
-  { key: 'proteinG', label: 'Protein', color: 'var(--protein)', tone: 'protein', kcalPerG: 4 },
-  { key: 'carbsG', label: 'Carbs', color: 'var(--carbs)', tone: 'carbs', kcalPerG: 4 },
-  { key: 'fatG', label: 'Fat', color: 'var(--fat)', tone: 'fat', kcalPerG: 9 },
+  { key: 'proteinG', label: 'Protein', kcalPerG: 4, tone: 'protein' },
+  { key: 'carbsG', label: 'Carbs', kcalPerG: 4, tone: 'carbs' },
+  { key: 'fatG', label: 'Fat', kcalPerG: 9, tone: 'fat' },
 ];
 
-function mealIcon(time = '') {
+function mealIcon(time) {
+  if (typeof time !== 'string' || !time) return UtensilsCrossed;
   const h = Number(time.split(':')[0]);
-  if (Number.isNaN(h)) return UtensilsCrossed;
+  if (!Number.isInteger(h) || h < 0 || h > 23) return UtensilsCrossed;
   if (h < 11) return Coffee;
   if (h < 15) return Salad;
   if (h < 18) return Apple;
@@ -41,151 +45,217 @@ function MealThumb({ meal }) {
   );
 }
 
-export default function NutritionPage({ data }) {
-  const { meals, macrosToday = {}, targets = {} } = data;
-  const hasMacros = hasObj(macrosToday) && hasObj(targets);
-  const kcal = isNum(macrosToday.kcal) ? macrosToday.kcal : 0;
-  const hasTarget = isNum(targets.kcal);
-  const remaining = hasTarget ? targets.kcal - kcal : null;
-  const over = remaining !== null && remaining < 0;
-
-  const kcalFromMacros = hasMacros ? MACROS.reduce((t, m) => t + (macrosToday[m.key] || 0) * m.kcalPerG, 0) : 0;
-  const share = (m) => (kcalFromMacros > 0 ? Math.round((((macrosToday[m.key] || 0) * m.kcalPerG) / kcalFromMacros) * 100) : 0);
-
+function DateBar({ selected, today, dates, entries, select }) {
+  const yesterday = offsetDay(today, -1);
+  const label = selected === today ? 'Today' : selected === yesterday ? 'Yesterday' :
+    fmtDay(selected, { weekday: 'long' });
   return (
-    <div className="dashboard-grid">
-      <header className="page-heading">
-        <div className="heading-title">
-          <span className="heading-icon" aria-hidden="true">
-            <Salad size={26} strokeWidth={2.2} />
-          </span>
+    <section className="food-calendar wide-card" aria-label="Nutrition history">
+      <div className="date-controls">
+        <button aria-label="Previous day" onClick={() => select(offsetDay(selected, -1))}><ChevronLeft size={19} /></button>
+        <label className="calendar-picker">
+          <CalendarDays size={17} />
+          <span aria-live="polite">{label}, {fmtDay(selected, {
+            month: 'short', day: 'numeric', year: selected.slice(0, 4) !== today.slice(0, 4) ? 'numeric' : undefined,
+          })}</span>
+          <input aria-label="Choose nutrition date" type="date" max={today} value={selected}
+            onChange={event => select(event.target.value)} />
+        </label>
+        <button aria-label="Next day" disabled={selected === today}
+          onClick={() => select(offsetDay(selected, 1))}><ChevronRight size={19} /></button>
+      </div>
+      <div className="food-days" role="group" aria-label="Select day">
+        {dates.map(date => (
+          <button key={date} aria-pressed={date === selected}
+            aria-label={fmtDay(date, { weekday: 'long', month: 'long', day: 'numeric' }) +
+              (entries[date] ? ', logged' : ', no entry')}
+            onClick={() => select(date)}>
+            {fmtDay(date, { weekday: 'short' })}
+            <b>{parseDay(date).getDate()}</b>
+            <i className={entries[date] ? 'recorded' : ''} />
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function MacroSplit({ macros }) {
+  if (!MACROS.every(m => isNum(macros[m.key]))) return null;
+  const calories = MACROS.map(m => macros[m.key] * m.kcalPerG);
+  const total = calories.reduce((sum, value) => sum + value, 0);
+  if (!total) return null;
+  return (
+    <details className="macro-split" title="Estimated from grams">
+      <summary>Calories by macro <ChevronDown size={15} /></summary>
+      <div>
+        {MACROS.map((m, i) => (
+          <div key={m.key} className={'tone-' + m.tone}>
+            <span>{m.label}</span>
+            <b>{nf(pct(calories[i], total))}%</b>
+            <span>{nf(calories[i])} kcal</span>
+          </div>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+function Intake({ entry, targets, current }) {
+  const { macros } = entry;
+  const { kcal } = macros;
+  const goal = targets?.kcal;
+  const delta = isNum(kcal) && goal > 0 ? goal - kcal : null;
+  const comparison = delta === 0 ? 'Target reached' : nf(Math.abs(delta)) +
+    (delta < 0 ? ' kcal over target' : current ? ' kcal left' : ' kcal below target');
+  const hasTargets = !!Object.keys(entry.targets || {}).length;
+  const aside = !hasTargets && !current && goal > 0 ? 'vs current targets' : delta != null ? comparison : null;
+  return (
+    <Card className="food-intake">
+      <SectionTitle icon={Flame} tone="fuel" aside={aside}>
+        {entry.meals.length ? 'Daily intake' : 'Daily totals'}
+      </SectionTitle>
+      {isNum(kcal) && (
+        <div className="food-energy" title={delta != null ? comparison : undefined}>
           <div>
-            <h1>Nutrition</h1>
-            <p>Today’s intake and targets</p>
+            <strong>{nf(kcal)}</strong> kcal
+            {delta != null && <span> / {nf(goal)}</span>}
           </div>
-        </div>
-      </header>
-
-      {hasMacros && hasTarget && (
-        <Card className="intake-card">
-          <SectionTitle icon={Flame} tone="fuel" aside={`${nf(targets.kcal)} kcal target`}>
-            Calories
-          </SectionTitle>
-          <div className="calorie-hero">
-            <Ring
-              value={kcal}
-              goal={targets.kcal}
-              size={152}
-              stroke={13}
-              color="var(--fuel)"
-              label={`${nf(kcal)} of ${nf(targets.kcal)} kcal`}
-            >
-              <b className="font-display text-2xl font-bold tracking-tight">{nf(Math.abs(remaining))}</b>
-              <small>{over ? 'kcal over' : 'kcal left'}</small>
+          {goal > 0 && (
+            <Ring value={kcal} goal={goal} size={78} stroke={8} color="var(--food-orange)"
+              label={nf(pct(kcal, goal)) + '% of calorie target'}>
+              <b>{nf(pct(kcal, goal))}%</b>
             </Ring>
-            <div className="w-full min-w-0">
-              <div className="nutrition-total">
-                <strong>{nf(kcal)}</strong> kcal
-                <p>
-                  {over
-                    ? `${nf(Math.abs(remaining))} kcal over your ${nf(targets.kcal)} target`
-                    : `${nf(remaining)} kcal remaining today`}
-                </p>
-              </div>
-              <div className="macro-rings mt-4">
-                {MACROS.filter((m) => isNum(targets[m.key])).map((m) => (
-                  <div key={m.key} className={`macro-ring tone-${m.tone}`}>
-                    <Ring
-                      value={macrosToday[m.key] || 0}
-                      goal={targets[m.key]}
-                      size={62}
-                      stroke={7}
-                      color={m.color}
-                      label={`${m.label} ${Math.round(pct(macrosToday[m.key] || 0, targets[m.key]))}%`}
-                    >
-                      <b className="text-xs">{Math.round(pct(macrosToday[m.key] || 0, targets[m.key]))}%</b>
-                    </Ring>
-                    <b>{m.label}</b>
-                    <span>
-                      {nf(macrosToday[m.key])} / {nf(targets[m.key])} g
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Card>
+          )}
+        </div>
       )}
+      {MACROS.filter(m => isNum(macros[m.key])).map(m => {
+        const value = macros[m.key];
+        const target = targets?.[m.key];
+        return (
+          <div className={'food-macro tone-' + m.tone} key={m.key}>
+            <div className="macro-line">
+              <b>{m.label}</b>
+              <span><strong>{nf(value, 1)} g</strong>{target > 0 && ' / ' + nf(target, 1) + ' g'}</span>
+            </div>
+            {target > 0 && <div className="meter">
+              <i style={{ width: Math.min(100, pct(value, target)) + '%' }} />
+            </div>}
+          </div>
+        );
+      })}
+      <MacroSplit macros={macros} />
+    </Card>
+  );
+}
 
-      {hasMacros && (
-        <Card>
-          <SectionTitle icon={PieChart} tone="protein" aside={kcalFromMacros > 0 ? "share of calories" : "daily targets"}>
-            Macro breakdown
-          </SectionTitle>
-          {kcalFromMacros > 0 && (
-            <div className="mb-5 flex h-3.5 overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.09]">
-              {MACROS.map((m) => (
-                <div
-                  key={m.key}
-                  title={`${m.label} ${share(m)}%`}
-                  style={{ width: `${((macrosToday[m.key] || 0) * m.kcalPerG * 100) / kcalFromMacros}%`, background: m.color }}
-                />
+function Meals({ meals }) {
+  if (!meals.length) return null;
+  return (
+    <section className="food-log">
+      <SectionTitle icon={UtensilsCrossed} tone="fuel" aside={meals.length}>Meals</SectionTitle>
+      {meals.map((meal, index) => (
+        <Card key={meal.id || index} className="meal-card">
+          <MealThumb meal={meal} />
+          <div className="min-w-0">
+            {meal.time && <div className="meal-time">{meal.time}</div>}
+            <h3 className="meal-name font-display">{meal.name || 'Meal'}</h3>
+            <div className="meal-macros">
+              {MACROS.filter(m => isNum(meal[m.key])).map(m => (
+                <span className={'pill tone-' + m.tone} key={m.key}>{m.label[0]} {nf(meal[m.key], 1)}g</span>
               ))}
             </div>
-          )}
-          <div className="space-y-4">
-            {MACROS.filter((m) => isNum(targets[m.key])).map((m) => (
-              <div key={m.key}>
-                <div className="flex items-baseline justify-between text-sm">
-                  <span className="flex items-center gap-2 font-semibold">
-                    <span className="macro-dot" style={{ background: m.color }} />
-                    {m.label}
-                    {kcalFromMacros > 0 && <span className="text-xs font-medium text-muted">{share(m)}%</span>}
-                  </span>
-                  <span className="tabular-nums text-muted">
-                    <span className="font-semibold text-ink">{nf(macrosToday[m.key])}</span> / {nf(targets[m.key])} g
-                  </span>
-                </div>
-                <div className="meter mt-1.5">
-                  <div
-                    className="h-full rounded-full transition-all duration-700"
-                    style={{ width: `${Math.min(pct(macrosToday[m.key] || 0, targets[m.key]), 100)}%`, background: m.color }}
-                  />
-                </div>
-              </div>
-            ))}
           </div>
+          {isNum(meal.kcal) && <div className="meal-kcal font-display">
+            <b>{nf(meal.kcal)}</b><span>kcal</span>
+          </div>}
         </Card>
-      )}
+      ))}
+    </section>
+  );
+}
 
-      <div className="wide-card space-y-3">
-        <SectionTitle icon={UtensilsCrossed} tone="fuel" aside={hasItems(meals) ? 'today' : undefined}>
-          Meals
-        </SectionTitle>
-        {hasItems(meals) ? (
-          meals.map((m) => (
-            <Card key={m.id} className="meal-card">
-              <MealThumb meal={m} />
-              <div className="min-w-0">
-                <div className="meal-time">{m.time}</div>
-                <h3 className="meal-name font-display">{m.name}</h3>
-                <div className="meal-macros">
-                  <span className="pill tone-protein">P {nf(m.proteinG)}g</span>
-                  <span className="pill tone-carbs">C {nf(m.carbsG)}g</span>
-                  <span className="pill tone-fat">F {nf(m.fatG)}g</span>
-                </div>
-              </div>
-              <div className="meal-kcal font-display">
-                <b>{nf(m.kcal)}</b>
-                <span>kcal</span>
-              </div>
-            </Card>
-          ))
-        ) : (
-          <EmptyState icon={UtensilsCrossed} title="No meals logged yet">
-            Your meals will appear here with calories and macros.
-          </EmptyState>
+function WeekSummary({ week }) {
+  return (
+    <Card className="food-week">
+      <div className="week-caption">
+        <h2>7-day overview</h2>
+        <span>{fmtDay(week.dates[0])} – {fmtDay(week.dates.at(-1))}</span>
+      </div>
+      <dl title="Averages include recorded values only, including partial days.">
+        <div><dt>Logged days</dt><dd>{week.count} <small>/ 7</small></dd></div>
+        <div><dt>Avg. calories</dt><dd>{nf(week.calories)} <small>kcal</small></dd></div>
+        <div><dt>Avg. protein</dt><dd>{nf(week.protein, 1)} <small>g</small></dd></div>
+      </dl>
+    </Card>
+  );
+}
+
+export default function NutritionPage({ data, daily, nutrition }) {
+  const [date, setDate] = useState(null);
+  const [message, setMessage] = useState('');
+  const today = daily.date;
+  const selected = date && date < today ? date : today;
+  const entries = nutrition?.entries ?? nutritionEntries(data);
+  const dates = Object.keys(entries).filter(d => d <= today).sort().reverse();
+  const entry = entries[selected];
+  const targets = Object.keys(entry?.targets || {}).length ? entry.targets : data.targets;
+  const week = nutritionWeek(entries, today, selected);
+  function select(value) {
+    if (!validDate(value) || value > today) return;
+    setDate(value === today ? null : value);
+  }
+  function clearArchive() {
+    if (!window.confirm('Clear nutrition history saved in this browser? Records from the current feed will still be available.')) return;
+    setMessage(nutrition.clear() ? 'Saved history cleared.' : 'Could not clear browser storage.');
+  }
+
+  return (
+    <div className="dashboard-grid food-page">
+      <header className="food-heading wide-card">
+        <h1>Nutrition</h1>
+        {selected !== today && <button onClick={() => select(today)}>Today</button>}
+      </header>
+      <DateBar selected={selected} today={today} dates={week.dates} entries={entries} select={select} />
+      <div className="food-column">
+        {entry ? <>
+          {Object.keys(entry.macros).length > 0 && <Intake entry={entry} targets={targets} current={selected === today} />}
+          <Meals meals={entry.meals} />
+        </> : (
+          <Card>
+            <EmptyState icon={UtensilsCrossed} title="No nutrition records" />
+            {dates.length > 0 && <button className="latest-food" onClick={() => select(dates[0])}>
+              View latest entry · {fmtDay(dates[0])}<ChevronRight size={16} />
+            </button>}
+          </Card>
         )}
+      </div>
+      <div className="food-column">
+        <WeekSummary week={week} />
+        <details className="dashboard-card food-archive">
+          <summary><History size={18} />Logged days ({dates.length})<ChevronDown size={17} /></summary>
+          {dates.map(day => {
+            const { macros, source, updated } = entries[day];
+            const provenance = source === 'review' ? 'Weekly review' : updated ? 'Synced ' + fmtUpdated(updated) : '';
+            return (
+              <button key={day} title={provenance} aria-pressed={selected === day} onClick={event => {
+                select(day);
+                event.currentTarget.closest('details').open = false;
+                window.scrollTo({ top: 0, behavior: 'instant' });
+              }}>
+                <b>{fmtDay(day, { month: 'short', day: 'numeric', year: 'numeric' })}{source === 'review' && ' · Review'}</b>
+                <span>{[isNum(macros.kcal) && nf(macros.kcal) + ' kcal',
+                  isNum(macros.proteinG) && nf(macros.proteinG) + ' g protein'].filter(Boolean).join(' · ')}</span>
+              </button>
+            );
+          })}
+          {nutrition?.persisted &&
+            <button className="clear-food" onClick={clearArchive}>Clear saved history</button>}
+          {message && <p role="status" className="food-source">{message}</p>}
+        </details>
+        {nutrition?.persisted === false && <p role="status" className="food-source">
+          Browser storage unavailable. New entries are visible for this visit only.
+        </p>}
       </div>
     </div>
   );

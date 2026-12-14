@@ -9,14 +9,15 @@
   padding: clamp(22px, 4vw, 40px);
 }
 .night-banner h1 { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; }
-.night-banner p { color: #d4e6ff; font-size: 13px; margin-top: 4px; }
+.night-banner header { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.night-banner time { color: #d4e6ff; font-size: 13px; margin-left: 8px; }
 .night-banner strong {
   display: block;
   margin-top: 18px;
   font: 650 clamp(32px, 9vw, 54px)/1.12 'Sora Variable', sans-serif;
   letter-spacing: -.055em;
 }
-.night-sky { position: absolute; inset: auto 0 0 auto; width: min(83%, 470px); z-index: -1; }
+.night-sky { position: absolute; inset: auto 0 0 auto; width: auto; height: 105%; max-width: 80%; z-index: -1; }
 .night-range { display: flex; background: var(--track); padding: 4px; border-radius: 18px; }
 .night-range button { flex: 1; min-height: 44px; border-radius: 14px; font-size: 14px; color: var(--muted); font-weight: 700; }
 .night-range [aria-pressed=true] { color: var(--ink); background: var(--surface); box-shadow: 0 2px 6px var(--shadow); }
@@ -53,6 +54,6 @@
 .night-log .reached { color: var(--accent); font-weight: 700; }
 @media (max-width: 380px) {
   .night-banner { padding: 18px; }
-  .night-banner p, .night-log li, .night-log span { font-size: 12px; }
+  .night-banner time, .night-log li, .night-log span { font-size: 12px; }
   .night-axis { font-size: 10px; }
 }

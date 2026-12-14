@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { dailyState } from './daily.js';
+import { dailyState, toggleTask } from './daily.js';
 
 const key = 'fitness-hub-day-v1';
 
@@ -50,11 +50,10 @@ export default function useDailyPlan() {
     const current = dailyState(day);
     save({ ...current, resting: !current.resting });
   }
-  function toggleCheck(id) {
+  function toggleCheck(task) {
     const current = dailyState(day);
-    const checks = current.checks.includes(id)
-      ? current.checks.filter(value => value !== id) : [...current.checks, id];
-    save({ ...current, checks });
+    if (current === day) save(toggleTask(current, task));
+    else setDay(current);
   }
   return { ...day, toggleRest, toggleCheck };
 }

@@ -108,8 +108,7 @@ export default function MonthHighlights({ rows, prs, month, summaryText }) {
     <div className="highlights">
       {results.length > 0 && (
         <>
-          <h3><Trophy size={19} /> Personal records</h3>
-          <p>{total} records · {results.length} exercises. Gold marks a saved weight record or a new best over earlier logs.</p>
+          <h3><Trophy size={19} /> Personal records · {total}</h3>
           {visible.map(({ name, bests, count }) => (
             <details key={name} className="exercise-bests">
               <summary>
@@ -131,7 +130,6 @@ export default function MonthHighlights({ rows, prs, month, summaryText }) {
               {expanded ? 'Show less' : `See ${results.length - 3} more exercises`}
             </button>
           )}
-          <p>Estimated 1RM uses the Epley formula. Set volume is weight × reps.</p>
         </>
       )}
       {workouts.length > 0 && <WorkoutDays month={month} workouts={workouts} />}

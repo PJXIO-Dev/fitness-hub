@@ -1,4 +1,4 @@
-import { isNum } from './fitness.js';
+import { isNum, parseDay } from './fitness.js';
 
 const key = 'fitness-hub-next-v1';
 
@@ -54,8 +54,31 @@ export function options(data) {
   return plans;
 }
 
-export function resolvePlan(data, choice) {
-  const fallback = data.coach?.nextWorkout && { ...data.coach.nextWorkout, id: 'coach' };
+export function canRepeat(data) {
+  return data.workouts?.some(w => w.id && w.exercises?.length);
+}
+
+// If there is no published plan, offer an unmodified log from a recurring routine.
+// Make no assumption about training frequency or missed sessions.
+function suggestedRepeat(data, date) {
+  if (!date || !data.workouts?.length) return;
+  const start = parseDay(date);
+  start.setDate(start.getDate() - 28);
+  const occurrences = new Map();
+  for (const w of data.workouts) {
+    if (!w.title || !w.date || w.date > date || parseDay(w.date) < start ||
+        !w.exercises?.some(e => e.sets?.length)) continue;
+    if (!occurrences.has(w.title)) occurrences.set(w.title, new Set());
+    occurrences.get(w.title).add(w.date);
+  }
+  const repeat = options(data).filter(p => p.date < date && occurrences.get(p.title)?.size >= 2).at(-1);
+  if (repeat) return { ...repeat, suggested: true };
+}
+
+export function resolvePlan(data, choice, date = data.today?.date) {
+  const published = data.coach?.nextWorkout;
+  const fallback = published?.title || published?.exercises?.length
+    ? { ...published, id: 'coach' } : suggestedRepeat(data, date);
   if (!choice || choice.revision !== revision(data)) return fallback;
   const source = options(data).find(p => p.id === choice.id);
   const order = choice.order;

@@ -1,0 +1,170 @@
+.food-page { --food-orange: #f17a45; }
+.food-heading, .food-calendar, .date-controls, .calendar-picker, .food-energy,
+.week-caption, .food-archive summary, .food-archive button, .latest-food {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.food-heading { min-height: 44px; }
+.food-heading h1 {
+  font-size: clamp(32px, 3.2vw, 40px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -.055em;
+}
+.food-heading button, .latest-food {
+  min-height: 42px;
+  padding-inline: 18px;
+  border-radius: 24px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 750;
+  font-size: 13px;
+}
+.latest-food { margin: 10px auto; }
+.food-calendar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 12px 18px;
+  gap: 24px;
+}
+.date-controls { gap: 2px; }
+.date-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.date-controls button:hover:not(:disabled) { background: var(--surface-2); }
+.date-controls button:disabled { color: var(--line-strong); }
+.calendar-picker {
+  position: relative;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -.015em;
+  cursor: pointer;
+}
+.calendar-picker svg { color: var(--accent); }
+.calendar-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.calendar-picker input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.calendar-picker:focus-within { outline: 2px solid var(--accent); border-radius: 8px; }
+.food-days {
+  flex: 1;
+  max-width: 670px;
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  gap: 5px;
+}
+.food-days button {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 64px;
+}
+.food-days button b { font: 650 17px/1.5 'Sora Variable', sans-serif; color: var(--ink); }
+.food-days button:hover { background: var(--surface-2); }
+.food-days button[aria-pressed=true] { color: #17241e; background: var(--lime); }
+.food-days button[aria-pressed=true] b { color: inherit; }
+.food-days i { width: 5px; height: 5px; border-radius: 50%; }
+.food-days i.recorded { background: var(--move); }
+.food-days button[aria-pressed=true] i.recorded { background: #17241e; }
+.food-column { display: grid; gap: 18px; }
+.food-page .food-intake { background: linear-gradient(145deg,var(--fuel-soft) -105%,var(--surface) 63%); }
+.food-intake .section-title { margin-bottom: 4px; }
+.food-energy { font-size: 14px; font-weight: 650; margin-block: 10px 16px; }
+.food-energy strong { font: 650 34px/1.3 'Sora Variable', sans-serif; letter-spacing: -.055em; }
+.food-energy span { font-size: 13px; color: var(--muted); font-weight: 550; }
+.food-energy .ring-track { stroke: var(--fuel-soft); }
+.food-energy .ring-center b { font-size: 15px; }
+.food-macro { margin-top: 12px; }
+.food-macro strong { color: var(--ink); }
+.food-macro .meter { background: var(--tone-soft); }
+.food-macro .meter i { background: var(--tone); }
+.macro-split { margin-top: 6px; font-size: 12px; }
+.macro-split summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 700;
+}
+.macro-split summary::-webkit-details-marker { display: none; }
+.macro-split:not([open]) { margin-bottom: -9px; }
+.macro-split[open] svg { transform: rotate(180deg); }
+.macro-split > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.macro-split > div > div { padding: 8px; border-radius: 12px; background: var(--tone-soft); }
+.macro-split b { display: block; color: var(--tone); font-size: 19px; }
+.food-source, .week-caption span, .food-week dt, .food-week small {
+  color: var(--muted);
+  font: 550 12px/1.5 'Manrope Variable', sans-serif;
+}
+.food-source { margin-top: 13px; }
+.food-week h2, .food-archive summary {
+  font: 640 17px/1.35 'Sora Variable', sans-serif;
+  letter-spacing: -.035em;
+}
+.food-week dl { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 18px; gap: 8px; }
+.food-week dd { font: 640 clamp(18px, 2.2vw, 24px)/1.5 'Sora Variable', sans-serif; letter-spacing: -.04em; }
+.food-week dd small { letter-spacing: 0; }
+.food-log .section-title { margin: 2px 3px 11px; }
+.food-log .meal-card + .meal-card { margin-top: 10px; }
+.food-archive summary { justify-content: start; cursor: pointer; }
+.food-archive summary::-webkit-details-marker { display: none; }
+.food-archive summary svg { color: var(--accent); }
+.food-archive summary svg:last-child { margin-left: auto; }
+.food-archive[open] summary { margin-bottom: 11px; }
+.food-archive[open] summary svg:last-child { transform: rotate(180deg); }
+.food-archive button {
+  min-height: 48px;
+  width: 100%;
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  text-align: start;
+}
+.food-archive button span { text-align: end; font-size: 12px; }
+.food-archive button[aria-pressed=true], .food-archive button:hover { color: var(--accent); }
+.food-archive .clear-food { margin-top: 10px; color: var(--heart); min-height: 44px; font-weight: 650; }
+@media (max-width: 780px) {
+  .food-page { max-width: 580px; margin-inline: auto; }
+  .food-page, .food-column { gap: 12px; }
+  .food-calendar { display: block; padding: 4px 8px 9px; }
+  .calendar-picker { font-size: 14px; }
+  .food-days { gap: 2px; }
+  .food-days button { min-height: 56px; font-size: 11px; }
+  .food-days button b { font-size: 15px; }
+  .food-week dl { margin-top: 12px; }
+  .food-energy { margin-block: 6px 12px; }
+  .food-energy .progress-ring { max-width: 67px; }
+  .food-energy strong { font-size: 30px; }
+  .food-source, .food-week dt, .food-week small, .week-caption span { font-size: 11.5px; }
+  .food-macro { margin-top: 9px; }
+  .food-macro .macro-line { margin-bottom: 4px; }
+  .food-archive button { font-size: 12px; }
+  .food-week h2, .food-archive summary { font-size: 16px; }
+}
+@media (max-width: 350px) {
+  .food-week dl { gap: 4px; }
+  .food-week dd { font-size: 16px; }
+  .food-week dt, .food-week small { font-size: 10.5px; }
+  .calendar-picker { font-size: 12px; gap: 4px; }
+}

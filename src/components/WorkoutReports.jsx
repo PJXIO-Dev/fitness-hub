@@ -111,8 +111,7 @@ function MonthlyReport({ rows, end, prs }) {
       </div>
       {month.summary ? (
         <>
-          <h3>Monthly summary</h3>
-          <p>{previous.summary ? `Change from ${previous.title} · logged totals` : 'No prior month logged'}</p>
+          <h3>Monthly summary{previous.summary && ' vs ' + previous.title}</h3>
           <Summary current={month.summary} previous={previous.summary} />
         </>
       ) : <p>No workouts logged in {month.title}.</p>}
@@ -167,11 +166,10 @@ function Radar({ current, previous }) {
         <thead><tr><th>Working sets</th><th>Current</th><th>Previous</th></tr></thead>
         <tbody>
           {axes.map(([id, label], i) => (
-            <tr key={id}><th>{label}</th><td>{nf(now[i])}</td><td>{previous ? nf(before[i]) : '–'}</td></tr>
+            <tr key={id}><th>{id === 'legs' ? 'Legs & calves' : label}</th><td>{nf(now[i])}</td><td>{previous ? nf(before[i]) : '–'}</td></tr>
           ))}
         </tbody>
       </table>
-      <p>Legs include calves.</p>
     </div>
   );
 }
@@ -218,20 +216,13 @@ export default function WorkoutReports({ report, workouts, date, prs }) {
   const last = dateKey(end);
   const rows = workouts.filter((w) => w.date && w.date <= last);
   if (!rows.length && !prs.length) return null;
-  const first = rows.map((w) => w.date).sort()[0];
   return (
-    <>
-      {first && <p className="wide-card history-span">
-        Workout history starts {fmtDay(first, { month: 'short', day: 'numeric', year: 'numeric' })}.
-        {' '}Totals reflect recorded sessions through {fmtDay(last)}.
-      </p>}
-      <div className="wide-card report-content">
-        {report === 'Monthly' ? (
-          <MonthlyReport rows={rows} end={end} prs={prs} />
-        ) : (
-          <Distribution rows={rows} end={end} />
-        )}
-      </div>
-    </>
+    <div className="wide-card report-content">
+      {report === 'Monthly' ? (
+        <MonthlyReport rows={rows} end={end} prs={prs} />
+      ) : (
+        <Distribution rows={rows} end={end} />
+      )}
+    </div>
   );
 }

@@ -1,80 +1,83 @@
 import React from 'react';
-import { ArrowRight, BedDouble, Check, ChevronRight, ClipboardCheck, Coffee, Dumbbell, Salad, Sparkles, Target } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, ClipboardCheck, Sparkles } from 'lucide-react';
 import { Card, SectionTitle } from './Card.jsx';
-import { briefing, checkProgress } from '../lib/daily.js';
-import { isNum, nf } from '../lib/fitness.js';
-import { duration, sleepGoal } from '../lib/sleep.js';
+import { nf } from '../lib/fitness.js';
 
-export default function CoachBrief({ data, plan, daily, onNavigate, viewPlan, children }) {
-  const { resting, toggleRest, checks, toggleCheck } = daily;
-  const focus = briefing(data, plan, resting);
-  const goal = duration(sleepGoal(data));
-  const { kcal, proteinG } = data.targets || {};
-  const fuel = [isNum(kcal) && nf(kcal) + ' kcal', isNum(proteinG) && nf(proteinG) + ' g protein'].filter(Boolean);
-  const { training, done, total } = checkProgress(data, plan, daily);
-  const tasks = [
-    resting ? {
-      id: training, icon: Coffee, title: 'Review your sleep trend',
-      detail: 'Compare the last seven nights.', open: () => onNavigate('sleep'),
-    } : plan && {
-      id: training, icon: Dumbbell, title: 'Log your working sets in Hevy',
-      detail: plan.title || focus.title, open: viewPlan,
+export default function CoachBrief({ daily, summary, onNavigate }) {
+  const { resting, toggleRest, toggleCheck } = daily;
+  const { readings, progress, focus, completed } = summary;
+  const { workout, stepsGoal } = readings;
+  const { done, total, tasks } = progress;
+  const viewPlan = () => onNavigate('training');
+  const actions = {
+    next: { label: 'View workout', open: viewPlan },
+    choose: { label: 'Choose workout', open: viewPlan },
+    training: { label: 'View training', open: viewPlan },
+    steps: { label: 'View activity', open: () => onNavigate('trends', null, 'Activity') },
+    nutrition: { label: 'View nutrition', open: () => onNavigate('nutrition') },
+    sleep: { label: 'View sleep', open: () => onNavigate('sleep') },
+  };
+  const primary = actions[focus.page || 'next'];
+  const labels = {
+    training: {
+      title: 'Log a workout',
+      open: workout ? () => onNavigate('history', workout.id) : viewPlan,
     },
-    fuel.length > 0 && {
-      id: 'fuel', icon: Salad, title: 'Check your nutrition targets',
-      detail: fuel.join(' · '), open: () => onNavigate('nutrition'),
+    fuel: {
+      title: 'Log a meal',
+      open: actions.nutrition.open,
     },
-    {
-      id: 'sleep', icon: BedDouble, title: 'Set a bedtime for tonight',
-      detail: 'Leave room for ' + goal + ' of sleep.', open: () => onNavigate('sleep'),
+    steps: {
+      title: 'Walk ' + nf(stepsGoal) + ' steps',
+      open: actions.steps.open,
     },
-  ].filter(Boolean);
-  const Icon = resting ? Coffee : Target;
-  const primary = resting ? () => onNavigate('sleep') : plan ? viewPlan : () => onNavigate('training');
+    sleep: {
+      title: 'Log last night’s sleep',
+      open: actions.sleep.open,
+    },
+  };
+
   return (
     <>
-      <section className="wide-card coach-brief">
+      <section className="coach-brief">
         <div className="brief-top">
           <h1><Sparkles size={19} />Coach</h1>
-          <button onClick={toggleRest}>{resting ? 'Undo rest' : 'Rest today'}</button>
+          {!completed && <button onClick={toggleRest}>{resting ? 'Undo rest' : 'Rest today'}</button>}
         </div>
         <div className="brief-lead">
-          <div className="brief-mark" aria-hidden="true"><Icon strokeWidth={1.6} /></div>
-          <p>{resting ? 'Recovery day' : plan ? 'Session focus' : 'Training focus'}</p>
+          <p>{resting ? 'Rest day' : completed ? 'After training' : 'Today’s focus'}</p>
           <h2>{focus.title}</h2>
-          {focus.caption && <strong>{focus.caption}</strong>}
         </div>
         <p className="brief-direction">{focus.detail}</p>
-        <button className="brief-action" onClick={primary}>
-          {resting ? 'Review sleep' : plan ? 'View workout' : 'View training'}<ArrowRight size={17} />
+        <button className="brief-action" onClick={primary.open}>
+          {primary.label}<ArrowRight size={17} />
         </button>
-        {children}
       </section>
 
-      <Card className="wide-card coach-checks">
+      <Card className="coach-checks">
         <SectionTitle icon={ClipboardCheck} aside={<b aria-live="polite">{done} of {total} done</b>}>
-          {resting ? 'Recovery plan' : 'Today’s plan'}
+          Daily check-in
         </SectionTitle>
         <div className="check-meter" aria-hidden="true">
-          {tasks.map((task, i) => <span key={task.id} className={i < done ? 'filled' : ''} />)}
+          {tasks.map(task => <span key={task.id} className={task.checked ? 'filled' : ''} />)}
         </div>
-        {tasks.map(({ id, icon: TaskIcon, title, detail, open }) => {
-          const checked = checks.includes(id);
+        {tasks.map(task => {
+          const { id, kind, checked, auto } = task;
+          const { title, open } = labels[kind];
           return (
             <div key={id} className="task-row">
               <button className="task-check" role="checkbox" aria-checked={checked} aria-label={title}
-                onClick={() => toggleCheck(id)}>
+                onClick={() => toggleCheck(task)}>
                 <span>{checked && <Check size={16} strokeWidth={3} />}</span>
               </button>
               <button className="task-link" onClick={open}>
-                <span><strong>{title}</strong><small>{detail}</small></span>
-                <TaskIcon className="task-icon" size={18} />
+                <strong>{title}</strong>
+                {(checked || auto) && <em>{auto && checked ? 'Auto' : 'Manual'}</em>}
                 <ChevronRight size={16} />
               </button>
             </div>
           );
         })}
-        {done === total && <p role="status">All checked off for today.</p>}
       </Card>
     </>
   );

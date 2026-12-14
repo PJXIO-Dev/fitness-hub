@@ -54,7 +54,7 @@ export function muscleSets(workouts = []) {
   return totals;
 }
 
-const iso = (d) =>
+export const localDay = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 export function mondayOf(date) {
@@ -76,13 +76,13 @@ export function weeklySessions(workouts = [], todayIso, maxWeeks = 12) {
   const counts = {};
   for (const w of workouts) {
     if (!w.date) continue;
-    const key = iso(mondayOf(parseDay(w.date)));
+    const key = localDay(mondayOf(parseDay(w.date)));
     counts[key] = (counts[key] || 0) + 1;
   }
   const weeks = [];
   for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 7)) {
-    const key = iso(d);
-    weeks.push({ week: key, count: counts[key] || 0, isCurrent: key === iso(end) });
+    const key = localDay(d);
+    weeks.push({ week: key, count: counts[key] || 0, isCurrent: key === localDay(end) });
   }
   return weeks.slice(-maxWeeks);
 }

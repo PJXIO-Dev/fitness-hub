@@ -30,7 +30,7 @@ function useBodyComp() {
 function Change({ now, before, unit, digits = 1 }) {
   if (!isNum(now) || !isNum(before)) return <span className="text-xs text-muted">–</span>;
   const d = Number((now - before).toFixed(digits));
-  if (d === 0) return <span className="text-xs font-medium text-muted">no change</span>;
+  if (d === 0) return null;
   return (
     <span className="text-xs font-semibold tabular-nums text-muted">
       {d > 0 ? '▲' : '▼'} {nf(Math.abs(d), digits)} {unit}
@@ -51,16 +51,9 @@ function LatestScanCard({ rows }) {
   ].filter(([k]) => isNum(last[k]));
   return (
     <Card className="wide-card">
-      <SectionTitle
-        icon={Sigma}
-        aside={isScanned(last.source) ? `${last.source} scan` : 'manual entry'}
-      >
-        Latest measurement
+      <SectionTitle icon={Sigma} aside={longDay(last.date)}>
+        {isScanned(last.source) ? 'Latest scan' : 'Latest entry'}
       </SectionTitle>
-      <p className="-mt-2 mb-4 text-xs text-muted">
-        {longDay(last.date)}
-        {prev && ` · change since ${longDay(prev.date)} (${isScanned(prev.source) ? 'scan' : 'manual'})`}
-      </p>
       <div className="bodycomp-metrics">
         {metrics.map(([k, label, unit]) => (
           <div key={k} className="rounded-2xl bg-black/[0.03] p-3.5 dark:bg-white/[0.05]">
@@ -69,7 +62,7 @@ function LatestScanCard({ rows }) {
               <span className="font-display text-xl font-extrabold tabular-nums tracking-tight">{nf(last[k], 1)}</span>
               {unit && <span className="text-xs text-muted">{unit}</span>}
             </div>
-            <div className="mt-0.5">{prev && <Change now={last[k]} before={prev[k]} unit={unit} />}</div>
+            <div className="mt-0.5 empty:hidden" title={prev ? 'Change since ' + longDay(prev.date) : undefined}>{prev && <Change now={last[k]} before={prev[k]} unit={unit} />}</div>
           </div>
         ))}
       </div>
@@ -79,27 +72,20 @@ function LatestScanCard({ rows }) {
 
 export default function BodyComposition() {
   const rows = useBodyComp();
-  if (!rows || !rows.length) return null;
+  if (!rows) return <p role="status">Loading measurements…</p>;
+  if (!rows.length) return <Card className="wide-card">No body measurements available yet.</Card>;
   const series = (key) => rows.filter((r) => isNum(r[key])).map((r) => ({ date: r.date, value: r[key], source: r.source }));
   return (
     <>
-      <div className="wide-card mt-2 flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <h2 className="font-display text-[22px] font-bold tracking-tight">Body composition</h2>
-          <p className="mt-1 text-sm text-muted">
-            {rows.length} entries · {longDay(rows[0].date)} – {longDay(rows[rows.length - 1].date)}
-          </p>
-        </div>
-        <div className="flex items-center gap-4 text-xs text-muted" aria-label="Chart legend">
-          <span className="inline-flex items-center gap-1.5">
-            <i className="inline-block h-2.5 w-2.5 rounded-full bg-muted" /> InBody scan
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <i className="inline-block h-2.5 w-2.5 rounded-full border-2 border-muted" /> Manual entry
-          </span>
-        </div>
-      </div>
       <LatestScanCard rows={rows} />
+      <div className="wide-card flex items-center gap-4 text-xs text-muted" aria-label="Chart legend">
+        <span className="inline-flex items-center gap-1.5">
+          <i className="inline-block h-2.5 w-2.5 rounded-full bg-muted" /> InBody scan
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <i className="inline-block h-2.5 w-2.5 rounded-full border-2 border-muted" /> Manual entry
+        </span>
+      </div>
       <BodyCompChart title="Weight" icon={Scale} data={series('weightKg')} color="var(--move)" unit="kg" />
       <BodyCompChart title="Muscle mass" icon={Activity} data={series('muscleMassKg')} color="var(--protein)" unit="kg" />
       <BodyCompChart title="Body fat" icon={Percent} data={series('bodyFatPct')} color="var(--fat)" unit="%" />

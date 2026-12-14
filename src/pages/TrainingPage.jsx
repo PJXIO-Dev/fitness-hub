@@ -1,308 +1,185 @@
 import React, { useState } from 'react';
 import {
-  BarChart3,
-  BicepsFlexed,
-  CalendarDays,
-  ChevronDown,
-  Clock,
-  Dumbbell,
-  Layers,
-  Timer,
-  Trophy,
-  Weight,
+  ArrowDownUp, Check, ChevronDown, ChevronRight, CircleCheck, Coffee, Dumbbell,
+  ListFilter, Pause, Play, Sparkles,
 } from 'lucide-react';
-import { Card, SectionTitle } from '../components/Card.jsx';
-import ChartCard from '../components/ChartCard.jsx';
+import { Card } from '../components/Card.jsx';
 import EmptyState from '../components/EmptyState.jsx';
-import MuscleMap from '../components/MuscleMap.jsx';
-import Tile from '../components/Tile.jsx';
-import { fmtDay, hasItems, isNum, nf, parseDay } from '../lib/fitness.js';
-import { fmtDuration, muscleSets, setsOf, trainingSummary, weeklySessions, workoutGroups } from '../lib/insights.js';
+import PlanEditor from '../components/PlanEditor.jsx';
+import { isNum, nf } from '../lib/fitness.js';
+import { options, revision } from '../lib/plan.js';
+import { workoutSession } from '../lib/session.js';
+import './training.css';
 
-function loadLabel(s) {
-  return s.weightKg > 0 ? `${nf(s.weightKg, 1)} kg` : 'BW';
-}
+const countLabel = (count, noun) => count + ' ' + noun + (count === 1 ? '' : 's');
 
-function setMeasure(s) {
-  if (s.reps != null) return String(s.reps);
-  if (s.distanceMeters != null) {
-    return s.distanceMeters >= 1000 ? `${nf(s.distanceMeters / 1000, 2)} km` : `${nf(s.distanceMeters)} m`;
-  }
-  if (s.durationSeconds != null) {
-    const m = Math.floor(s.durationSeconds / 60);
-    const sec = Math.round(s.durationSeconds % 60);
-    return `${m ? `${m}m ` : ''}${sec}s`;
-  }
-  return null;
-}
-
-function setMarker(s) {
-  if (s.type === 'warmup') return 'W';
-  if (s.type === 'dropset') return 'D';
-  if (s.type === 'failure') return 'F';
-  return null;
-}
-
-function WorkoutCard({ w, maxVolume, selected }) {
-  const [open, setOpen] = useState(selected);
-  const button = React.useRef(null);
-  React.useEffect(() => {
-    if (selected) button.current?.scrollIntoView({ block: 'center' });
-  }, [selected]);
-  const groups = workoutGroups(w);
-  const sets = (w.exercises || []).reduce((t, e) => t + setsOf(e), 0);
-  const d = parseDay(w.date);
+function RoutineList({ routines, plan, onChoose, expanded }) {
   return (
-    <Card className="workout-card is-interactive">
-      <button type="button" ref={button} className="workout-head" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        <span className="date-badge" aria-hidden="true">
-          <small>{d.toLocaleDateString('en-US', { month: 'short' })}</small>
-          <b>{d.getDate()}</b>
-        </span>
-        <span className="min-w-0">
-          <span className="workout-title block font-display">{w.title}</span>
-          <span className="workout-meta">
-            {isNum(w.durationMin) && (
-              <span>
-                <Clock size={13} /> {fmtDuration(w.durationMin)}
-              </span>
-            )}
-            {isNum(w.volumeKg) && (
-              <span>
-                <Weight size={13} /> {nf(w.volumeKg)} kg
-              </span>
-            )}
-            {sets > 0 && (
-              <span>
-                <Layers size={13} /> {sets} sets
-              </span>
-            )}
-          </span>
-          {!!groups.length && (
-            <span className="workout-chips">
-              {groups.map((g) => (
-                <span key={g.id} className="chip">
-                  {g.label} · {g.sets}
-                </span>
+    <Card id="routines" className={'routine-list' + (expanded ? ' is-open' : '')}>
+      <h2>My workouts</h2>
+      {routines.map(source => {
+        const chosen = source.id === plan?.id;
+        return (
+          <button key={source.id} aria-pressed={chosen} onClick={() => onChoose(source)}
+            aria-label={(source.title || 'Workout') + (source.id === 'coach' ? ', Coach plan' : ', repeat')}>
+            {source.id === 'coach' && <Sparkles className="routine-coach" size={16} />}
+            <b>{source.title || 'Workout'}</b>
+            {chosen ? <CircleCheck size={20} /> : <ChevronRight size={18} />}
+          </button>
+        );
+      })}
+    </Card>
+  );
+}
+
+function Exercise({ exercise, number, active, toggle }) {
+  const { name, prescription, rx, count, steps, done } = exercise;
+  const target = rx.parsed
+    ? [countLabel(rx.sets, 'set'), rx.reps && rx.reps + ' reps', rx.rest].filter(Boolean).join(' · ')
+    : prescription;
+  return (
+    <li className={'exercise-row' + (done ? ' all-done' : '')}>
+      <span className="exercise-index">{done ? <Check size={17} strokeWidth={3} /> : number}</span>
+      <div className="exercise-target">
+        <b>{name}</b>
+        {target && <small>{target}</small>}
+      </div>
+      {isNum(rx.kg) && <strong>{nf(rx.kg, 2)} <small>kg</small></strong>}
+      {active && (
+        <div className="set-checks">
+          {steps.map(({ id, checked }, i) => (
+            <button key={id} aria-pressed={checked} aria-label={name + (count ? ', set ' + (i + 1) : ', done')}
+              onClick={() => toggle(id)}>
+              {checked && <Check size={14} strokeWidth={2.8} />}
+              {count ? 'Set ' + (i + 1) : 'Done'}
+            </button>
+          ))}
+        </div>
+      )}
+    </li>
+  );
+}
+
+function Workout({ data, plan, daily, session, onChangePlan, library }) {
+  const [editing, setEditing] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const { active, activeKey, finished, exercises, totalSets, checkedExercises, checkedSets } = session;
+  const status = daily.resting ? 'Rest day · Up next' : finished ? 'Workout complete'
+    : plan.suggested ? 'Suggested repeat' : plan.date ? 'Repeat workout' : 'Coach plan';
+  const progress = totalSets ? checkedSets + ' of ' + totalSets + ' sets' : checkedExercises + ' of ' + exercises.length + ' exercises';
+  const Icon = daily.resting ? Coffee : finished ? CircleCheck : Dumbbell;
+  function toggle(id) {
+    daily.toggleCheck({ id, checked: daily.checks.includes(id), auto: false });
+  }
+  function editDone(choice) {
+    if (choice !== undefined) onChangePlan(choice);
+    setEditing(false);
+  }
+  function finish() {
+    setConfirming(false);
+    toggle(session.key);
+  }
+
+  return (
+    <>
+      <div className="workout-lead">
+        <section className={'next-session' + (daily.resting ? ' rest-day' : '')}>
+          <p aria-live="polite"><Icon size={16} />{active ? progress : status}</p>
+          <h2>{plan.title || 'Your workout'}</h2>
+          <div className="session-actions">
+            {daily.resting ? <button onClick={daily.toggleRest}>Train today</button>
+              : finished ? <button onClick={finish}>Reopen workout</button>
+              : active ? <>
+                <button onClick={() => setConfirming(true)}><Check size={16} />Finish</button>
+                <button className="rest-toggle" onClick={() => toggle(activeKey)}><Pause size={15} />Pause</button>
+              </> : <>
+                {!!exercises.length && <button onClick={() => toggle(activeKey)}>
+                  <Play size={14} fill="currentColor" />{checkedSets ? 'Resume workout' : 'Start workout'}
+                </button>}
+                <button className="rest-toggle" onClick={daily.toggleRest}>Rest today</button>
+              </>}
+          </div>
+        </section>
+        {active && confirming && (
+          <Card className="finish-prompt" role="group" aria-label="Finish workout">
+            <h2>Finish workout?</h2>
+            <p>{progress} checked. This marks your workout complete in Today and Coach. Record your actual lifts in Hevy.</p>
+            <div className="editor-actions">
+              <button onClick={() => setConfirming(false)}>Keep going</button>
+              <button onClick={finish}>Mark complete</button>
+            </div>
+          </Card>
+        )}
+        {library}
+      </div>
+      <Card className="exercise-sheet">
+        {editing ? (
+          <PlanEditor data={data} plan={plan} onDone={editDone} />
+        ) : (
+          <>
+            <div className="sheet-heading">
+              <h2>{daily.resting ? 'Next session' : 'Exercises'}{exercises.length > 0 && ' (' + exercises.length + ')'}</h2>
+              {exercises.length > 1 && (
+                <button onClick={() => setEditing(true)}><ArrowDownUp size={15} />Reorder</button>
+              )}
+            </div>
+            {active && <div className="session-meter" aria-hidden="true">
+              <i style={{ width: 100 * (totalSets ? checkedSets / totalSets : checkedExercises / exercises.length) + '%' }} />
+            </div>}
+            {!exercises.length && <p className="source-note">This plan has no exercises yet.</p>}
+            <ol>
+              {exercises.map((exercise, i) => (
+                <Exercise key={exercise.id} exercise={exercise} number={i + 1} active={active} toggle={toggle} />
               ))}
-            </span>
-          )}
-        </span>
-        <ChevronDown
-          className={`h-5 w-5 shrink-0 text-muted transition-transform ${open ? 'rotate-180' : ''}`}
-          aria-hidden="true"
-        />
-      </button>
-      {open && (
-        <div className="workout-body">
-          {(w.exercises || []).map((ex, i) => (
-            <div key={`${ex.name}-${i}`}>
-              <div className="exercise-name">
-                {ex.name}
-                <span>{setsOf(ex)} sets</span>
-              </div>
-              <div className="set-row">
-                {(ex.sets || []).map((s, j) => {
-                  const marker = setMarker(s);
-                  const measure = setMeasure(s);
-                  const warmup = s.type === 'warmup';
-                  return (
-                    <span
-                      key={j}
-                      className={`set-pill${warmup ? ' is-warmup' : ''}`}
-                      title={warmup ? 'Warm-up set' : s.type && s.type !== 'normal' ? s.type : undefined}
-                    >
-                      {marker && <small className="set-marker">{marker}</small>}
-                      {loadLabel(s)}
-                      {measure != null && (
-                        <>
-                          <small>×</small> {measure}
-                        </>
-                      )}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-          {isNum(w.volumeKg) && (
-            <div>
-              <div className="exercise-name">
-                Session volume
-                <span>{nf(w.volumeKg)} kg</span>
-              </div>
-              <div className="volume-bar" aria-hidden="true">
-                <i style={{ width: `${Math.min(100, (w.volumeKg / maxVolume) * 100)}%` }} />
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-    </Card>
+            </ol>
+            {active && !confirming && (
+              <button className="finish-link" onClick={() => {
+                setConfirming(true);
+                window.scrollTo({ top: 0, behavior: 'instant' });
+              }}><Check size={17} />Finish workout</button>
+            )}
+            {plan.order && !active && <button className="restore-workout" onClick={() => onChangePlan(null)}>
+              {data.coach?.nextWorkout ? 'Restore coach plan' : 'Clear selection'}
+            </button>}
+          </>
+        )}
+      </Card>
+    </>
   );
 }
 
-function Consistency({ weeks }) {
-  if (!weeks.length) return null;
-  const max = Math.max(4, ...weeks.map((w) => w.count));
-  const total = weeks.reduce((t, w) => t + w.count, 0);
+export default function TrainingPage({ data, plan, daily, onChangePlan }) {
+  const [expanded, setExpanded] = useState(false);
+  const routines = options(data);
+  const session = workoutSession(data, plan, daily);
+  function choose(source) {
+    if (source.id !== plan?.id) {
+      onChangePlan(source.id === 'coach' ? null : {
+        id: source.id, revision: revision(data), order: source.exercises.map((_, i) => i),
+      });
+    }
+    setExpanded(false);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  const library = routines.length > 0 && <RoutineList routines={routines} plan={plan} onChoose={choose} expanded={expanded || !plan} />;
   return (
-    <Card>
-      <SectionTitle icon={CalendarDays} tone="move" aside={`${total} sessions · ${weeks.length} weeks`}>
-        Consistency
-      </SectionTitle>
-      <div className="consistency">
-        {weeks.map((w) => (
-          <div
-            key={w.week}
-            className={`consistency-week${w.isCurrent ? ' is-current' : ''}`}
-            title={`Week of ${fmtDay(w.week)}: ${w.count} session${w.count === 1 ? '' : 's'}`}
-          >
-            <div className="consistency-dots" role="img" aria-label={`Week of ${fmtDay(w.week)}: ${w.count} sessions`}>
-              {Array.from({ length: max }, (_, j) => {
-                const filled = j >= max - w.count;
-                return <i key={j} className={filled ? (w.count >= 3 ? 'on strong' : 'on') : ''} />;
-              })}
-            </div>
-            <small>
-              <span className="long">{fmtDay(w.week, { month: 'short', day: 'numeric' })}</span>
-              <span className="short">{parseDay(w.week).getDate()}</span>
-            </small>
-          </div>
-        ))}
-      </div>
-      <p className="mt-3 text-xs text-muted">One square per logged session. Weeks with three or more are highlighted.</p>
-    </Card>
-  );
-}
-
-export default function TrainingPage({ data, workoutId }) {
-  const { workouts = [], prs = [], trends } = data;
-  const sorted = [...workouts].sort((a, b) => b.date.localeCompare(a.date));
-  const summary = trainingSummary(workouts);
-  const weeks = weeklySessions(workouts, data.today?.date);
-  const sets = muscleSets(workouts);
-  const maxVolume = Math.max(1, ...sorted.map((w) => (isNum(w.volumeKg) ? w.volumeKg : 0)));
-  const weekly = trends?.weeklyVolume;
-  const topPr = Math.max(1, ...prs.map((p) => (isNum(p.weightKg) ? p.weightKg : 0)));
-
-  return (
-    <div className="dashboard-grid">
-      <header className="page-heading">
-        <div className="heading-title">
-          <span className="heading-icon" aria-hidden="true">
-            <Dumbbell size={26} strokeWidth={2.2} />
-          </span>
-          <div>
-            <h1>Training</h1>
-            <p>Session history, muscle groups and personal records.</p>
-          </div>
-        </div>
+    <div className="training-page">
+      <header className="training-title">
+        <h1>Training</h1>
+        {plan && routines.length > 1 && (
+          <button aria-expanded={expanded} aria-controls="routines" onClick={() => setExpanded(!expanded)}>
+            <ListFilter size={16} />My workouts<ChevronDown size={15} />
+          </button>
+        )}
       </header>
-
-      {hasItems(workouts) && (
-        <Card className="wide-card training-totals">
-          <div className="tiles">
-            <Tile icon={Dumbbell} tone="move" label="Sessions" value={nf(summary.sessions)} sub="logged in total" />
-            <Tile
-              icon={Weight}
-              tone="fuel"
-              label="Volume lifted"
-              value={nf(summary.volumeKg)}
-              unit="kg"
-              sub={`avg ${nf(summary.avgVolumeKg)} kg per session`}
-            />
-            <Tile
-              icon={Timer}
-              tone="sleep"
-              label="Time under the bar"
-              value={fmtDuration(summary.minutes) || '–'}
-              sub={`avg ${fmtDuration(summary.avgMinutes)} per session`}
-            />
-            <Tile icon={Layers} tone="protein" label="Working sets" value={nf(summary.sets)} sub="across all exercises" />
-          </div>
-        </Card>
-      )}
-
-      {hasItems(workouts) ? (
-        <div className="workout-log space-y-3">
-          <SectionTitle icon={Dumbbell} tone="move" aside="tap a session to expand">
-            Recent workouts
-          </SectionTitle>
-          {sorted.some((w) => (w.exercises || []).some((e) => (e.sets || []).some((st) => st.type === 'warmup'))) && (
-            <p className="set-legend">
-              <span className="set-marker">W</span> = warm-up set (dashed)
-            </p>
-          )}
-          {sorted.map((w) => (
-            <WorkoutCard selected={!!workoutId && workoutId === w.id} key={w.id} w={w} maxVolume={maxVolume} />
-          ))}
-        </div>
-      ) : (
+      {plan ? (
+        <Workout key={session.key + daily.date} data={data} plan={plan} daily={daily} session={session}
+          onChangePlan={onChangePlan} library={routines.length > 1 && library} />
+      ) : library || (
         <Card className="wide-card">
-          <EmptyState icon={Dumbbell} title="No sessions logged yet">
-            Workouts appear here as soon as they are added to your data file.
-          </EmptyState>
+          <EmptyState icon={Dumbbell} title="No workout planned" />
         </Card>
       )}
-
-      <div className="side-stack">
-        <Consistency weeks={weeks} />
-
-        {hasItems(workouts) && (
-          <Card>
-            <SectionTitle icon={BicepsFlexed} tone="accent" aside="working sets">
-              Muscle focus
-            </SectionTitle>
-            <MuscleMap sets={sets} />
-          </Card>
-        )}
-
-        {hasItems(weekly) && (
-          <ChartCard
-            title="Weekly volume"
-            icon={BarChart3}
-            tone="move"
-            data={weekly}
-            xKey="week"
-            yKey="volumeKg"
-            kind="bar"
-            color="var(--move)"
-            unit="kg"
-            showDelta={false}
-            latestLabel="this week so far"
-            height={180}
-          />
-        )}
-
-        {hasItems(prs) && (
-          <Card>
-            <SectionTitle icon={Trophy} tone="gold" aside="heaviest lifts">
-              Personal records
-            </SectionTitle>
-            <div className="pr-grid">
-              {[...prs]
-                .sort((a, b) => b.weightKg - a.weightKg)
-                .map((p) => (
-                  <div key={p.exercise} className="pr-card">
-                    <span className="pr-trophy" aria-hidden="true">
-                      <Trophy size={16} strokeWidth={2.3} />
-                    </span>
-                    <div className="pr-name">{p.exercise}</div>
-                    <div className="pr-value font-display">
-                      {nf(p.weightKg, 1)}
-                      <small>kg × {p.reps}</small>
-                    </div>
-                    <div className="volume-bar" aria-hidden="true">
-                      <i style={{ width: `${Math.min(100, (p.weightKg / topPr) * 100)}%`, background: 'var(--carbs)' }} />
-                    </div>
-                    <div className="pr-date">{fmtDay(p.date, { month: 'short', day: 'numeric', year: 'numeric' })}</div>
-                  </div>
-                ))}
-            </div>
-          </Card>
-        )}
-      </div>
     </div>
   );
 }
