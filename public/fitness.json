@@ -12,7 +12,7 @@
     "stepsGoal": 10000,
     "activeKcal": null,
     "restingHr": 55,
-    "hrv": 75.4,
+    "hrv": 75.0,
     "sleepHours": 6.98,
     "sleepScore": null,
     "weightKg": 69,
@@ -1674,7 +1674,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 75.4
+        "value": 75.0
       }
     ],
     "weeklyVolume": [
