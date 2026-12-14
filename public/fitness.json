@@ -33,13 +33,40 @@
       "proteinG": 45,
       "carbsG": 41,
       "fatG": 25
+    },
+    {
+      "id": "2026-12-14-1",
+      "time": "14:06",
+      "name": "Salus Chicken Katsu with Rice",
+      "kcal": 592,
+      "proteinG": 55,
+      "carbsG": 79,
+      "fatG": 8
+    },
+    {
+      "id": "2026-12-14-2",
+      "time": "14:06",
+      "name": "Nada Protein Coffee Milk 320 ml",
+      "kcal": 250,
+      "proteinG": 30.4,
+      "carbsG": 32,
+      "fatG": 0.2
+    },
+    {
+      "id": "2026-12-14-3",
+      "time": "14:06",
+      "name": "EFX Karbolyn Fuel, 1 scoop",
+      "kcal": 200,
+      "proteinG": 0,
+      "carbsG": 50,
+      "fatG": 0
     }
   ],
   "macrosToday": {
-    "kcal": 568,
-    "proteinG": 45,
-    "carbsG": 41,
-    "fatG": 25
+    "kcal": 1610,
+    "proteinG": 130.4,
+    "carbsG": 202,
+    "fatG": 33.2
   },
   "workouts": [
     {
