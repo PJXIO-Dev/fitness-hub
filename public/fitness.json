@@ -60,13 +60,58 @@
       "proteinG": 0,
       "carbsG": 50,
       "fatG": 0
+    },
+    {
+      "id": "2026-12-14-4",
+      "time": "22:21",
+      "name": "Al Safi Fresh Full Fat Milk 180 ml",
+      "kcal": 112,
+      "proteinG": 5.4,
+      "carbsG": 8.3,
+      "fatG": 6.3
+    },
+    {
+      "id": "2026-12-14-5",
+      "time": "22:21",
+      "name": "Almarai Muscle Milk Chocolate 400 ml",
+      "kcal": 272,
+      "proteinG": 40,
+      "carbsG": 24.4,
+      "fatG": 1.2
+    },
+    {
+      "id": "2026-12-14-6",
+      "time": "22:21",
+      "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+      "kcal": 88,
+      "proteinG": 5,
+      "carbsG": 8,
+      "fatG": 4
+    },
+    {
+      "id": "2026-12-14-7",
+      "time": "22:21",
+      "name": "Homemade lean meat, decent portion (~200 g cooked)",
+      "kcal": 400,
+      "proteinG": 50,
+      "carbsG": 6,
+      "fatG": 20
+    },
+    {
+      "id": "2026-12-14-8",
+      "time": "22:21",
+      "name": "Arabic brown bread, 1 loaf",
+      "kcal": 190,
+      "proteinG": 7,
+      "carbsG": 38,
+      "fatG": 1.5
     }
   ],
   "macrosToday": {
-    "kcal": 1610,
-    "proteinG": 130.4,
-    "carbsG": 202,
-    "fatG": 33.2
+    "kcal": 2672,
+    "proteinG": 237.8,
+    "carbsG": 286.7,
+    "fatG": 66.2
   },
   "workouts": [
     {
