@@ -8,10 +8,10 @@
   },
   "today": {
     "date": "2026-12-14",
-    "steps": 2181,
+    "steps": 2510,
     "stepsGoal": 10000,
     "activeKcal": null,
-    "restingHr": 56,
+    "restingHr": 55,
     "hrv": 75.4,
     "sleepHours": 6.98,
     "sleepScore": null,
@@ -1272,7 +1272,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 2181
+        "value": 2510
       }
     ],
     "sleep": [
@@ -1540,7 +1540,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 56
+        "value": 55
       }
     ],
     "hrv": [
