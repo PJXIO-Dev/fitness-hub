@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14T09:11:00+03:00",
+  "lastUpdated": "2026-12-14T09:30:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -8,11 +8,11 @@
   },
   "today": {
     "date": "2026-12-14",
-    "steps": 1880,
+    "steps": 1900,
     "stepsGoal": 10000,
     "activeKcal": null,
     "restingHr": 60,
-    "hrv": 75.0,
+    "hrv": 75.1,
     "sleepHours": 6.98,
     "sleepScore": null,
     "weightKg": 69,
@@ -1272,7 +1272,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 1880
+        "value": 1900
       }
     ],
     "sleep": [
@@ -1674,7 +1674,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 75.0
+        "value": 75.1
       }
     ],
     "weeklyVolume": [
