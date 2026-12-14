@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ZipWriter, BlobWriter, TextReader } from '@zip.js/zip.js';
-import { stageNights, summary, parseMinutes } from './stages.js';
+import { stageNights, summary, parseMinutes, sleepFileNights } from './stages.js';
 import { importAppleSleep } from './appleSleep.js';
 import { sleepReport } from './sleep.js';
 
@@ -56,6 +56,31 @@ test('Duration-only feeds stay empty and stage totals never include awake time',
   const local = stageNights(data, { '2026-03-03': { rem: 40, core: 220, deep: 80 } });
   assert.equal(local['2026-03-03'].asleep, 340);
   assert.equal(sleepReport(data, 7, local).latest.minutes, 420);
+});
+
+test('Published sleep.json is primary and a local entry overrides that night', () => {
+  const data = { today: { date: '2026-12-14', sleepHours: 7 } };
+  const file = sleepFileNights({
+    source: 'Apple Health',
+    units: 'minutes',
+    nights: [
+      { date: '2026-12-14', asleepMinutes: 419, core: 268, deep: 69, rem: 82, awake: 9 },
+      { date: '2026-12-11', asleepMinutes: 173, core: null, deep: null, rem: null, awake: 5 },
+      { date: 'not-a-date', core: 10, deep: 10, rem: 10 },
+    ],
+  });
+  assert.deepEqual(sleepFileNights(null), {});
+  const nights = stageNights(data, {}, file);
+  assert.equal(nights['2026-12-14'].core, 268);
+  assert.equal(nights['2026-12-14'].deep, 69);
+  assert.equal(nights['2026-12-14'].rem, 82);
+  assert.equal(nights['2026-12-14'].awake, 9);
+  assert.equal(nights['2026-12-14'].asleep, 419);
+  assert.equal(nights['2026-12-14'].local, false);
+  assert.equal(nights['2026-12-11'], undefined);
+  const local = stageNights(data, { '2026-12-14': { rem: 10, core: 20, deep: 30 } }, file);
+  assert.equal(local['2026-12-14'].asleep, 60);
+  assert.equal(local['2026-12-14'].local, true);
 });
 
 test('Manual entries support H:MM and minutes and reject bad values', () => {

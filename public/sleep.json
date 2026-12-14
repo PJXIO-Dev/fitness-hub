@@ -1,0 +1,270 @@
+{
+  "source": "Apple Health",
+  "units": "minutes",
+  "nights": [
+    {
+      "date": "2026-11-12",
+      "asleepMinutes": 391,
+      "core": 219,
+      "deep": 60,
+      "rem": 112,
+      "awake": 38
+    },
+    {
+      "date": "2026-11-13",
+      "asleepMinutes": 286,
+      "core": 131,
+      "deep": 73,
+      "rem": 83,
+      "awake": 2
+    },
+    {
+      "date": "2026-11-14",
+      "asleepMinutes": 419,
+      "core": 299,
+      "deep": 33,
+      "rem": 86,
+      "awake": 72
+    },
+    {
+      "date": "2026-11-15",
+      "asleepMinutes": 268,
+      "core": 152,
+      "deep": 60,
+      "rem": 57,
+      "awake": 8
+    },
+    {
+      "date": "2026-11-16",
+      "asleepMinutes": 293,
+      "core": 141,
+      "deep": 81,
+      "rem": 72,
+      "awake": 11
+    },
+    {
+      "date": "2026-11-17",
+      "asleepMinutes": 281,
+      "core": 182,
+      "deep": 31,
+      "rem": 68,
+      "awake": 5
+    },
+    {
+      "date": "2026-11-18",
+      "asleepMinutes": 318,
+      "core": 211,
+      "deep": 31,
+      "rem": 76,
+      "awake": 18
+    },
+    {
+      "date": "2026-11-19",
+      "asleepMinutes": 354,
+      "core": 178,
+      "deep": 72,
+      "rem": 104,
+      "awake": 1
+    },
+    {
+      "date": "2026-11-20",
+      "asleepMinutes": 550,
+      "core": 343,
+      "deep": 64,
+      "rem": 143,
+      "awake": 59
+    },
+    {
+      "date": "2026-11-21",
+      "asleepMinutes": 189,
+      "core": 87,
+      "deep": 54,
+      "rem": 49,
+      "awake": 2
+    },
+    {
+      "date": "2026-11-22",
+      "asleepMinutes": 304,
+      "core": 200,
+      "deep": 49,
+      "rem": 55,
+      "awake": 33
+    },
+    {
+      "date": "2026-11-23",
+      "asleepMinutes": 372,
+      "core": 204,
+      "deep": 46,
+      "rem": 122,
+      "awake": 5
+    },
+    {
+      "date": "2026-11-24",
+      "asleepMinutes": 361,
+      "core": 205,
+      "deep": 74,
+      "rem": 83,
+      "awake": null
+    },
+    {
+      "date": "2026-11-25",
+      "asleepMinutes": 506,
+      "core": 301,
+      "deep": 64,
+      "rem": 141,
+      "awake": 95
+    },
+    {
+      "date": "2026-11-26",
+      "asleepMinutes": 317,
+      "core": 200,
+      "deep": 56,
+      "rem": 62,
+      "awake": 89
+    },
+    {
+      "date": "2026-11-27",
+      "asleepMinutes": 355,
+      "core": 187,
+      "deep": 61,
+      "rem": 107,
+      "awake": 7
+    },
+    {
+      "date": "2026-11-28",
+      "asleepMinutes": 509,
+      "core": 310,
+      "deep": 70,
+      "rem": 130,
+      "awake": 75
+    },
+    {
+      "date": "2026-11-29",
+      "asleepMinutes": 279,
+      "core": 165,
+      "deep": 65,
+      "rem": 49,
+      "awake": 11
+    },
+    {
+      "date": "2026-11-30",
+      "asleepMinutes": 376,
+      "core": 207,
+      "deep": 64,
+      "rem": 106,
+      "awake": 3
+    },
+    {
+      "date": "2026-12-01",
+      "asleepMinutes": 373,
+      "core": 189,
+      "deep": 87,
+      "rem": 97,
+      "awake": 5
+    },
+    {
+      "date": "2026-12-02",
+      "asleepMinutes": 378,
+      "core": 227,
+      "deep": 67,
+      "rem": 84,
+      "awake": 62
+    },
+    {
+      "date": "2026-12-03",
+      "asleepMinutes": 355,
+      "core": 182,
+      "deep": 71,
+      "rem": 102,
+      "awake": 58
+    },
+    {
+      "date": "2026-12-04",
+      "asleepMinutes": 355,
+      "core": 207,
+      "deep": 51,
+      "rem": 98,
+      "awake": 1
+    },
+    {
+      "date": "2026-12-05",
+      "asleepMinutes": 439,
+      "core": 255,
+      "deep": 79,
+      "rem": 105,
+      "awake": 192
+    },
+    {
+      "date": "2026-12-06",
+      "asleepMinutes": 290,
+      "core": 206,
+      "deep": 29,
+      "rem": 55,
+      "awake": 5
+    },
+    {
+      "date": "2026-12-07",
+      "asleepMinutes": 393,
+      "core": 239,
+      "deep": 48,
+      "rem": 106,
+      "awake": 7
+    },
+    {
+      "date": "2026-12-08",
+      "asleepMinutes": 336,
+      "core": 193,
+      "deep": 67,
+      "rem": 77,
+      "awake": 3
+    },
+    {
+      "date": "2026-12-09",
+      "asleepMinutes": 328,
+      "core": 207,
+      "deep": 51,
+      "rem": 70,
+      "awake": 64
+    },
+    {
+      "date": "2026-12-10",
+      "asleepMinutes": 366,
+      "core": 206,
+      "deep": 50,
+      "rem": 111,
+      "awake": 9
+    },
+    {
+      "date": "2026-12-11",
+      "asleepMinutes": 173,
+      "core": null,
+      "deep": null,
+      "rem": null,
+      "awake": 5
+    },
+    {
+      "date": "2026-12-12",
+      "asleepMinutes": 456,
+      "core": 272,
+      "deep": 61,
+      "rem": 124,
+      "awake": 64
+    },
+    {
+      "date": "2026-12-13",
+      "asleepMinutes": 303,
+      "core": 192,
+      "deep": 39,
+      "rem": 73,
+      "awake": 10
+    },
+    {
+      "date": "2026-12-14",
+      "asleepMinutes": 419,
+      "core": 268,
+      "deep": 69,
+      "rem": 82,
+      "awake": 9
+    }
+  ]
+}

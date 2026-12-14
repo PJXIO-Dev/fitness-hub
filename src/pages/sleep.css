@@ -31,6 +31,15 @@
 .sleep-target, .night-key::before { border-top: 1.5px dashed var(--sleep); }
 .sleep-target { position: absolute; width: 100%; }
 .night-axis, .night-key { color: var(--muted); font-size: 11.5px; margin-top: 8px; }
+.stage-trend, .stage-trend-key { display: flex; }
+.stage-trend { height: 120px; margin-top: 8px; align-items: flex-end; border-bottom: 1px solid var(--line); }
+.stage-trend div { flex: 1; height: 100%; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.stage-trend b { display: block; width: 100%; }
+.stage-trend i { width: min(68%, 22px); display: block; min-height: 1px; }
+.stage-trend i:first-of-type { border-radius: 6px 6px 0 0; }
+.stage-trend-key { gap: 12px; flex-wrap: wrap; margin-top: 12px; color: var(--muted); font-size: 12px; }
+.stage-trend-key span { display: inline-flex; align-items: center; gap: 5px; }
+.stage-trend-key i { width: 8px; height: 8px; border-radius: 50%; }
 .night-key { display: flex; gap: 8px; align-items: center; margin-top: 14px; font-size: 12px; }
 .night-key::before { content: ''; width: 20px; }
 .sleep-coach { background: linear-gradient(140deg,var(--sleep-soft),var(--surface) 85%); }
