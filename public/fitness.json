@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T16:35:45+03:00",
+  "lastUpdated": "2026-12-15T16:46:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -60,13 +60,22 @@
       "proteinG": 13.5,
       "carbsG": 40,
       "fatG": 21
+    },
+    {
+      "id": "2026-12-15-4",
+      "time": "16:44",
+      "name": "Salus Molokhiya with Chicken & Rice",
+      "kcal": 581,
+      "proteinG": 52,
+      "carbsG": 62,
+      "fatG": 13
     }
   ],
   "macrosToday": {
-    "kcal": 1451,
-    "proteinG": 73.8,
-    "carbsG": 207.9,
-    "fatG": 36.4
+    "kcal": 2032,
+    "proteinG": 125.8,
+    "carbsG": 269.9,
+    "fatG": 49.4
   },
   "workouts": [
     {
