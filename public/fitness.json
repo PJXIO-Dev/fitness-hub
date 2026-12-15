@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T16:46:00+03:00",
+  "lastUpdated": "2026-12-15T16:50:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -13,7 +13,7 @@
     "activeKcal": null,
     "restingHr": 63,
     "hrv": 76.6,
-    "sleepHours": null,
+    "sleepHours": 5.52,
     "sleepScore": null,
     "weightKg": 69.15,
     "bodyFatPct": 15.9
@@ -1299,6 +1299,10 @@
       {
         "date": "2026-12-14",
         "value": 7.0
+      },
+      {
+        "date": "2026-12-15",
+        "value": 5.5
       }
     ],
     "restingHr": [
