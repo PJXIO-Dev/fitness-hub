@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14T22:05:00+03:00",
+  "lastUpdated": "2026-12-15T09:40:17+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -7,13 +7,13 @@
     "targetWeightKg": null
   },
   "today": {
-    "date": "2026-12-14",
-    "steps": 10625,
+    "date": "2026-12-15",
+    "steps": null,
     "stepsGoal": 10000,
     "activeKcal": null,
-    "restingHr": 54,
-    "hrv": 75.0,
-    "sleepHours": 6.98,
+    "restingHr": null,
+    "hrv": null,
+    "sleepHours": null,
     "sleepScore": null,
     "weightKg": 69,
     "bodyFatPct": 15.9
@@ -26,92 +26,47 @@
   },
   "meals": [
     {
-      "id": "2026-12-14-0",
-      "time": "07:46",
-      "name": "Salus Fish Sayadiyah with Tahini Sauce",
-      "kcal": 568,
-      "proteinG": 45,
-      "carbsG": 41,
-      "fatG": 25
+      "id": "2026-12-15-0",
+      "time": "09:39",
+      "name": "Salus Fettuccini Alfredo with Chicken",
+      "kcal": 636,
+      "proteinG": 59,
+      "carbsG": 66,
+      "fatG": 15
     },
     {
-      "id": "2026-12-14-1",
-      "time": "14:06",
-      "name": "Salus Chicken Katsu with Rice",
-      "kcal": 592,
-      "proteinG": 55,
-      "carbsG": 79,
-      "fatG": 8
-    },
-    {
-      "id": "2026-12-14-2",
-      "time": "14:06",
-      "name": "Nada Protein Coffee Milk 320 ml",
-      "kcal": 250,
-      "proteinG": 30.4,
-      "carbsG": 32,
-      "fatG": 0.2
-    },
-    {
-      "id": "2026-12-14-3",
-      "time": "14:06",
-      "name": "EFX Karbolyn Fuel, 1 scoop",
-      "kcal": 200,
+      "id": "2026-12-15-1",
+      "time": "09:39",
+      "name": "EFX Karbolyn Fuel, 1.5 scoops",
+      "kcal": 300,
       "proteinG": 0,
-      "carbsG": 50,
+      "carbsG": 75,
       "fatG": 0
     },
     {
-      "id": "2026-12-14-4",
-      "time": "22:21",
-      "name": "Al Safi Fresh Full Fat Milk 180 ml",
-      "kcal": 112,
-      "proteinG": 5.4,
-      "carbsG": 8.3,
-      "fatG": 6.3
+      "id": "2026-12-15-2",
+      "time": "09:39",
+      "name": "Banana, 1 medium",
+      "kcal": 105,
+      "proteinG": 1.3,
+      "carbsG": 26.9,
+      "fatG": 0.4
     },
     {
-      "id": "2026-12-14-5",
-      "time": "22:21",
-      "name": "Almarai Muscle Milk Chocolate 400 ml",
-      "kcal": 272,
-      "proteinG": 40,
-      "carbsG": 24.4,
-      "fatG": 1.2
-    },
-    {
-      "id": "2026-12-14-6",
-      "time": "22:21",
-      "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
-      "kcal": 88,
-      "proteinG": 5,
-      "carbsG": 8,
-      "fatG": 4
-    },
-    {
-      "id": "2026-12-14-7",
-      "time": "22:21",
-      "name": "Homemade lean meat, decent portion (~200 g cooked)",
-      "kcal": 400,
-      "proteinG": 50,
-      "carbsG": 6,
-      "fatG": 20
-    },
-    {
-      "id": "2026-12-14-8",
-      "time": "22:21",
-      "name": "Arabic brown bread, 1 loaf",
-      "kcal": 190,
-      "proteinG": 7,
-      "carbsG": 38,
-      "fatG": 1.5
+      "id": "2026-12-15-3",
+      "time": "09:39",
+      "name": "Cheese manoushe with sauce, 1",
+      "kcal": 410,
+      "proteinG": 13.5,
+      "carbsG": 40,
+      "fatG": 21
     }
   ],
   "macrosToday": {
-    "kcal": 2672,
-    "proteinG": 237.8,
-    "carbsG": 286.7,
-    "fatG": 66.2
+    "kcal": 1451,
+    "proteinG": 73.8,
+    "carbsG": 207.9,
+    "fatG": 36.4
   },
   "workouts": [
     {
@@ -1786,7 +1741,7 @@
   },
   "coach": {
     "todayNote": "Last session: Quads - Calvs & ABS M2 on 2026-12-12, 91 min, 7,080 kg volume. You're on a 17-week streak of 3+ sessions. Lean bulk targets: 2,800 kcal and 140 g protein today. In training, the priority is progressing bench and rows.",
-    "weeklyReview": "Week of Dec 7\u201313: 4 of 4 sessions, but volume 21,829 kg was about 27% below the 4-week average, and there was no back day, so rows got no work. Steps averaged 11,556 a day, with 5 of 7 days at 10k or more. Sleep averaged 5.6 h a night, and you were under 6 h on 4 nights. Weight averaged 68.51 kg, up 0.29 kg from the week before, right on the 0.25\u20130.35 kg lean-bulk pace. Resting HR (57) and HRV (67) held steady. PRs: Calf Press 140 kg x 5, Leg Extension 95 x 12, Standing Calf Raise 135 x 12, Cable Lateral Raise 5.5 x 10. Meals were logged on only 1 of 7 days (Dec 13: 2,560 kcal, P192, C307, F62). Next week: do Chest, Back, Shoulders and Legs with barbell row back in, get incline DB bench back to 50 x 7\u20138, aim for 7 h of sleep, log every day, and bring carbs up toward 390 g. No calorie change this week.",
+    "weeklyReview": "Week of Dec 7–13: 4 of 4 sessions, but volume 21,829 kg was about 27% below the 4-week average, and there was no back day, so rows got no work. Steps averaged 11,556 a day, with 5 of 7 days at 10k or more. Sleep averaged 5.6 h a night, and you were under 6 h on 4 nights. Weight averaged 68.51 kg, up 0.29 kg from the week before, right on the 0.25–0.35 kg lean-bulk pace. Resting HR (57) and HRV (67) held steady. PRs: Calf Press 140 kg x 5, Leg Extension 95 x 12, Standing Calf Raise 135 x 12, Cable Lateral Raise 5.5 x 10. Meals were logged on only 1 of 7 days (Dec 13: 2,560 kcal, P192, C307, F62). Next week: do Chest, Back, Shoulders and Legs with barbell row back in, get incline DB bench back to 50 x 7–8, aim for 7 h of sleep, log every day, and bring carbs up toward 390 g. No calorie change this week.",
     "nextWorkout": {
       "title": "Back & Hamstring M2",
       "exercises": [
