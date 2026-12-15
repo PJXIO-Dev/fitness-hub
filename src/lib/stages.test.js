@@ -3,7 +3,26 @@ import assert from 'node:assert/strict';
 import { ZipWriter, BlobWriter, TextReader } from '@zip.js/zip.js';
 import { stageNights, summary, parseMinutes, sleepFileNights } from './stages.js';
 import { importAppleSleep } from './appleSleep.js';
-import { sleepReport } from './sleep.js';
+import { sleepReport, withPublishedSleep } from './sleep.js';
+import { dayReadings } from './daily.js';
+
+test('Health minutes agree across Today, history and stages without inventing missing stages', () => {
+  const data = { today: { date: '2026-02-03', sleepHours: 6.1 }, trends: { sleep: [
+    { date: '2026-02-01', value: 8 }, { date: '2026-02-03', value: 6.1 },
+  ] } };
+  const published = sleepFileNights([
+    { date: '2026-02-01', asleepMinutes: -1 },
+    { date: '2026-02-02', asleepMinutes: 301, awake: 10 },
+    { date: '2026-02-03', asleepMinutes: 368, deep: 50, core: 248, rem: 71, awake: 35 },
+  ]);
+  const source = withPublishedSleep(data, published);
+  const nights = stageNights(source, {}, published);
+  assert.deepEqual(sleepReport(source, 3, nights).days.map(d => d.minutes), [480, 301, 368]);
+  assert.equal(dayReadings(source, '2026-02-03', nights).sleep, 368);
+  assert.equal(nights['2026-02-03'].asleep, 368);
+  assert.equal(nights['2026-02-02'], undefined);
+  assert.equal(data.today.sleepHours, 6.1);
+});
 
 const record = (stage, from, to) => '<Record type="HKCategoryTypeIdentifierSleepAnalysis" ' +
   'sourceName="Fixture" startDate="2026-03-' + from + ':00 +0300" endDate="2026-03-' + to +

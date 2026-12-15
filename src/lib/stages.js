@@ -49,6 +49,11 @@ export function stageNights(data, saved = {}, published = {}) {
   function add(date, input, local = false) {
     const values = summary(input);
     if (!validDate(date) || !values) return;
+    // Individual stages are rounded independently in the Health export.
+    if (isNum(input.asleepMinutes) && input.asleepMinutes > 0 &&
+        input.asleepMinutes <= 1440 && Math.abs(input.asleepMinutes - values.asleep) <= 1) {
+      values.asleep = Math.round(input.asleepMinutes);
+    }
     const timeline = Array.isArray(input.timeline) ? input.timeline.filter(t => Array.isArray(t) &&
       stages.some(s => s.id === t[0]) && isNum(t[1]) && isNum(t[2]) && t[2] > t[1]) : [];
     nights[date] = { ...values, local, timeline };

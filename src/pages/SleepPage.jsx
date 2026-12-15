@@ -108,10 +108,10 @@ export default function SleepPage({ data, savedStages, updateStages, nights = st
   const history = sleepReport(source, 30, nights);
   const report = count === 30 ? history : sleepReport(source, count, nights);
   const dates = [...new Set([...history.days.map(d => d.date), ...Object.keys(nights)])].sort();
-  const date = dates.includes(selected) ? selected : Object.keys(nights).sort().at(-1) || dates.at(-1);
-  const total = history.days.find(day => day.date === date)?.minutes;
+  const date = dates.includes(selected) ? selected : history.latest.date;
+  const total = history.days.find(day => day.date === date)?.minutes ?? nights[date]?.asleep;
   const note = data.coach?.sleepNote;
-  const { latest, goal, days } = report;
+  const { goal, days } = report;
   return (
     <div className="dashboard-grid sleep-page">
       <section className="wide-card night-banner">
@@ -119,9 +119,9 @@ export default function SleepPage({ data, savedStages, updateStages, nights = st
         <div>
           <header>
             <h1><MoonStar size={18} /> Sleep</h1>
-            <time dateTime={latest.date} title={fmtLongDay(latest.date)}>{fmtDay(latest.date)}</time>
+            <time dateTime={date} title={fmtLongDay(date)}>{fmtDay(date)}</time>
           </header>
-          <strong>{latest.minutes ? duration(latest.minutes) : 'No reading'}</strong>
+          <strong>{total ? duration(total) : 'No reading'}</strong>
         </div>
       </section>
       <SleepStages date={date} dates={dates} select={select} total={total}
