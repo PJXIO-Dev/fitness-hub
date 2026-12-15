@@ -1,74 +1,98 @@
-.stage-trend { container-type: inline-size; font-variant-numeric: tabular-nums; }
-.trend-detail {
-  padding: 12px 14px;
-  border-radius: 15px;
-  background: color-mix(in srgb, var(--stage) 10%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--stage) 28%, var(--line));
+.stage-trend {
+  --plot-height: 132px;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
 }
-.trend-detail [role=status] {
+.trend-picker { display: flex; gap: 2px; background: var(--surface-2); padding: 3px; border-radius: 15px; }
+.trend-picker button {
   display: flex;
+  flex: 1;
+  justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  font-size: 12px;
+  gap: 6px;
+  min-height: 44px;
   color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 12px;
 }
+.trend-picker i { width: 8px; height: 8px; border-radius: 50%; }
+.trend-picker [aria-pressed=true] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--stage) 15%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--stage) 65%, var(--surface));
+}
+.trend-chart { display: flex; gap: 10px; margin: 24px 0 14px; font-size: 12px; color: var(--muted); }
+.trend-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: var(--plot-height);
+  text-align: right;
+  white-space: nowrap;
+  line-height: 0;
+  font-size: 11px;
+}
+.trend-bars {
+  position: relative;
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  scroll-snap-type: x mandatory;
+}
+.trend-bars button {
+  flex: 1 0 14.28%;
+  scroll-snap-align: start;
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+.trend-bars button span {
+  height: var(--plot-height);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% calc(100% / 3);
+  box-shadow: inset 0 -1px var(--line);
+}
+.trend-bars i {
+  width: min(54%, 28px);
+  min-height: 2px;
+  border-radius: 7px 7px 0 0;
+  background: var(--stage);
+  opacity: .55;
+}
+.trend-bars time { display: block; padding: 8px 0 4px; }
+.trend-bars small { display: block; font-size: 11px; }
+.trend-bars [aria-pressed=true] { color: var(--ink); font-weight: 800; }
+.trend-bars [aria-pressed=true] i { opacity: 1; }
+.trend-bars [aria-pressed=true] span { background-color: color-mix(in srgb, var(--stage) 9%, transparent); }
+@media (hover: hover) {
+  .trend-bars button:hover i { opacity: .9; }
+  .trend-picker button:hover { color: var(--ink); }
+}
+.trend-detail {
+  padding: 11px 14px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--stage) 9%, var(--surface));
+  color: var(--muted);
+  font-size: 13px;
+}
+.trend-detail > div { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
 .trend-detail strong { color: var(--ink); font-size: 15px; }
 .trend-detail b { margin-left: auto; font: 650 20px 'Sora Variable', sans-serif; letter-spacing: -.04em; color: var(--ink); }
-.trend-detail p { flex-basis: 100%; }
-.trend-times { display: flex; flex-wrap: wrap; gap: 5px 16px; max-height: 78px; overflow-y: auto; margin-top: 8px; font-size: 12px; }
-.trend-detail i, .trend-scroll th i {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 5px;
-  border-radius: 50%;
-  background: var(--stage);
-  vertical-align: 1px;
+.trend-detail p { margin-top: 4px; }
+.trend-times { max-height: 80px; overflow-y: auto; margin-top: 8px; color: var(--ink); font-size: 12px; }
+@container (min-width: 480px) {
+  .trend-bars button { flex-basis: 10%; }
 }
-.trend-range { margin-top: 12px; font-size: 12px; color: var(--muted); }
-.trend-scroll { max-height: 400px; overflow: auto; scroll-padding-top: 44px; }
-.trend-scroll table { width: 100%; table-layout: fixed; text-align: center; font-size: 13px; }
-.trend-scroll thead { position: sticky; top: 0; background: var(--surface); z-index: 1; }
-.trend-scroll thead th { height: 42px; font-size: 12px; }
-.trend-scroll th:first-child { width: 15%; text-align: left; }
-.trend-scroll small { display: block; color: var(--muted); font-weight: 500; font-size: 11px; }
-.trend-scroll tbody tr { border-top: 1px solid var(--line); }
-.trend-scroll td { padding: 3px 1px; color: var(--muted); font-size: 12px; }
-.trend-scroll button {
-  display: grid;
-  align-content: center;
-  gap: 6px;
-  width: 100%;
-  min-height: 44px;
-  padding: 0 8%;
-  border-radius: 10px;
-  font-size: clamp(11px, 3.7cqi, 14px);
-  font-weight: 700;
-  color: var(--ink);
-  outline-offset: -2px;
-}
-.trend-scroll button span { height: 5px; border-radius: 5px; background: var(--track); }
-.trend-scroll button i { display: block; height: 100%; border-radius: inherit; background: var(--stage); }
-.trend-scroll button[aria-pressed=true] {
-  background: color-mix(in srgb, var(--stage) 14%, var(--surface));
-  box-shadow: inset 0 0 0 1.5px var(--stage);
-}
-@media (hover: hover) {
-  .trend-scroll button:hover { background: color-mix(in srgb, var(--stage) 10%, var(--surface)); }
-}
-@container (max-width: 410px) {
-  .trend-scroll:has(th:nth-child(6)) button {
-    padding-inline: 1px;
-    font-size: clamp(11px, 3.5cqi, 14px);
-    letter-spacing: -.03em;
-    word-spacing: -.1em;
-  }
+@container (max-width: 360px) {
+  .trend-picker:has(button:nth-child(5)) button { flex-direction: column; gap: 3px; font-size: 12px; }
 }
 @container (max-width: 310px) {
-  .trend-scroll th i { display: block; margin: 0 auto 2px; }
-  .trend-scroll button { padding-inline: 2px; }
-  .trend-scroll small { font-size: 10px; }
-  .trend-detail { padding: 10px; }
+  .trend-picker button { font-size: 12px; gap: 4px; }
+  .trend-bars time { font-size: 11px; }
+  .trend-detail { padding: 10px; font-size: 12px; }
   .trend-detail b { font-size: 17px; }
 }

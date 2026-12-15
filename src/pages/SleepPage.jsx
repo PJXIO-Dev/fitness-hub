@@ -129,7 +129,7 @@ export default function SleepPage({ data, savedStages, updateStages, nights = st
       <div className="wide-card night-range" role="group" aria-label="Sleep history range">
         {[7,14,30].map(n => <button key={n} aria-pressed={n === count} onClick={() => setCount(n)}>{n} days</button>)}
       </div>
-      <StageTrend key={count} days={report.days} nights={nights} />
+      <StageTrend days={report.days} nights={nights} />
       <History report={report} />
       <SleepNotes report={report} note={note} nights={nights} />
       <Card className="wide-card">
