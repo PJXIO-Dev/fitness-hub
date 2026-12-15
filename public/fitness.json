@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T19:00:00+03:00",
+  "lastUpdated": "2026-12-15T19:02:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -91,18 +91,18 @@
     {
       "id": "2026-12-15-7",
       "time": "18:50",
-      "name": "Arabic brown bread, 1 loaf (estimate)",
-      "kcal": 190,
-      "proteinG": 7,
-      "carbsG": 38,
-      "fatG": 1.5
+      "name": "Arabic brown bread, half a loaf (estimate)",
+      "kcal": 95,
+      "proteinG": 3.5,
+      "carbsG": 19,
+      "fatG": 0.75
     }
   ],
   "macrosToday": {
-    "kcal": 2757,
-    "proteinG": 197.1,
-    "carbsG": 315.9,
-    "fatG": 76.6
+    "kcal": 2662,
+    "proteinG": 193.6,
+    "carbsG": 296.9,
+    "fatG": 75.85
   },
   "workouts": [
     {
