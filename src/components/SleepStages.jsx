@@ -1,66 +1,10 @@
 import React, { useRef, useState } from 'react';
 import { Activity, ChevronLeft, ChevronRight, FileUp, Pencil, Trash2, X } from 'lucide-react';
 import './stages.css';
+import NightStages from './NightStages.jsx';
 import { Card, SectionTitle } from './Card.jsx';
 import { fmtDay, fmtLongDay } from '../lib/fitness.js';
-import { duration } from '../lib/sleep.js';
 import { parseMinutes, stages, summary, validDate } from '../lib/stages.js';
-
-const clock = time => new Date(time).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-
-function Timeline({ timeline }) {
-  const first = timeline[0][1];
-  const last = timeline.at(-1)[2];
-  const rows = stages.filter(s => s.id !== 'unspecified' || timeline.some(t => t[0] === s.id));
-  const position = time => 100 * (time - first) / (last - first) + '%';
-  return (
-    <figure className="stage-plot" aria-label="Recorded sleep intervals">
-      {rows.map(({ id, label, color }) => (
-        <div key={id}>
-          <span>{label}</span>
-          <div className="stage-track">
-            {timeline.map(([stage, start, end]) => stage === id && (
-              <i key={start} title={label + ' · ' + clock(start) + ' – ' + clock(end)}
-                style={{ background: color, left: position(start), width: position(first + end - start) }} />
-            ))}
-          </div>
-        </div>
-      ))}
-      <figcaption><span>{clock(first)}</span><span>{clock((first + last) / 2)}</span><span>{clock(last)}</span></figcaption>
-    </figure>
-  );
-}
-
-function Breakdown({ value, total }) {
-  const rows = stages.filter(s => s.id !== 'unspecified' || value?.unspecified);
-  return (
-    <>
-      {value && <>
-        <div className="stage-total"><strong>{duration(value.asleep)}</strong> asleep</div>
-        {value.timeline.length > 0 ? <Timeline timeline={value.timeline} /> : (
-          <div className="stage-bar" aria-label="Time asleep by stage">
-            {rows.filter(s => s.id !== 'awake' && value[s.id]).map(({ id, color }) => (
-              <span key={id} style={{ background: color, flex: value[id] }} />
-            ))}
-          </div>
-        )}
-      </>}
-      <div className="stage-grid">
-        {rows.map(({ id, label, color }) => (
-          <div key={id}>
-            <span><i style={{ background: color }} />{label}</span>
-            <strong>{duration(value?.[id])}</strong>
-            {id !== 'awake' && value?.[id] != null &&
-              <small>{Math.round(value[id] * 100 / value.asleep)}%</small>}
-          </div>
-        ))}
-      </div>
-      {!value && <p className="stage-hint">No stages recorded</p>}
-      {value && total != null && Math.abs(total - value.asleep) > 1 &&
-        <p className="stage-hint">Daily total differs · {duration(total)}</p>}
-    </>
-  );
-}
 
 function Entry({ date, value, onSave, close }) {
   const [error, setError] = useState('');
@@ -155,7 +99,7 @@ export default function SleepStages({ date, dates, nights, total, select, saved,
           </label>
           <button aria-label="Next night" disabled={index >= dates.length - 1} onClick={() => select(dates[index + 1])}><ChevronRight size={18} /></button>
         </div>
-        <Breakdown value={current} total={total} />
+        <NightStages key={date} value={current} total={total} />
         <div className="stage-actions">
           <button className="stage-primary" onClick={() => { setMode('import'); setMessage(''); }}><FileUp size={16} />Import</button>
           <button onClick={() => { setMode('entry'); setMessage(''); }}><Pencil size={15} />{current ? 'Edit totals' : 'Add manually'}</button>
