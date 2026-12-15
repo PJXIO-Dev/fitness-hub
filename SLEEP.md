@@ -4,6 +4,12 @@ Open **Sleep → Import** to select an Apple Health ZIP or its export.xml. The i
 
 The importer does not send the file to a server. Local data can be read by scripts on the same web origin and by anyone with access to the same browser profile. Avoid importing on a shared device. Clearing site data removes these readings.
 
+## Reading the charts
+
+Tap a ring to see the stage duration and any recorded time ranges. Rings show the share of all tracked minutes, including Awake when available. On nights with timestamps, tap a block on the timeline for its start, end and duration. Use the arrows to step through short intervals. Nights with totals alone show rings without a timeline.
+
+In Stage trend, choose a stage and tap a night. Swipe sideways for earlier dates in longer ranges. The average includes recorded zeros and skips missing readings. Sleep percentages in this chart exclude Awake.
+
 ## Optional feed support
 
 A Shortcut or other feed producer can supply totals for each wake date. This repository does not control the Shortcut. The following example uses synthetic minutes.

@@ -4,6 +4,7 @@ import { readStages, saveStages, stageNights } from './lib/stages.js';
 import useDailyPlan from './lib/useDailyPlan.js';
 import useNutritionHistory from './lib/useNutritionHistory.js';
 import usePublishedSleep from './lib/usePublishedSleep.js';
+import { withPublishedSleep } from './lib/sleep.js';
 import BottomDock from './components/BottomDock.jsx';
 import { Card } from './components/Card.jsx';
 import { LogoMark } from './components/Icons.jsx';
@@ -76,14 +77,15 @@ class PageBoundary extends React.Component {
 export default function App() {
   const [theme, setTheme] = useState(() => document.documentElement.classList.contains('dark') ? 'dark' : 'light');
   const [{ tab, workoutId, section }, setPage] = useState({ tab: 'today' });
-  const [data, setData] = useState(null);
+  const [feed, setData] = useState(null);
   const [savedStages, setSavedStages] = useState(readStages);
   const [choice, setChoice] = useState(readChoice);
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
   const [reloadKey, setReloadKey] = useState(0);
   const daily = useDailyPlan();
+  const { nights: published, failed: sleepFailed } = usePublishedSleep(reloadKey, daily.date);
+  const data = React.useMemo(() => withPublishedSleep(feed, published), [feed, published]);
   const nutrition = useNutritionHistory(data);
-  const published = usePublishedSleep(reloadKey, daily.date);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -187,6 +189,12 @@ export default function App() {
           <p className="refresh-error" role="alert">
             Refresh failed. Showing the last loaded data.{' '}
             <button onClick={() => setReloadKey((k) => k + 1)}>Retry</button>
+          </p>
+        )}
+        {sleepFailed && status === 'ready' && (tab === 'sleep' || tab === 'today') && (
+          <p className="refresh-error" role="alert">
+            Sleep data couldn’t refresh. Readings may be incomplete.{' '}
+            <button onClick={() => setReloadKey(k => k + 1)}>Retry</button>
           </p>
         )}
         {data && (

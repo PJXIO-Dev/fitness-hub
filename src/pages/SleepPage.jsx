@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { BedDouble, ChartNoAxesColumn, Clock, MoonStar, Sparkles } from 'lucide-react';
+import { ChartNoAxesColumn, Clock, MoonStar, Sparkles } from 'lucide-react';
 import { Card, SectionTitle } from '../components/Card.jsx';
 import SleepStages from '../components/SleepStages.jsx';
-import { stageNights, stages } from '../lib/stages.js';
+import StageTrend from '../components/StageTrend.jsx';
+import { stageNights } from '../lib/stages.js';
 import Note from '../components/Note.jsx';
 import { fmtDay, fmtLongDay } from '../lib/fitness.js';
 import { duration, sleepReport } from '../lib/sleep.js';
@@ -65,48 +66,6 @@ function SleepNotes({ report, note, nights }) {
   );
 }
 
-const stageOrder = ['awake', 'rem', 'core', 'deep'];
-
-function StageTrend({ days, nights }) {
-  const rows = days.map((day) => ({ date: day.date, night: nights[day.date] })).filter((row) => row.night);
-  if (!rows.length) return null;
-  const totalOf = (night) => stageOrder.reduce((sum, id) => sum + (night[id] || 0), 0);
-  const max = Math.max(...rows.map((row) => totalOf(row.night)));
-  return (
-    <Card>
-      <SectionTitle icon={ChartNoAxesColumn} tone="sleep" aside={`${rows.length} nights`}>
-        Stage trend
-      </SectionTitle>
-      <div className="stage-trend" aria-hidden="true">
-        {days.map(({ date }) => {
-          const night = nights[date];
-          const total = night ? totalOf(night) : 0;
-          return (
-            <div key={date} title={night ? `${fmtDay(date)} · asleep ${duration(night.asleep)}` : fmtDay(date)}>
-              {night && <b style={{ flex: Math.max(0, max - total) }} />}
-              {night && stageOrder.map((id) => night[id] > 0 && (
-                <i key={id} style={{ flex: night[id], background: stages.find((s) => s.id === id).color }} />
-              ))}
-            </div>
-          );
-        })}
-      </div>
-      <div className="night-axis" aria-hidden="true">
-        {days.map(({ date }, i) => (
-          <span key={date}>{days.length === 7 ? fmtDay(date, { weekday: 'short' }) :
-            i % (days.length === 14 ? 2 : 5) === 0 ? Number(date.slice(-2)) : ''}</span>
-        ))}
-      </div>
-      <p className="stage-trend-key">
-        {['deep', 'core', 'rem', 'awake'].map((id) => {
-          const stage = stages.find((s) => s.id === id);
-          return <span key={id}><i style={{ background: stage.color }} />{stage.label}</span>;
-        })}
-      </p>
-    </Card>
-  );
-}
-
 function History({ report }) {
   const { days, logged, average, goal, met } = report;
   const max = Math.max(goal, ...logged.map(d => d.minutes)) * 1.12;
@@ -149,10 +108,10 @@ export default function SleepPage({ data, savedStages, updateStages, nights = st
   const history = sleepReport(source, 30, nights);
   const report = count === 30 ? history : sleepReport(source, count, nights);
   const dates = [...new Set([...history.days.map(d => d.date), ...Object.keys(nights)])].sort();
-  const date = dates.includes(selected) ? selected : Object.keys(nights).sort().at(-1) || dates.at(-1);
-  const total = history.days.find(day => day.date === date)?.minutes;
+  const date = dates.includes(selected) ? selected : history.latest.date;
+  const total = history.days.find(day => day.date === date)?.minutes ?? nights[date]?.asleep;
   const note = data.coach?.sleepNote;
-  const { latest, goal, days } = report;
+  const { goal, days } = report;
   return (
     <div className="dashboard-grid sleep-page">
       <section className="wide-card night-banner">
@@ -160,9 +119,9 @@ export default function SleepPage({ data, savedStages, updateStages, nights = st
         <div>
           <header>
             <h1><MoonStar size={18} /> Sleep</h1>
-            <time dateTime={latest.date} title={fmtLongDay(latest.date)}>{fmtDay(latest.date)}</time>
+            <time dateTime={date} title={fmtLongDay(date)}>{fmtDay(date)}</time>
           </header>
-          <strong>{latest.minutes ? duration(latest.minutes) : 'No reading'}</strong>
+          <strong>{total ? duration(total) : 'No reading'}</strong>
         </div>
       </section>
       <SleepStages date={date} dates={dates} select={select} total={total}

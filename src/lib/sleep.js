@@ -3,6 +3,25 @@ import { isNum, parseDay } from './fitness.js';
 const valid = n => isNum(n) && n > 0 && n <= 24;
 export const sleepGoal = data => Math.round((valid(data.targets?.sleepHours) ? data.targets.sleepHours : 8) * 60);
 
+// Match on wake date so a delayed sleep export can't overwrite another day's total.
+// Keep the exact Health total even if that night has no detailed stage readings.
+export function withPublishedSleep(data, published) {
+  if (!data) return data;
+  const totals = Object.values(published).filter(n =>
+    isNum(n.asleepMinutes) && n.asleepMinutes > 0 && n.asleepMinutes <= 1440);
+  if (!totals.length) return data;
+  const sleep = new Map((data.trends?.sleep ?? []).map(day => [day.date, day]));
+  let today = data.today;
+  for (const { date, asleepMinutes } of totals) {
+    const value = asleepMinutes / 60;
+    sleep.set(date, { ...sleep.get(date), date, value });
+    if (today?.date === date) today = { ...today, sleepHours: value };
+  }
+  return { ...data, today, trends: { ...data.trends,
+    sleep: [...sleep.values()].sort((a, b) => a.date.localeCompare(b.date)),
+  } };
+}
+
 export function duration(minutes) {
   if (minutes == null) return '–';
   return [minutes >= 60 && Math.floor(minutes / 60) + 'h', (minutes % 60 || !minutes) && minutes % 60 + 'm']
