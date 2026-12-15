@@ -5,10 +5,13 @@ export const sleepGoal = data => Math.round((valid(data.targets?.sleepHours) ? d
 
 // Match on wake date so a delayed sleep export can't overwrite another day's total.
 // Keep the exact Health total even if that night has no detailed stage readings.
-export function withPublishedSleep(data, published) {
+export function withPublishedSleep(data, published, saved = {}) {
   if (!data) return data;
   const totals = Object.values(published).filter(n =>
     isNum(n.asleepMinutes) && n.asleepMinutes > 0 && n.asleepMinutes <= 1440);
+  for (const [date, n] of Object.entries(saved)) {
+    if (n?.shortcut && valid(n.asleep / 60)) totals.push({ date, asleepMinutes: n.asleep });
+  }
   if (!totals.length) return data;
   const sleep = new Map((data.trends?.sleep ?? []).map(day => [day.date, day]));
   let today = data.today;

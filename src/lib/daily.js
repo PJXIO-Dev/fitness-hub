@@ -33,9 +33,9 @@ export function dayReadings(data, date, nights = stageNights(data)) {
   const validSteps = n => isNum(n) && n >= 0;
   const validHours = n => isNum(n) && n > 0 && n <= 24;
   const hours = validHours(today.sleepHours) ? today.sleepHours : reading('sleep', validHours);
-  const workout = data.workouts?.find(w => w.date === date && hasWorkoutLog(w));
+  const workouts = (data.workouts || []).filter(w => w.date === date && hasWorkoutLog(w));
   return {
-    ...nutritionForDay(data, date), workout,
+    ...nutritionForDay(data, date), workouts, workout: workouts[0],
     steps: validSteps(today.steps) ? today.steps : reading('steps', validSteps),
     stepsGoal: data.today?.stepsGoal ?? data.targets?.steps,
     activeKcal: today.activeKcal,
@@ -50,10 +50,11 @@ export function trainingKey(data, plan) {
 // Automatic checks are derived on refresh. Only the user's overrides are persisted.
 export function checkProgress(data, plan, daily, readings = dayReadings(data, daily.date)) {
   const { workout, meals, macros, sleep, steps, stepsGoal } = readings;
-  const training = !daily.resting && (plan || workout) && trainingKey(data, plan);
+  const logged = !!workout || !!daily.finished;
+  const training = (logged || (!daily.resting && plan)) && trainingKey(data, plan);
   const mealLogged = meals.length > 0 || nutrients.some(k => positive(macros[k]));
   const tasks = [
-    training && { id: training, kind: 'training', auto: !!workout },
+    training && { id: training, kind: 'training', auto: logged },
     (mealLogged || isNum(data.targets?.kcal) || isNum(data.targets?.proteinG)) &&
       { id: 'fuel', kind: 'fuel', auto: mealLogged },
     positive(stepsGoal) && { id: 'steps', kind: 'steps', auto: steps >= stepsGoal },
@@ -76,7 +77,7 @@ export function toggleTask(day, { id, checked, auto }) {
 export function dailySummary(data, plan, daily, nights) {
   const readings = dayReadings(data, daily.date, nights);
   const progress = checkProgress(data, plan, daily, readings);
-  const completed = progress.tasks.some(t => t.kind === 'training' && t.checked);
+  const completed = !!readings.workout || !!daily.finished || progress.tasks.some(t => t.kind === 'training' && t.checked);
   const inProgress = !!progress.training && !completed && daily.checks.includes(progress.training + ':active');
   const focus = briefing(data, plan, daily.resting, readings, completed);
   return { readings, progress, completed, focus, inProgress };

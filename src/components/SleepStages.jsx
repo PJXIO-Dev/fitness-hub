@@ -4,7 +4,7 @@ import './stages.css';
 import NightStages from './NightStages.jsx';
 import { Card, SectionTitle } from './Card.jsx';
 import { fmtDay, fmtLongDay } from '../lib/fitness.js';
-import { parseMinutes, stages, summary, validDate } from '../lib/stages.js';
+import { parseMinutes, stageCards as stages, summary, validDate } from '../lib/stages.js';
 
 function Entry({ date, value, onSave, close }) {
   const [error, setError] = useState('');

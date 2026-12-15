@@ -3,10 +3,9 @@ import { ChartNoAxesColumn } from 'lucide-react';
 import { Card, SectionTitle } from './Card.jsx';
 import { fmtDay, fmtLongDay } from '../lib/fitness.js';
 import { duration } from '../lib/sleep.js';
-import { stages } from '../lib/stages.js';
+import { stageCards } from '../lib/stages.js';
 import './stage-trend.css';
 
-const order = ['deep', 'core', 'rem', 'awake', 'unspecified'].map(id => stages.find(s => s.id === id));
 const clock = time => new Date(time).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
 function StageDetail({ stage, date, night, average }) {
@@ -30,11 +29,11 @@ function StageDetail({ stage, date, night, average }) {
 }
 
 export default function StageTrend({ days, nights }) {
-  const [stageId, setStageId] = useState('deep');
+  const [stageId, setStageId] = useState('core');
   const [selected, setSelected] = useState(null);
   const chart = useRef(null);
   const detail = useRef(null);
-  const available = order.filter(s => days.some(d => nights[d.date]?.[s.id] != null));
+  const available = stageCards.filter(s => days.some(d => nights[d.date]?.[s.id] != null));
   const stage = available.find(s => s.id === stageId) ?? available[0];
   const readings = days.filter(d => nights[d.date]?.[stage?.id] != null);
   const date = days.some(d => d.date === selected) ? selected : readings.at(-1)?.date;

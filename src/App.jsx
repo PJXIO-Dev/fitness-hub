@@ -5,6 +5,7 @@ import useDailyPlan from './lib/useDailyPlan.js';
 import useNutritionHistory from './lib/useNutritionHistory.js';
 import usePublishedSleep from './lib/usePublishedSleep.js';
 import { withPublishedSleep } from './lib/sleep.js';
+import { mergeShortcutSleep, parseShortcutSleep } from './lib/shortcutSleep.js';
 import BottomDock from './components/BottomDock.jsx';
 import { Card } from './components/Card.jsx';
 import { LogoMark } from './components/Icons.jsx';
@@ -79,13 +80,51 @@ export default function App() {
   const [{ tab, workoutId, section }, setPage] = useState({ tab: 'today' });
   const [feed, setData] = useState(null);
   const [savedStages, setSavedStages] = useState(readStages);
+  const [sleepNotice, setSleepNotice] = useState('');
   const [choice, setChoice] = useState(readChoice);
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
   const [reloadKey, setReloadKey] = useState(0);
   const daily = useDailyPlan();
   const { nights: published, failed: sleepFailed } = usePublishedSleep(reloadKey, daily.date);
-  const data = React.useMemo(() => withPublishedSleep(feed, published), [feed, published]);
+  const data = React.useMemo(() => withPublishedSleep(feed, published, savedStages), [feed, published, savedStages]);
   const nutrition = useNutritionHistory(data);
+
+  useEffect(() => {
+    function receiveSleep() {
+      const fragment = location.hash;
+      if (!fragment.startsWith('#sleep-v1=')) return;
+      history.replaceState(history.state, '', location.pathname + location.search);
+      setPage({ tab: 'sleep' });
+      let sync;
+      try {
+        sync = parseShortcutSleep(decodeURIComponent(fragment));
+      } catch (error) {
+        setSleepNotice(error.message);
+        return;
+      }
+      try {
+        const key = 'fitness-hub-sleep-pair';
+        if (localStorage.getItem(key) !== sync.pairing) {
+          if (!window.confirm('Did you just run Fitness Hub Sleep? Allow this shortcut to save sleep intervals in this browser on future runs?')) {
+            setSleepNotice('Sleep sync cancelled.');
+            return;
+          }
+          localStorage.setItem(key, sync.pairing);
+        }
+        const next = mergeShortcutSleep(readStages(), sync.nights);
+        saveStages(next);
+        setSavedStages(next);
+        const latest = Object.keys(sync.nights).sort().at(-1);
+        setSleepNotice(next[latest].shortcut ? 'Sleep synced through ' + latest + ' on this device.'
+          : 'Kept your existing local entry for ' + latest + '.');
+      } catch {
+        setSleepNotice('Sleep could not be saved. Allow browser storage and run the shortcut again.');
+      }
+    }
+    receiveSleep();
+    window.addEventListener('hashchange', receiveSleep);
+    return () => window.removeEventListener('hashchange', receiveSleep);
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -130,6 +169,8 @@ export default function App() {
   const Page = PAGES[tab];
   const plan = data && resolvePlan(data, choice, daily.date);
   const profileChild = tab === 'coach' || tab === 'trends' || tab === 'history';
+
+  const parentTab = tab === 'history' && ['today', 'training'].includes(section) ? section : 'profile';
 
   function updateStages(next) {
     setSavedStages(next);
@@ -183,6 +224,7 @@ export default function App() {
         </div>
       </header>
       <main className="workspace">
+        {tab === 'sleep' && sleepNotice && <p role="status" className="mb-3 text-sm text-muted">{sleepNotice}</p>}
         {status === 'loading' && !data && <LoadingState />}
         {status === 'error' && !data && <ErrorState onRetry={() => setReloadKey((k) => k + 1)} />}
         {status === 'error' && data && (
@@ -200,8 +242,8 @@ export default function App() {
         {data && (
           <PageBoundary key={tab + (section || '')}>
             {profileChild && (
-              <button className="profile-back" onClick={() => navigate('profile')}>
-                <ChevronLeft size={17} /> Profile
+              <button className="profile-back" onClick={() => navigate(parentTab)}>
+                <ChevronLeft size={17} /> {parentTab[0].toUpperCase() + parentTab.slice(1)}
               </button>
             )}
             <Suspense fallback={<LoadingState />}>

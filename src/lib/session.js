@@ -1,9 +1,9 @@
-import { parsePlanLine, parsePrescription } from './insights.js';
-import { trainingKey } from './daily.js';
+import { muscleOf, parsePlanLine, parsePrescription } from './insights.js';
+import { trainingKey, dayReadings } from './daily.js';
 
 // Keep progress on the original exercise, even when the display order changes.
-// Only session keys go to browser storage. Targets and logged lifts stay in the feed.
-export function workoutSession(data, plan, daily) {
+// Workout prescriptions and actual loads stay in the feed.
+export function workoutSession(data, plan, daily, logged = dayReadings(data, daily.date).workout) {
   const key = trainingKey(data, plan);
   const activeKey = key + ':active';
   const checked = new Set(daily.checks);
@@ -21,7 +21,7 @@ export function workoutSession(data, plan, daily) {
     return { id, name, rx, prescription, count, steps, done: steps.every(s => s.checked) };
   });
   const steps = exercises.flatMap(e => e.steps);
-  const finished = checked.has(key);
+  const finished = !!daily.finished || checked.has(key) || !!logged;
   return {
     key, activeKey, exercises, finished,
     active: !daily.resting && !finished && checked.has(activeKey),
@@ -29,4 +29,26 @@ export function workoutSession(data, plan, daily) {
     checkedSets: steps.filter(s => s.checked).length,
     checkedExercises: exercises.filter(e => e.done).length,
   };
+}
+
+// Measure only active time. Never calculate a lifted load from a prescription.
+export function sessionTimer(timer, key, running, now = Date.now()) {
+  const previous = timer?.key === key ? timer : null;
+  const elapsed = (previous?.elapsed || 0) + (previous?.since ? Math.max(0, now - previous.since) : 0);
+  return { key, elapsed, since: running ? now : null };
+}
+
+export function finishedSession(day, session, plan, now = Date.now()) {
+  const timer = sessionTimer(day.timer, session.activeKey, false, now);
+  const groups = {};
+  let sets = 0;
+  for (const ex of session.exercises) {
+    const count = ex.steps.filter(step => step.checked).length;
+    if (!ex.count || !count) continue;
+    sets += count;
+    const group = muscleOf(ex.name);
+    if (group) groups[group] = (groups[group] || 0) + count;
+  }
+  return { ...day, timer, finished: { title: plan.title, groups, sets, durationMin: timer.elapsed / 60000 },
+    checks: [...day.checks.filter(k => k !== session.activeKey), session.key] };
 }

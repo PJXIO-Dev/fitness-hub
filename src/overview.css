@@ -281,3 +281,33 @@
   .daily-nutrition { gap: 8px; }
   .coach-preview { padding-block: 12px; }
 }
+
+.overview:has(.day-workout, .day-pending) {
+  grid-template-areas: "title title" "session food" "results results" "readings tip";
+}
+.day-workout, .overview > .day-pending { grid-area: results; }
+.day-pending { color: var(--muted); font-size: 14px; }
+.day-workout, .daily-results { display: grid; gap: var(--gap); align-items: start; }
+.day-workout { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); }
+.day-workout .training-totals { grid-column: 1 / -1; }
+.day-workout .tiles { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.day-workout .tile:first-child { background: var(--fuel-soft); }
+.day-workout .tile:nth-child(2) { background: var(--sleep-soft); }
+.day-workout .tile:last-child { background: var(--protein-soft); }
+.day-workout .pr-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
+.day-details {
+  display: flex; align-items: center; gap: 10px; padding: 15px 18px; font-size: 14px; font-weight: 700;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
+}
+.day-details svg:first-child { color: var(--accent); }
+.day-details svg:last-child { margin-left: auto; }
+@media (max-width: 780px) {
+  .overview:has(.day-workout, .day-pending) { grid-template-areas: "title" "session" "results" "readings" "food" "tip"; }
+  .day-workout { grid-template-columns: minmax(0,1fr); }
+  .day-workout .tiles { gap: 7px; }
+  .day-workout .tile { padding: 12px 9px; border-radius: 16px; }
+  .day-workout .tile-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .day-workout .tile-label { font-size: clamp(9px, 2.5vw, 11px); letter-spacing: .02em; }
+  .day-workout .tile-value { font-size: clamp(16px, 4.6vw, 23px); gap: 3px; margin-top: 5px; }
+  .day-workout .tile-value small { font-size: 11px; }
+}
