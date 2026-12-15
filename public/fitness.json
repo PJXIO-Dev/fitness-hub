@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T20:27:00+03:00",
+  "lastUpdated": "2026-12-15T20:38:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -99,19 +99,19 @@
     },
     {
       "id": "2026-12-15-8",
-      "time": "20:27",
-      "name": "Almarai Muscle Milk Chocolate 400 ml",
-      "kcal": 272,
-      "proteinG": 40,
-      "carbsG": 24.4,
-      "fatG": 1.2
+      "time": "20:38",
+      "name": "Dates, 4 pieces (estimate)",
+      "kcal": 93.3,
+      "proteinG": 0.8,
+      "carbsG": 24.0,
+      "fatG": 0.13
     }
   ],
   "macrosToday": {
-    "kcal": 2934,
-    "proteinG": 233.6,
-    "carbsG": 321.3,
-    "fatG": 77.05
+    "kcal": 2755.3,
+    "proteinG": 194.4,
+    "carbsG": 320.9,
+    "fatG": 75.98
   },
   "workouts": [
     {
