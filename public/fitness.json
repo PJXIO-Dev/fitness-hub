@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T21:01:00+03:00",
+  "lastUpdated": "2026-12-16T09:44:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -7,13 +7,13 @@
     "targetWeightKg": null
   },
   "today": {
-    "date": "2026-12-15",
-    "steps": 7035,
+    "date": "2026-12-16",
+    "steps": null,
     "stepsGoal": 10000,
     "activeKcal": null,
-    "restingHr": 59,
-    "hrv": 75.7,
-    "sleepHours": 5.52,
+    "restingHr": null,
+    "hrv": null,
+    "sleepHours": null,
     "sleepScore": null,
     "weightKg": 69.15,
     "bodyFatPct": 15.9
@@ -26,92 +26,20 @@
   },
   "meals": [
     {
-      "id": "2026-12-15-0",
-      "time": "09:39",
-      "name": "Salus Fettuccini Alfredo with Chicken",
-      "kcal": 636,
-      "proteinG": 59,
-      "carbsG": 66,
-      "fatG": 15
-    },
-    {
-      "id": "2026-12-15-1",
-      "time": "09:39",
-      "name": "EFX Karbolyn Fuel, 1.5 scoops",
-      "kcal": 300,
-      "proteinG": 0,
-      "carbsG": 75,
-      "fatG": 0
-    },
-    {
-      "id": "2026-12-15-2",
-      "time": "09:39",
-      "name": "Banana, 1 medium",
-      "kcal": 105,
-      "proteinG": 1.3,
-      "carbsG": 26.9,
-      "fatG": 0.4
-    },
-    {
-      "id": "2026-12-15-3",
-      "time": "09:39",
-      "name": "Cheese manoushe with sauce, 1",
-      "kcal": 410,
-      "proteinG": 13.5,
-      "carbsG": 40,
-      "fatG": 21
-    },
-    {
-      "id": "2026-12-15-4",
-      "time": "16:44",
-      "name": "Salus Molokhiya with Chicken & Rice",
-      "kcal": 581,
-      "proteinG": 52,
-      "carbsG": 62,
-      "fatG": 13
-    },
-    {
-      "id": "2026-12-15-5",
-      "time": "18:50",
-      "name": "Cooked chicken, 2 pieces with skin (estimate)",
-      "kcal": 447,
-      "proteinG": 59.3,
-      "carbsG": 0,
-      "fatG": 21.7
-    },
-    {
-      "id": "2026-12-15-6",
-      "time": "18:50",
-      "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
-      "kcal": 88,
-      "proteinG": 5,
-      "carbsG": 8,
-      "fatG": 4
-    },
-    {
-      "id": "2026-12-15-7",
-      "time": "18:50",
-      "name": "Arabic brown bread, half a loaf (estimate)",
-      "kcal": 95,
-      "proteinG": 3.5,
-      "carbsG": 19,
-      "fatG": 0.75
-    },
-    {
-      "id": "2026-12-15-8",
-      "time": "20:38",
-      "name": "Dates, 4 pieces (estimate)",
-      "kcal": 93.3,
-      "proteinG": 0.8,
-      "carbsG": 24.0,
-      "fatG": 0.13
+      "id": "2026-12-16-0",
+      "time": "09:44",
+      "name": "Shakshuka sandwich (estimate)",
+      "kcal": 420,
+      "proteinG": 18.4,
+      "carbsG": 61.2,
+      "fatG": 11.6
     }
   ],
   "macrosToday": {
-    "kcal": 2755.3,
-    "proteinG": 194.4,
-    "carbsG": 320.9,
-    "fatG": 75.98
+    "kcal": 420,
+    "proteinG": 18.4,
+    "carbsG": 61.2,
+    "fatG": 11.6
   },
   "workouts": [
     {
