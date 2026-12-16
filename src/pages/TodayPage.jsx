@@ -8,7 +8,7 @@ import Ring from '../components/Ring.jsx';
 import { fmtLongDay, isNum, nf, pct } from '../lib/fitness.js';
 import { dailySummary } from '../lib/daily.js';
 import { canRepeat } from '../lib/plan.js';
-import { workoutSession } from '../lib/session.js';
+import { workoutSession, sessionPhoto } from '../lib/session.js';
 import { fmtDuration, trainingSummary } from '../lib/insights.js';
 import { MuscleFocus, PersonalRecords } from '../components/WorkoutHighlights.jsx';
 import Tile from '../components/Tile.jsx';
@@ -30,7 +30,7 @@ function Session({ data, plan, daily, completed, workouts, onNavigate }) {
     onNavigate('training');
   }
   return (
-    <section className={'next-session' + (!completed && resting ? ' rest-day' : '')}>
+    <section className={'next-session' + (!completed && resting ? ' rest-day' : '') + ' photo-' + sessionPhoto(title)}>
       <p><Icon size={16} /> {status}</p>
       <h2>{title}</h2>
       {!completed && <div className="session-actions">

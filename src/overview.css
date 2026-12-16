@@ -51,8 +51,11 @@
   inset: 0 0 0 15%;
   background:
     linear-gradient(90deg, #0a0e0c 0, #090d0bce 34%, transparent 76%),
-    url('./training.webp') 62% 25% / cover;
+    var(--session-photo, url('./training.webp')) 62% 25% / cover;
 }
+.next-session.photo-back { --session-photo: url('./training.webp'); }
+.next-session.photo-chest { --session-photo: url('./session-chest.webp'); }
+.next-session.photo-legs { --session-photo: url('./session-legs.webp'); }
 .next-session.rest-day::before {
   inset: 0;
   background:

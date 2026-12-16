@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  ArrowDownUp, Check, ChevronDown, ChevronRight, CircleCheck, Coffee, Dumbbell,
+  ArrowDownUp, CalendarClock, Check, ChevronDown, ChevronRight, CircleCheck, Coffee, Dumbbell,
   History, ListFilter, Pause, Sparkles,
 } from 'lucide-react';
 import { Card } from '../components/Card.jsx';
@@ -8,7 +8,7 @@ import EmptyState from '../components/EmptyState.jsx';
 import PlanEditor from '../components/PlanEditor.jsx';
 import { isNum, nf } from '../lib/fitness.js';
 import { options, revision } from '../lib/plan.js';
-import { workoutSession } from '../lib/session.js';
+import { workoutSession, sessionPhoto } from '../lib/session.js';
 import './training.css';
 
 const countLabel = (count, noun) => count + ' ' + noun + (count === 1 ? '' : 's');
@@ -67,7 +67,7 @@ function Workout({ data, plan, daily, session, onChangePlan, library, onNavigate
   const status = finished ? 'Next session' : daily.resting ? 'Rest day · Up next'
     : plan.suggested ? 'Suggested repeat' : plan.date ? 'Repeat workout' : 'Coach plan';
   const progress = totalSets ? checkedSets + ' of ' + totalSets + ' sets' : checkedExercises + ' of ' + exercises.length + ' exercises';
-  const Icon = daily.resting ? Coffee : finished ? CircleCheck : Dumbbell;
+  const Icon = finished ? CalendarClock : daily.resting ? Coffee : Dumbbell;
   function toggle(id) {
     daily.toggleCheck({ id, checked: daily.checks.includes(id), auto: false });
   }
@@ -84,7 +84,7 @@ function Workout({ data, plan, daily, session, onChangePlan, library, onNavigate
   return (
     <>
       <div className="workout-lead">
-        <section className={'next-session' + (daily.resting ? ' rest-day' : '')}>
+        <section className={'next-session' + (daily.resting ? ' rest-day' : '') + (finished ? ' is-next' : '') + ' photo-' + sessionPhoto(plan.title)}>
           <p aria-live="polite"><Icon size={16} />{active ? progress : status}</p>
           <h2>{plan.title || 'Your workout'}</h2>
           {active && <div className="session-actions">

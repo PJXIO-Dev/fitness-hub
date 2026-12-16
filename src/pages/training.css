@@ -31,6 +31,7 @@
 .workout-lead { display: flex; flex-direction: column; gap: 18px; }
 .workout-lead .next-session { --pad: clamp(20px, 2.2vw, 28px); }
 .workout-lead .next-session h2 { max-width: 66%; }
+.workout-lead .next-session.is-next p { color: var(--next); }
 .training-page .dashboard-card h2 { font-size: 19px; font-weight: 650; letter-spacing: -.035em; }
 .training-page > .routine-list { grid-column: 1 / -1; }
 .routine-list button {
