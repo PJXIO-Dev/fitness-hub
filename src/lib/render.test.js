@@ -63,10 +63,10 @@ test('the published feed can render every dashboard tab', async t => {
         prs: [{ exercise: 'New lift', date: daily.date, weightKg: 45, reps: 10 },
           { exercise: 'Older lift', date: '2026-03-11', weightKg: 50, reps: 10 }] };
       const html = renderToStaticMarkup(React.createElement(Today, { data, daily }));
-      for (const label of ['Row · Squat', '900', '1h 10m', 'Muscle focus', 'New lift', 'Rest today']) {
+      for (const label of ['Row · Squat', '900', '1h 10m', 'Muscle focus', 'New lift']) {
         assert.ok(html.includes(label), label);
       }
-      assert.doesNotMatch(html, /Start workout|Older lift|2 sets/);
+      assert.doesNotMatch(html, /Start workout|Rest today|Undo rest|Older lift|2 sets/);
       assert.match(html, /daily-readings.*daily-nutrition.*day-workout/s);
     });
     await t.test('Nutrition shows a dated lunch and omits unavailable macro estimates', async () => {
@@ -95,6 +95,12 @@ test('the published feed can render every dashboard tab', async t => {
       assert.match(show(false), /3,251/);
       assert.match(show(false), /Upper body/);
       assert.match(show(true), /rest-day/);
+      assert.match(show(true), /Undo rest/);
+      assert.match(show(false), /Rest today/);
+      const done = renderToStaticMarkup(React.createElement(Today, {
+        data: sample, daily: { ...daily, finished: { sets: 1, groups: {}, title: 'Done' } },
+      }));
+      assert.doesNotMatch(done, /Rest today|Undo rest|Start workout/);
       assert.doesNotMatch(show(false), /15,260|Daily goals|Body &amp; recovery|Old session|Weekly volume|Recent workouts/);
       const nav = renderToStaticMarkup(React.createElement(Dock, { activeTab: 'today' }));
       assert.equal(nav.match(/<button/g).length, 4);

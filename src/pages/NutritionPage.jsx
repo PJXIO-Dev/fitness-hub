@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Apple, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Coffee, Flame, History, Salad, UtensilsCrossed } from 'lucide-react';
 import { Card, SectionTitle } from '../components/Card.jsx';
 import EmptyState from '../components/EmptyState.jsx';
+import FoodBook, { SaveFood } from '../components/FoodBook.jsx';
 import Ring from '../components/Ring.jsx';
 import { fmtDay, fmtUpdated, isNum, nf, parseDay, pct } from '../lib/fitness.js';
 import { nutritionEntries, nutritionWeek, offsetDay } from '../lib/nutrition.js';
@@ -144,12 +145,13 @@ function Intake({ entry, targets, current }) {
           </div>
         );
       })}
-      <MacroSplit macros={macros} />
+      {entry.partial?.length ? <p className="food-source">Some meals have incomplete nutrition data. Totals include known amounts only.</p>
+        : <MacroSplit macros={macros} />}
     </Card>
   );
 }
 
-function Meals({ meals }) {
+function Meals({ meals, book }) {
   if (!meals.length) return null;
   return (
     <section className="food-log">
@@ -158,17 +160,25 @@ function Meals({ meals }) {
         <Card key={meal.id || index} className="meal-card">
           <MealThumb meal={meal} />
           <div className="min-w-0">
-            {meal.time && <div className="meal-time">{meal.time}</div>}
-            <h3 className="meal-name font-display">{meal.name || 'Meal'}</h3>
+            {meal.time && <div className="meal-time">{meal.time}{meal.local && ' · Manual'}</div>}
+            <h3 className="meal-name font-display">{meal.name || 'Meal'}{meal.local && meal.count !== 1 && ' × ' + nf(meal.count, 2)}</h3>
+            {meal.local && <button className="food-remove" onClick={() => {
+              if (window.confirm('Remove this entry from the day? Saved foods will stay in your logbook.')) {
+                book.change({ date: meal.date, removeId: meal.id });
+              }
+            }}>Remove entry</button>}
             <div className="meal-macros">
               {MACROS.filter(m => isNum(meal[m.key])).map(m => (
                 <span className={'pill tone-' + m.tone} key={m.key}>{m.label[0]} {nf(meal[m.key], 1)}g</span>
               ))}
             </div>
           </div>
-          {isNum(meal.kcal) && <div className="meal-kcal font-display">
-            <b>{nf(meal.kcal)}</b><span>kcal</span>
-          </div>}
+          <div className="meal-actions">
+            <SaveFood food={meal} book={book} />
+            {isNum(meal.kcal) && <div className="meal-kcal font-display">
+              <b>{nf(meal.kcal)}</b><span>kcal</span>
+            </div>}
+          </div>
         </Card>
       ))}
     </section>
@@ -194,6 +204,12 @@ function WeekSummary({ week }) {
 export default function NutritionPage({ data, daily, nutrition }) {
   const [date, setDate] = useState(null);
   const [message, setMessage] = useState('');
+  const [notice, notify] = useState('');
+  React.useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => notify(''), 3000);
+    return () => clearTimeout(timer);
+  }, [notice]);
   const today = daily.date;
   const selected = date && date < today ? date : today;
   const entries = nutrition?.entries ?? nutritionEntries(data);
@@ -206,7 +222,7 @@ export default function NutritionPage({ data, daily, nutrition }) {
     setDate(value === today ? null : value);
   }
   function clearArchive() {
-    if (!window.confirm('Clear nutrition history saved in this browser? Records from the current feed will still be available.')) return;
+    if (!window.confirm('Clear nutrition history saved in this browser? Synced meals, manual entries and saved foods will stay available.')) return;
     setMessage(nutrition.clear() ? 'Saved history cleared.' : 'Could not clear browser storage.');
   }
 
@@ -214,13 +230,18 @@ export default function NutritionPage({ data, daily, nutrition }) {
     <div className="dashboard-grid food-page">
       <header className="food-heading wide-card">
         <h1>Nutrition</h1>
-        {selected !== today && <button onClick={() => select(today)}>Today</button>}
+        <div className="food-tools">
+          {selected !== today && <button onClick={() => select(today)}>Today</button>}
+          {nutrition?.book && <FoodBook key={selected} book={nutrition.book} entries={entries} date={selected} notify={notify} />}
+        </div>
       </header>
+      {notice && <p className="food-toast" role="status">{notice}</p>}
+      {nutrition?.book?.persisted === false && <p className="wide-card" role="alert">Browser storage unavailable. Your manual entries and saved foods are available only for this visit.</p>}
       <DateBar selected={selected} today={today} dates={week.dates} entries={entries} select={select} />
       <div className="food-column">
         {entry ? <>
           {Object.keys(entry.macros).length > 0 && <Intake entry={entry} targets={targets} current={selected === today} />}
-          <Meals meals={entry.meals} />
+          <Meals meals={entry.meals} book={nutrition?.book} />
         </> : (
           <Card>
             <EmptyState icon={UtensilsCrossed} title="No nutrition records" />

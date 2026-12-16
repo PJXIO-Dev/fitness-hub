@@ -79,7 +79,7 @@ export function dailySummary(data, plan, daily, nights) {
   const progress = checkProgress(data, plan, daily, readings);
   const completed = !!readings.workout || !!daily.finished || progress.tasks.some(t => t.kind === 'training' && t.checked);
   const inProgress = !!progress.training && !completed && daily.checks.includes(progress.training + ':active');
-  const focus = briefing(data, plan, daily.resting, readings, completed);
+  const focus = briefing(data, plan, daily.resting && !completed, readings, completed);
   return { readings, progress, completed, focus, inProgress };
 }
 
@@ -132,7 +132,7 @@ export function briefing(data, plan, resting, readings = {}, completed = false) 
       detail: 'You slept ' + duration(sleep) + '. Your goal tonight is ' + goal + '.',
       page: 'sleep',
     };
-    if (protein > 0 && isNum(macros?.proteinG)) return {
+    if (protein > 0 && isNum(macros?.proteinG) && !readings.partial?.includes('proteinG')) return {
       title: nf(protein, 1) + ' g of protein left',
       caption: resting && plan?.title ? 'Up next · ' + plan.title : 'Nutrition',
       tip: 'You’ve logged ' + nf(macros.proteinG, 1) + ' g of your ' + nf(data.targets.proteinG) + ' g target.',
