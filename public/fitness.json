@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T10:02:00+03:00",
+  "lastUpdated": "2026-12-16T10:31:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -33,22 +33,13 @@
       "proteinG": 18.4,
       "carbsG": 61.2,
       "fatG": 11.6
-    },
-    {
-      "id": "2026-12-16-1",
-      "time": "10:02",
-      "name": "Egg and chips wrap (estimate)",
-      "kcal": 467,
-      "proteinG": 19.8,
-      "carbsG": 46.4,
-      "fatG": 22.6
     }
   ],
   "macrosToday": {
-    "kcal": 887,
-    "proteinG": 38.2,
-    "carbsG": 107.6,
-    "fatG": 34.2
+    "kcal": 420,
+    "proteinG": 18.4,
+    "carbsG": 61.2,
+    "fatG": 11.6
   },
   "workouts": [
     {
