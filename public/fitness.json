@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T10:31:00+03:00",
+  "lastUpdated": "2026-12-16T10:55:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -33,13 +33,31 @@
       "proteinG": 18.4,
       "carbsG": 61.2,
       "fatG": 11.6
+    },
+    {
+      "id": "2026-12-16-1",
+      "time": "10:55",
+      "name": "Salus Chicken Fingers with Honey Mustard Sauce",
+      "kcal": 575,
+      "proteinG": 55,
+      "carbsG": 45,
+      "fatG": 20
+    },
+    {
+      "id": "2026-12-16-2",
+      "time": "10:55",
+      "name": "EFX Karbolyn Fuel, 1.5 scoops",
+      "kcal": 300,
+      "proteinG": 0,
+      "carbsG": 75,
+      "fatG": 0
     }
   ],
   "macrosToday": {
-    "kcal": 420,
-    "proteinG": 18.4,
-    "carbsG": 61.2,
-    "fatG": 11.6
+    "kcal": 1295,
+    "proteinG": 73.4,
+    "carbsG": 181.2,
+    "fatG": 31.6
   },
   "workouts": [
     {
