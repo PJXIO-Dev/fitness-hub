@@ -2,6 +2,8 @@ import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { ChevronLeft, Moon, RefreshCw, Sun, UserRound, WifiOff } from 'lucide-react';
 import { readStages, saveStages, stageNights } from './lib/stages.js';
 import useDailyPlan from './lib/useDailyPlan.js';
+import useFoodBook from './lib/useFoodBook.js';
+import { withBook } from './lib/foodBook.js';
 import useNutritionHistory from './lib/useNutritionHistory.js';
 import usePublishedSleep from './lib/usePublishedSleep.js';
 import { withPublishedSleep } from './lib/sleep.js';
@@ -86,8 +88,12 @@ export default function App() {
   const [reloadKey, setReloadKey] = useState(0);
   const daily = useDailyPlan();
   const { nights: published, failed: sleepFailed } = usePublishedSleep(reloadKey, daily.date);
-  const data = React.useMemo(() => withPublishedSleep(feed, published, savedStages), [feed, published, savedStages]);
-  const nutrition = useNutritionHistory(data);
+  const synced = React.useMemo(() => withPublishedSleep(feed, published, savedStages), [feed, published, savedStages]);
+  // Keep local meals separate so a feed refresh cannot re-archive and double-count them.
+  const archive = useNutritionHistory(synced);
+  const book = useFoodBook(synced);
+  const nutrition = archive && { ...archive, book, entries: withBook(archive.entries, book.days) };
+  const data = synced && { ...synced, localMeals: book.days };
 
   useEffect(() => {
     function receiveSleep() {

@@ -29,17 +29,17 @@ function Session({ data, plan, daily, completed, workouts, onNavigate }) {
     onNavigate('training');
   }
   return (
-    <section className={'next-session' + (resting ? ' rest-day' : '')}>
+    <section className={'next-session' + (!completed && resting ? ' rest-day' : '')}>
       <p><Icon size={16} /> {status}</p>
       <h2>{title}</h2>
-      <div className="session-actions">
-        {!completed && !resting && <button onClick={open}>
+      {!completed && <div className="session-actions">
+        {!resting && <button onClick={open}>
           {hasPlan ? <Play size={14} fill="currentColor" /> : <ArrowRight size={16} />}
           {hasPlan ? (session.active || session.checkedSets ? 'Resume workout' : 'Start workout')
             : canRepeat(data) ? 'Choose workout' : 'View training'}
         </button>}
         <button className="rest-toggle" onClick={toggleRest}>{resting ? 'Undo rest' : 'Rest today'}</button>
-      </div>
+      </div>}
     </section>
   );
 }
@@ -88,7 +88,7 @@ function PanelLink({ icon: Icon, children, open }) {
   );
 }
 
-function DailyNutrition({ macros, targets = {}, onNavigate }) {
+function DailyNutrition({ macros, partial, targets = {}, onNavigate }) {
   const { kcal } = macros;
   const remaining = isNum(targets.kcal) && isNum(kcal) ? targets.kcal - kcal : null;
   const calories = remaining == null ? kcal ?? targets.kcal : Math.abs(remaining);
@@ -130,6 +130,7 @@ function DailyNutrition({ macros, targets = {}, onNavigate }) {
           </div>
         ) : !isNum(calories) && <p>No nutrition data yet today.</p>}
       </div>
+      {!!partial?.length && <p className="food-source">Some meals have incomplete nutrition data.</p>}
     </section>
   );
 }
@@ -184,7 +185,7 @@ export default function TodayPage({ data, plan, daily, onNavigate, nights }) {
         <Reading name="Sleep" icon={MoonStar} value={sleep} goal={sleepGoal(data)} format={duration}
           open={() => onNavigate('sleep')} />
       </div>
-      <DailyNutrition macros={macros} targets={data.targets} onNavigate={onNavigate} />
+      <DailyNutrition macros={macros} partial={readings.partial} targets={data.targets} onNavigate={onNavigate} />
       {(workouts.length > 0 || daily.finished) && <DailyWorkout workouts={workouts} finished={daily.finished}
         prs={(data.prs || []).filter(pr => pr.date === daily.date)} onNavigate={onNavigate} />}
       {completed && !workouts.length && !daily.finished && <p className="day-pending">Time, volume and muscle focus will appear when your workout syncs from Hevy.</p>}
