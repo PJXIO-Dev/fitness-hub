@@ -311,3 +311,6 @@
   .day-workout .tile-value { font-size: clamp(16px, 4.6vw, 23px); gap: 3px; margin-top: 5px; }
   .day-workout .tile-value small { font-size: 11px; }
 }
+
+/* Keep the intake controls above the card-wide Nutrition link. */
+.daily-nutrition > .intake-list { position: relative; z-index: 2; }

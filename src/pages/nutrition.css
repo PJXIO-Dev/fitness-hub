@@ -185,9 +185,21 @@
   flex-shrink: 0;
   color: var(--muted);
 }
-.meal-actions .food-save { margin: -9px -10px 0 0; }
+.meal-tools { display: flex; margin: -9px -10px 0 0; }
 .food-save[aria-pressed=true] { color: var(--accent); }
-.food-remove { font-size: 12px; color: var(--heart); font-weight: 700; min-height: 36px; }
+.food-remove { display: grid; place-items: center; width: 44px; height: 44px; flex: none; color: var(--heart); border-radius: 50%; }
+.food-remove:hover { background: var(--heart-soft); }
+.intake-list { font-size: 13px; font-weight: 650; }
+.intake-list summary, .intake-list > div {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 8px; border-top: 1px solid var(--line); min-height: 44px;
+}
+.intake-list summary { color: var(--muted); cursor: pointer; padding-top: 6px; }
+.intake-list summary::-webkit-details-marker { display: none; }
+.intake-list[open] summary svg { transform: rotate(180deg); }
+.intake-list span { padding-block: 8px; overflow-wrap: anywhere; }
+.intake-list small { display: block; color: var(--muted); font-weight: 500; }
+.intake-list button:not(.food-remove) { display: flex; gap: 5px; align-items: center; color: var(--accent); min-height: 44px; }
 .food-toast {
   position: fixed;
   inset: auto 50% calc(108px + env(safe-area-inset-bottom)) auto;

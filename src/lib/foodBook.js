@@ -14,13 +14,23 @@ export function serving(food, count = 1) {
 }
 
 // Store the actual serving independently so removing a favorite never changes a past meal.
-export function updateBook(book, { food, save, date, count = 1, time, removeId, forget }) {
+export function updateBook(book, { food, save, date, count = 1, time, removeId, forget, hide, restore }) {
   const next = { ...book };
   if (save || forget) {
     const others = book.saved.filter(item => foodKey(item) !== foodKey(food));
     next.saved = save ? [serving(food), ...others] : others;
   }
-  if (date) {
+  if (date && (hide || restore)) {
+    const keys = [...(book.hidden?.[date] || [])];
+    if (hide) keys.push(mealKey(hide));
+    else {
+      const index = keys.indexOf(mealKey(restore));
+      if (index >= 0) keys.splice(index, 1);
+    }
+    next.hidden = { ...book.hidden };
+    if (keys.length) next.hidden[date] = keys;
+    else delete next.hidden[date];
+  } else if (date) {
     const meals = book.days[date] || [];
     next.days = { ...book.days };
     if (removeId) {
@@ -50,9 +60,45 @@ export function addMeals(entry, additions) {
   return { ...entry, meals, macros, partial };
 }
 
-export function withBook(entries, days) {
+// Synced IDs are often positions in the day's list. Match the serving and
+// time instead so a later sync can reorder meals without hiding another food.
+const mealKey = meal => JSON.stringify([meal.name, meal.time, ...fields.map(k => meal[k])]);
+
+export function intake(entry, additions, hidden) {
+  if (!hidden?.length || !entry?.meals.length) return addMeals(entry, additions);
+  const pending = [...hidden];
+  const removed = [];
+  const meals = entry.meals.filter(meal => {
+    const index = pending.indexOf(mealKey(meal));
+    if (index < 0) return true;
+    pending.splice(index, 1);
+    removed.push(meal);
+    return false;
+  });
+  if (!removed.length) return addMeals(entry, additions);
+
+  const macros = {};
+  const partial = [];
+  for (const key of fields) {
+    if (isNum(entry.macros[key]) && removed.every(m => isNum(m[key]))) {
+      // Keep separately reported totals when they include other servings.
+      const value = entry.macros[key] - removed.reduce((sum, m) => sum + m[key], 0);
+      macros[key] = Math.max(0, Math.round(value * 100) / 100);
+    } else {
+      const known = meals.filter(m => isNum(m[key]));
+      if (known.length) macros[key] = Math.round(known.reduce((sum, m) => sum + m[key], 0) * 100) / 100;
+      if (known.length < meals.length) partial.push(key);
+    }
+  }
+  const result = addMeals({ ...entry, meals, macros, removed }, additions);
+  return { ...result, partial: [...new Set([...partial, ...(result.partial || [])])] };
+}
+
+export function withBook(entries, days, hidden = {}) {
   const result = { ...entries };
-  for (const [date, meals] of Object.entries(days)) result[date] = addMeals(entries[date], meals);
+  for (const date of new Set([...Object.keys(days), ...Object.keys(hidden)])) {
+    if (entries[date] || days[date]) result[date] = intake(entries[date], days[date], hidden[date]);
+  }
   return result;
 }
 
