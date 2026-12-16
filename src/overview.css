@@ -283,7 +283,7 @@
 }
 
 .overview:has(.day-workout, .day-pending) {
-  grid-template-areas: "title title" "session food" "results results" "readings tip";
+  grid-template-areas: "title title" "session food" "readings tip" "results results";
 }
 .day-workout, .overview > .day-pending { grid-area: results; }
 .day-pending { color: var(--muted); font-size: 14px; }
@@ -302,7 +302,7 @@
 .day-details svg:first-child { color: var(--accent); }
 .day-details svg:last-child { margin-left: auto; }
 @media (max-width: 780px) {
-  .overview:has(.day-workout, .day-pending) { grid-template-areas: "title" "session" "results" "readings" "food" "tip"; }
+  .overview:has(.day-workout, .day-pending) { grid-template-areas: "title" "session" "readings" "food" "results" "tip"; }
   .day-workout { grid-template-columns: minmax(0,1fr); }
   .day-workout .tiles { gap: 7px; }
   .day-workout .tile { padding: 12px 9px; border-radius: 16px; }

@@ -178,9 +178,6 @@ export default function TodayPage({ data, plan, daily, onNavigate, nights }) {
         <time dateTime={daily.date}>{fmtLongDay(daily.date)}</time>
       </header>
       <Session data={data} plan={plan} daily={daily} completed={completed} workouts={workouts} onNavigate={onNavigate} />
-      {(workouts.length > 0 || daily.finished) && <DailyWorkout workouts={workouts} finished={daily.finished}
-        prs={(data.prs || []).filter(pr => pr.date === daily.date)} onNavigate={onNavigate} />}
-      {completed && !workouts.length && !daily.finished && <p className="day-pending">Time, volume and muscle focus will appear when your workout syncs from Hevy.</p>}
       <div className="daily-readings">
         <Reading name="Steps" icon={Footprints} value={steps} goal={stepsGoal} format={n => nf(n)}
           open={() => onNavigate('trends', null, 'Activity')} />
@@ -188,6 +185,9 @@ export default function TodayPage({ data, plan, daily, onNavigate, nights }) {
           open={() => onNavigate('sleep')} />
       </div>
       <DailyNutrition macros={macros} targets={data.targets} onNavigate={onNavigate} />
+      {(workouts.length > 0 || daily.finished) && <DailyWorkout workouts={workouts} finished={daily.finished}
+        prs={(data.prs || []).filter(pr => pr.date === daily.date)} onNavigate={onNavigate} />}
+      {completed && !workouts.length && !daily.finished && <p className="day-pending">Time, volume and muscle focus will appear when your workout syncs from Hevy.</p>}
       <CoachPreview focus={focus} onNavigate={onNavigate} />
     </div>
   );

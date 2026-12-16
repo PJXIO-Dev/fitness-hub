@@ -67,6 +67,7 @@ test('the published feed can render every dashboard tab', async t => {
         assert.ok(html.includes(label), label);
       }
       assert.doesNotMatch(html, /Start workout|Older lift|2 sets/);
+      assert.match(html, /daily-readings.*daily-nutrition.*day-workout/s);
     });
     await t.test('Nutrition shows a dated lunch and omits unavailable macro estimates', async () => {
       const daily = dailyState(null, new Date(2026, 2, 12));
