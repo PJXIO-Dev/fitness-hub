@@ -67,7 +67,7 @@ function aggregate(timeline) {
   return summary(values);
 }
 
-function nightsFrom(samples) {
+export function nightsFrom(samples) {
   samples.sort((a, b) => a.start - b.start);
   const byDate = new Map();
   // Group continuous nights over midnight by their final recorded wake date.

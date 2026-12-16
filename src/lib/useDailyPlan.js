@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { finishedSession, sessionTimer } from './session.js';
 import { dailyState, toggleTask } from './daily.js';
 
 const key = 'fitness-hub-day-v1';
@@ -48,12 +49,22 @@ export default function useDailyPlan() {
   }
   function toggleRest() {
     const current = dailyState(day);
-    save({ ...current, resting: !current.resting });
+    const timer = current.timer;
+    const pause = !current.resting && timer?.since;
+    save({ ...current, resting: !current.resting,
+      ...(pause && { timer: sessionTimer(timer, timer.key, false), checks: current.checks.filter(k => k !== timer.key) }) });
   }
   function toggleCheck(task) {
     const current = dailyState(day);
-    if (current === day) save(toggleTask(current, task));
-    else setDay(current);
+    if (current !== day) return setDay(current);
+    const next = toggleTask(current, task);
+    if (task.id.endsWith(':active')) next.timer = sessionTimer(current.timer, task.id, !task.checked);
+    save(next);
   }
-  return { ...day, toggleRest, toggleCheck };
+  function finishWorkout(session, plan) {
+    const current = dailyState(day);
+    if (current !== day || !session.active) return setDay(current);
+    save(finishedSession(current, session, plan));
+  }
+  return { ...day, toggleRest, toggleCheck, finishWorkout };
 }

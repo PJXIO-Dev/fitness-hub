@@ -30,7 +30,7 @@ test('the published feed can render every dashboard tab', async t => {
         assert.ok(content.includes('<h1'), 'Page should render a heading');
       });
     }
-    await t.test('Training starts the workout and Profile opens the history report', async () => {
+    await t.test('Today starts the workout and Profile opens the history report', async () => {
       const daily = dailyState(null, new Date(2026, 2, 12));
       const sample = {
         today: { date: daily.date },
@@ -42,7 +42,8 @@ test('the published feed can render every dashboard tab', async t => {
         return renderToStaticMarkup(React.createElement(Page, { data: sample, daily, plan: resolvePlan(sample, null) }));
       }
       const training = await render('Training');
-      assert.match(training, /Start workout/);
+      assert.doesNotMatch(training, /Start workout|Reopen workout/);
+      assert.match(await render('Today'), /Start workout/);
       assert.match(training, /3 sets · 5–9 reps/);
       assert.doesNotMatch(training, /Volume lifted|Time under the bar|Recent workouts|Weekly volume|Personal records/);
       assert.match(await render('Profile'), /Workout history/);
@@ -50,6 +51,22 @@ test('the published feed can render every dashboard tab', async t => {
       for (const label of ['Sessions', 'Volume lifted', 'Time under the bar', 'Working sets', 'Recent workouts']) {
         assert.ok(history.includes(label), label);
       }
+    });
+    await t.test('Today combines completed sessions and excludes older records and warm-ups', async () => {
+      const daily = dailyState(null, new Date(2026, 2, 12));
+      const { default: Today } = await server.ssrLoadModule('/src/pages/TodayPage.jsx');
+      const workouts = ['Row', 'Squat'].map((title, id) => ({
+        id, title, date: daily.date, durationMin: 35, volumeKg: 450,
+        exercises: [{ name: title, sets: [{ type: 'warmup' }, { reps: 10 }] }],
+      }));
+      const data = { workouts: [...workouts, { date: '2026-03-11', volumeKg: 600, durationMin: 45 }],
+        prs: [{ exercise: 'New lift', date: daily.date, weightKg: 45, reps: 10 },
+          { exercise: 'Older lift', date: '2026-03-11', weightKg: 50, reps: 10 }] };
+      const html = renderToStaticMarkup(React.createElement(Today, { data, daily }));
+      for (const label of ['Row · Squat', '900', '1h 10m', 'Muscle focus', 'New lift', 'Rest today']) {
+        assert.ok(html.includes(label), label);
+      }
+      assert.doesNotMatch(html, /Start workout|Older lift|2 sets/);
     });
     await t.test('Nutrition shows a dated lunch and omits unavailable macro estimates', async () => {
       const daily = dailyState(null, new Date(2026, 2, 12));

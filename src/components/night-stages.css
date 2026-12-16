@@ -94,7 +94,6 @@
   .night-timeline figcaption { font-size: 10px; }
 }
 @container (min-width: 660px) {
-  .night-rings { grid-template-columns: repeat(4, minmax(0,1fr)); }
   .night-timeline { --axis: 65px; }
   .night-lane > div { height: 54px; }
 }

@@ -8,6 +8,8 @@ export const stages = [
   { id: 'unspecified', label: 'Unspecified', color: '#9da7b4' },
 ];
 
+export const stageCards = ['core', 'deep', 'rem', 'awake', 'unspecified'].map(id => stages.find(s => s.id === id));
+
 export const validDate = date => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
   const d = parseDay(date);

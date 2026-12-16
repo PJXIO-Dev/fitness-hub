@@ -1722,3 +1722,13 @@ button:focus-visible,
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+.workout-log { scroll-margin-top: 90px; }
+.history-pages, .history-filter { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 14px; }
+.history-filter { justify-content: space-between; margin-bottom: 14px; }
+.history-filter select, .history-pages button {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  min-height: 42px; padding-inline: 12px; color: var(--accent);
+}
+.history-pages span { margin-right: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.history-pages button:disabled { opacity: .35; cursor: default; }

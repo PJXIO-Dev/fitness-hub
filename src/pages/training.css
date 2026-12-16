@@ -126,3 +126,15 @@
   .set-checks { grid-column: 1 / -1; }
   .set-checks button { font-size: 12px; }
 }
+.training-title .history-link { display: flex; margin-left: auto; }
+.training-title { gap: 10px; }
+@media (max-width: 510px) {
+  .training-title h1 { font-size: 27px; }
+  .training-title button { padding-inline: 9px; font-size: 12px; gap: 4px; }
+  .training-title button:not(.history-link) svg:first-child { display: none; }
+}
+@media (max-width: 365px) {
+  .training-title { flex-wrap: wrap; }
+  .training-title h1 { width: 100%; }
+  .training-title .history-link { margin-left: 0; }
+}

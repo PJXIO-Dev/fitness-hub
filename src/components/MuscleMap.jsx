@@ -92,7 +92,7 @@ export default function MuscleMap({ sets = {} }) {
             <li key={m.id} className="muscle-item">
               <i style={{ background: 'var(--map-color)', opacity: 0.35 + 0.65 * intensity[m.id] }} />
               {m.label}
-              <span>{sets[m.id]} sets</span>
+              <span>{sets[m.id]} {sets[m.id] === 1 ? 'set' : 'sets'}</span>
             </li>
           ))}
         </ul>

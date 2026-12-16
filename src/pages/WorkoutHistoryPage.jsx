@@ -1,23 +1,23 @@
 import React, { useState } from 'react';
 import {
   BarChart3,
-  BicepsFlexed,
   CalendarDays,
   ChevronDown,
   Clock,
   Dumbbell,
   Layers,
   Timer,
-  Trophy,
+  ChevronLeft,
+  ChevronRight,
   Weight,
 } from 'lucide-react';
 import { Card, SectionTitle } from '../components/Card.jsx';
 import ChartCard from '../components/ChartCard.jsx';
 import EmptyState from '../components/EmptyState.jsx';
-import MuscleMap from '../components/MuscleMap.jsx';
+import { MuscleFocus, PersonalRecords } from '../components/WorkoutHighlights.jsx';
 import Tile from '../components/Tile.jsx';
 import { fmtDay, hasItems, isNum, nf, parseDay } from '../lib/fitness.js';
-import { fmtDuration, muscleSets, setsOf, trainingSummary, weeklySessions, workoutGroups } from '../lib/insights.js';
+import { fmtDuration, setsOf, trainingSummary, weeklySessions, workoutGroups } from '../lib/insights.js';
 
 function loadLabel(s) {
   return s.weightKg > 0 ? `${nf(s.weightKg, 1)} kg` : 'BW';
@@ -162,12 +162,25 @@ function Consistency({ weeks }) {
 export default function WorkoutHistoryPage({ data, workoutId }) {
   const { workouts = [], prs = [], trends } = data;
   const sorted = [...workouts].sort((a, b) => b.date.localeCompare(a.date));
-  const summary = trainingSummary(workouts);
+  const pageSize = 5;
+  const months = [...new Set(sorted.map(w => w.date.slice(0, 7)))];
+  const [month, setMonth] = useState('');
+  const [page, setPage] = useState(() => Math.floor(Math.max(0, sorted.findIndex(w => workoutId && w.id === workoutId)) / pageSize));
+  const list = React.useRef(null);
+  const filtered = months.includes(month) ? sorted.filter(w => w.date.startsWith(month)) : sorted;
+  const last = Math.max(0, Math.ceil(filtered.length / pageSize) - 1);
+  const current = Math.min(page, last);
+  const start = current * pageSize;
+  function turn(next) {
+    setPage(next);
+    list.current?.scrollIntoView({ block: 'start' });
+  }
+  const summary = trainingSummary(filtered);
   const weeks = weeklySessions(workouts, data.today?.date);
-  const sets = muscleSets(workouts);
+
   const maxVolume = Math.max(1, ...sorted.map((w) => (isNum(w.volumeKg) ? w.volumeKg : 0)));
   const weekly = trends?.weeklyVolume;
-  const topPr = Math.max(1, ...prs.map((p) => (isNum(p.weightKg) ? p.weightKg : 0)));
+
 
   return (
     <div className="dashboard-grid">
@@ -182,6 +195,14 @@ export default function WorkoutHistoryPage({ data, workoutId }) {
 
       {hasItems(workouts) && (
         <Card className="wide-card training-totals">
+          <div className="history-filter">
+            <label htmlFor="history-month">Workout totals</label>
+            <select id="history-month" aria-label="Workout month" value={months.includes(month) ? month : ''}
+              onChange={e => { setMonth(e.target.value); setPage(0); }}>
+              <option value="">All months</option>
+              {months.map(key => <option key={key} value={key}>{fmtDay(key + '-01', { month: 'long', year: 'numeric' })}</option>)}
+            </select>
+          </div>
           <div className="tiles">
             <Tile icon={Dumbbell} tone="move" label="Sessions" value={nf(summary.sessions)} />
             <Tile
@@ -203,11 +224,16 @@ export default function WorkoutHistoryPage({ data, workoutId }) {
       )}
 
       {hasItems(workouts) ? (
-        <div className="workout-log space-y-3">
+        <div ref={list} className="workout-log space-y-3">
           <SectionTitle icon={Dumbbell} tone="move">
-            Recent workouts
+            {months.includes(month) ? 'Workouts this month' : 'Recent workouts'}
           </SectionTitle>
-          {sorted.map((w) => (
+          <div className="history-pages">
+            <span aria-live="polite">{start + 1}–{Math.min(start + pageSize, filtered.length)} of {filtered.length}</span>
+            <button aria-label="Newer workouts" disabled={!current} onClick={() => turn(current - 1)}><ChevronLeft size={19} /></button>
+            <button aria-label="Older workouts" disabled={current === last} onClick={() => turn(current + 1)}><ChevronRight size={19} /></button>
+          </div>
+          {filtered.slice(start, start + pageSize).map((w) => (
             <WorkoutCard selected={!!workoutId && workoutId === w.id} key={w.id} w={w} maxVolume={maxVolume} />
           ))}
         </div>
@@ -218,16 +244,10 @@ export default function WorkoutHistoryPage({ data, workoutId }) {
       )}
 
       <div className="side-stack">
+        {months.includes(month) && <h2 className="font-display font-semibold">All months</h2>}
         <Consistency weeks={weeks} />
 
-        {hasItems(workouts) && (
-          <Card>
-            <SectionTitle icon={BicepsFlexed} tone="accent" aside="working sets">
-              Muscle focus
-            </SectionTitle>
-            <MuscleMap sets={sets} />
-          </Card>
-        )}
+        <MuscleFocus workouts={workouts} />
 
         {hasItems(weekly) && (
           <ChartCard
@@ -246,33 +266,7 @@ export default function WorkoutHistoryPage({ data, workoutId }) {
           />
         )}
 
-        {hasItems(prs) && (
-          <Card>
-            <SectionTitle icon={Trophy} tone="gold">
-              Personal records
-            </SectionTitle>
-            <div className="pr-grid">
-              {[...prs]
-                .sort((a, b) => b.weightKg - a.weightKg)
-                .map((p) => (
-                  <div key={p.exercise} className="pr-card">
-                    <span className="pr-trophy" aria-hidden="true">
-                      <Trophy size={16} strokeWidth={2.3} />
-                    </span>
-                    <div className="pr-name">{p.exercise}</div>
-                    <div className="pr-value font-display">
-                      {nf(p.weightKg, 1)}
-                      <small>kg × {p.reps}</small>
-                    </div>
-                    <div className="volume-bar" aria-hidden="true">
-                      <i style={{ width: `${Math.min(100, (p.weightKg / topPr) * 100)}%`, background: 'var(--carbs)' }} />
-                    </div>
-                    <div className="pr-date">{fmtDay(p.date, { month: 'short', day: 'numeric', year: 'numeric' })}</div>
-                  </div>
-                ))}
-            </div>
-          </Card>
-        )}
+        <PersonalRecords prs={prs} />
       </div>
     </div>
   );

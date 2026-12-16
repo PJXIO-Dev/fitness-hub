@@ -67,7 +67,7 @@ export default function CoachBrief({ daily, summary, onNavigate }) {
           return (
             <div key={id} className="task-row">
               <button className="task-check" role="checkbox" aria-checked={checked} aria-label={title}
-                onClick={() => toggleCheck(task)}>
+                disabled={kind === 'training' && auto} onClick={() => toggleCheck(task)}>
                 <span>{checked && <Check size={16} strokeWidth={3} />}</span>
               </button>
               <button className="task-link" onClick={open}>

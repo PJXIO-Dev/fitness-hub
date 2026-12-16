@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { stages } from '../lib/stages.js';
+import { stageCards, stages } from '../lib/stages.js';
 import { duration } from '../lib/sleep.js';
 import './night-stages.css';
 
@@ -104,7 +104,7 @@ export default function NightStages({ value, total }) {
           onClick={() => choose(selection + 1)}><ChevronRight size={17} /></button>}
       </div>}
       <div className="night-rings" role="group" aria-label={awake == null ? 'Share of sleep' : 'Share of tracked time'}>
-        {rows.map(({ id, label, color }) => {
+        {stageCards.filter(s => rows.includes(s)).map(({ id, label, color }) => {
           const minutes = value[id];
           const percent = minutes * 100 / tracked;
           return (

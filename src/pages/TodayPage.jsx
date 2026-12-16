@@ -1,42 +1,78 @@
 import React from 'react';
 import {
   ArrowRight, ChevronRight, CircleCheck, Coffee, Dumbbell, Flame, Footprints,
-  MoonStar, Sparkles, Utensils,
+  Layers, MoonStar, Play, Sparkles, Timer, Utensils, Weight,
 } from 'lucide-react';
 import Ring from '../components/Ring.jsx';
 import { fmtLongDay, isNum, nf, pct } from '../lib/fitness.js';
 import { dailySummary } from '../lib/daily.js';
 import { canRepeat } from '../lib/plan.js';
+import { workoutSession } from '../lib/session.js';
+import { fmtDuration, trainingSummary } from '../lib/insights.js';
+import { MuscleFocus, PersonalRecords } from '../components/WorkoutHighlights.jsx';
+import Tile from '../components/Tile.jsx';
 import { duration, sleepGoal } from '../lib/sleep.js';
 
-function Session({ plan, resting, toggleRest, completed, inProgress, workout, hasHistory, onNavigate }) {
-  const exercises = plan?.exercises || [];
-  const hasPlan = !!plan?.title || exercises.length > 0;
-  const Icon = resting ? Coffee : completed ? CircleCheck : Dumbbell;
-  const title = resting ? 'Rest day' : completed && workout ? workout.title || 'Workout complete'
-    : plan?.title || (hasPlan ? 'Workout plan' : 'No workout planned');
-  const view = () => {
-    if (completed && workout) onNavigate('history', workout.id);
-    else onNavigate('training');
-  };
-
-  const status = resting ? 'Recovery' : inProgress ? 'In progress' : completed ? (workout ? 'Workout logged' : 'Marked complete')
+function Session({ data, plan, daily, completed, workouts, onNavigate }) {
+  const { resting, toggleRest } = daily;
+  const session = workoutSession(data, plan, daily, workouts[0] || null);
+  const hasPlan = session.exercises.length > 0;
+  const Icon = completed ? CircleCheck : resting ? Coffee : Dumbbell;
+  const finished = daily.finished;
+  const title = completed ? workouts.map(w => w.title).filter(Boolean).join(' · ') ||
+    finished?.title || (daily.finished ? 'Workout complete' : plan?.title || 'Workout complete')
+    : resting ? 'Rest day' : plan?.title || (hasPlan ? 'Workout plan' : 'No workout planned');
+  const status = completed ? 'Workout complete' : resting ? 'Recovery' : session.active ? 'In progress'
     : plan?.suggested ? 'Suggested repeat' : hasPlan ? 'Training day' : 'Training';
-  const action = inProgress ? 'Resume workout' : hasPlan || completed ? (resting ? 'Next workout' : 'View workout')
-    : hasHistory ? 'Choose workout' : 'View training';
+  function open() {
+    if (hasPlan && !session.active) daily.toggleCheck({ id: session.activeKey });
+    onNavigate('training');
+  }
   return (
     <section className={'next-session' + (resting ? ' rest-day' : '')}>
       <p><Icon size={16} /> {status}</p>
       <h2>{title}</h2>
       <div className="session-actions">
-        <button onClick={view}>
-          {action}<ArrowRight size={16} />
-        </button>
-        {!completed && (
-          <button className="rest-toggle" onClick={toggleRest}>{resting ? 'Undo rest' : 'Rest today'}</button>
-        )}
+        {!completed && !resting && <button onClick={open}>
+          {hasPlan ? <Play size={14} fill="currentColor" /> : <ArrowRight size={16} />}
+          {hasPlan ? (session.active || session.checkedSets ? 'Resume workout' : 'Start workout')
+            : canRepeat(data) ? 'Choose workout' : 'View training'}
+        </button>}
+        <button className="rest-toggle" onClick={toggleRest}>{resting ? 'Undo rest' : 'Rest today'}</button>
       </div>
     </section>
+  );
+}
+
+function DailyWorkout({ workouts, prs, finished, onNavigate }) {
+  const pending = !workouts.length;
+  const working = workouts.map(w => ({ ...w, exercises: (w.exercises || []).map(ex => ({
+    ...ex, sets: (ex.sets || []).filter(set => set.type !== 'warmup'),
+  })).filter(ex => ex.sets.length) }));
+  const summary = trainingSummary(working);
+  const sets = pending ? finished.sets : summary.sets;
+  const minutes = pending ? finished.durationMin : summary.minutes;
+  const durationKnown = pending ? isNum(minutes) : workouts.every(w => isNum(w.durationMin));
+  const volumeKnown = !pending && workouts.every(w => isNum(w.volumeKg));
+  return (
+    <div className="day-workout">
+      <div className="training-totals">
+        <div className="tiles">
+          <Tile icon={Weight} tone="fuel" label="Volume lifted" value={volumeKnown ? nf(summary.volumeKg) : '–'} unit={volumeKnown ? 'kg' : ''} />
+          <Tile icon={Timer} tone="sleep" label="Duration" value={durationKnown ? (minutes < 1 ? '<1 min' : fmtDuration(minutes)) : '–'} />
+          <Tile icon={Layers} tone="protein" label="Working sets" value={sets || '–'} />
+        </div>
+      </div>
+      <MuscleFocus workouts={working.filter(w => w.exercises.length)} sets={pending ? finished.groups : undefined} />
+      <div className="daily-results">
+        <PersonalRecords prs={prs} />
+        {pending ? <p className="day-pending">Showing checked sets. Actual lifts will update when Hevy syncs.</p> : workouts.map((w, i) => (
+          <button className="day-details" key={w.id || i} onClick={() => onNavigate('history', w.id, 'today')}>
+            <Dumbbell size={17} />{workouts.length === 1 ? 'Workout details' : w.title}<ChevronRight size={17} />
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -133,16 +169,18 @@ function CoachPreview({ focus, onNavigate }) {
 }
 
 export default function TodayPage({ data, plan, daily, onNavigate, nights }) {
-  const { readings, completed, inProgress, focus } = dailySummary(data, plan, daily, nights);
-  const { steps, stepsGoal, sleep, macros, workout } = readings;
+  const { readings, completed, focus } = dailySummary(data, plan, daily, nights);
+  const { steps, stepsGoal, sleep, macros, workouts } = readings;
   return (
     <div className="overview">
       <header className="today-heading">
         <h1>Today</h1>
         <time dateTime={daily.date}>{fmtLongDay(daily.date)}</time>
       </header>
-      <Session plan={plan} resting={daily.resting} toggleRest={daily.toggleRest} completed={completed}
-        workout={workout} inProgress={inProgress} hasHistory={canRepeat(data)} onNavigate={onNavigate} />
+      <Session data={data} plan={plan} daily={daily} completed={completed} workouts={workouts} onNavigate={onNavigate} />
+      {(workouts.length > 0 || daily.finished) && <DailyWorkout workouts={workouts} finished={daily.finished}
+        prs={(data.prs || []).filter(pr => pr.date === daily.date)} onNavigate={onNavigate} />}
+      {completed && !workouts.length && !daily.finished && <p className="day-pending">Time, volume and muscle focus will appear when your workout syncs from Hevy.</p>}
       <div className="daily-readings">
         <Reading name="Steps" icon={Footprints} value={steps} goal={stepsGoal} format={n => nf(n)}
           open={() => onNavigate('trends', null, 'Activity')} />

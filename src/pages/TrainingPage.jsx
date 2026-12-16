@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   ArrowDownUp, Check, ChevronDown, ChevronRight, CircleCheck, Coffee, Dumbbell,
-  ListFilter, Pause, Play, Sparkles,
+  History, ListFilter, Pause, Sparkles,
 } from 'lucide-react';
 import { Card } from '../components/Card.jsx';
 import EmptyState from '../components/EmptyState.jsx';
@@ -60,11 +60,11 @@ function Exercise({ exercise, number, active, toggle }) {
   );
 }
 
-function Workout({ data, plan, daily, session, onChangePlan, library }) {
+function Workout({ data, plan, daily, session, onChangePlan, library, onNavigate }) {
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const { active, activeKey, finished, exercises, totalSets, checkedExercises, checkedSets } = session;
-  const status = daily.resting ? 'Rest day · Up next' : finished ? 'Workout complete'
+  const status = finished ? 'Next session' : daily.resting ? 'Rest day · Up next'
     : plan.suggested ? 'Suggested repeat' : plan.date ? 'Repeat workout' : 'Coach plan';
   const progress = totalSets ? checkedSets + ' of ' + totalSets + ' sets' : checkedExercises + ' of ' + exercises.length + ' exercises';
   const Icon = daily.resting ? Coffee : finished ? CircleCheck : Dumbbell;
@@ -77,7 +77,8 @@ function Workout({ data, plan, daily, session, onChangePlan, library }) {
   }
   function finish() {
     setConfirming(false);
-    toggle(session.key);
+    daily.finishWorkout(session, plan);
+    onNavigate('today');
   }
 
   return (
@@ -86,19 +87,13 @@ function Workout({ data, plan, daily, session, onChangePlan, library }) {
         <section className={'next-session' + (daily.resting ? ' rest-day' : '')}>
           <p aria-live="polite"><Icon size={16} />{active ? progress : status}</p>
           <h2>{plan.title || 'Your workout'}</h2>
-          <div className="session-actions">
-            {daily.resting ? <button onClick={daily.toggleRest}>Train today</button>
-              : finished ? <button onClick={finish}>Reopen workout</button>
-              : active ? <>
-                <button onClick={() => setConfirming(true)}><Check size={16} />Finish</button>
-                <button className="rest-toggle" onClick={() => toggle(activeKey)}><Pause size={15} />Pause</button>
-              </> : <>
-                {!!exercises.length && <button onClick={() => toggle(activeKey)}>
-                  <Play size={14} fill="currentColor" />{checkedSets ? 'Resume workout' : 'Start workout'}
-                </button>}
-                <button className="rest-toggle" onClick={daily.toggleRest}>Rest today</button>
-              </>}
-          </div>
+          {active && <div className="session-actions">
+            <button onClick={() => setConfirming(true)}><Check size={16} />Finish</button>
+            <button className="rest-toggle" onClick={() => {
+              toggle(activeKey);
+              onNavigate('today');
+            }}><Pause size={15} />Pause</button>
+          </div>}
         </section>
         {active && confirming && (
           <Card className="finish-prompt" role="group" aria-label="Finish workout">
@@ -148,7 +143,7 @@ function Workout({ data, plan, daily, session, onChangePlan, library }) {
   );
 }
 
-export default function TrainingPage({ data, plan, daily, onChangePlan }) {
+export default function TrainingPage({ data, plan, daily, onChangePlan, onNavigate }) {
   const [expanded, setExpanded] = useState(false);
   const routines = options(data);
   const session = workoutSession(data, plan, daily);
@@ -166,7 +161,10 @@ export default function TrainingPage({ data, plan, daily, onChangePlan }) {
     <div className="training-page">
       <header className="training-title">
         <h1>Training</h1>
-        {plan && routines.length > 1 && (
+        <button className="history-link" onClick={() => onNavigate('history', null, 'training')}>
+          <History size={17} />History
+        </button>
+        {!session.active && plan && routines.length > 1 && (
           <button aria-expanded={expanded} aria-controls="routines" onClick={() => setExpanded(!expanded)}>
             <ListFilter size={16} />My workouts<ChevronDown size={15} />
           </button>
@@ -174,7 +172,7 @@ export default function TrainingPage({ data, plan, daily, onChangePlan }) {
       </header>
       {plan ? (
         <Workout key={session.key + daily.date} data={data} plan={plan} daily={daily} session={session}
-          onChangePlan={onChangePlan} library={routines.length > 1 && library} />
+          onNavigate={onNavigate} onChangePlan={onChangePlan} library={!session.active && routines.length > 1 && library} />
       ) : library || (
         <Card className="wide-card">
           <EmptyState icon={Dumbbell} title="No workout planned" />

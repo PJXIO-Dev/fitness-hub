@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { dailyState, dailySummary, toggleTask } from './daily.js';
 import { mergeNutrition, nutritionEntries, nutritionWeek, offsetDay } from './nutrition.js';
 import { resolvePlan, revision } from './plan.js';
-import { workoutSession } from './session.js';
+import { workoutSession, sessionTimer, finishedSession } from './session.js';
 
 const today = { date: '2026-01-02' };
 const data = { today, coach: { nextWorkout: { title: 'Pull', exercises: [
@@ -91,4 +91,18 @@ test('Seven-day averages ignore missing readings, count recorded zeros and page 
   const previous = nutritionWeek(entries, today.date, offsetDay(week.dates[0], -1));
   assert.equal(previous.dates.at(-1), '2025-12-26');
   assert.equal(previous.calories, null);
+});
+
+test('Local finish retains only checked sets, excludes pauses and survives plan changes until midnight', () => {
+  const { activeKey, exercises } = workoutSession(data, plan, start);
+  const timing = sessionTimer(null, activeKey, true, 1000);
+  const pause = sessionTimer(timing, activeKey, false, 61000);
+  const day = { ...start, checks: [activeKey, exercises[0].steps[0].id],
+    timer: sessionTimer(pause, activeKey, true, 181000) };
+  const result = finishedSession(day, workoutSession(data, plan, day), plan, 241000);
+  assert.deepEqual(result.finished, { title: 'Pull', durationMin: 2, groups: { back: 1 }, sets: 1 });
+  const other = { id: 'other', exercises: ['Squat'] };
+  assert.equal(dailySummary(data, other, { ...result, resting: true }).completed, true);
+  assert.equal(workoutSession(data, other, result).finished, true);
+  assert.equal(workoutSession(data, other, dailyState(result, new Date(2026, 0, 3))).finished, false);
 });
