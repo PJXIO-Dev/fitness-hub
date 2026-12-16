@@ -1,4 +1,4 @@
-import { addMeals } from './foodBook.js';
+import { intake } from './foodBook.js';
 import { isNum, parseDay } from './fitness.js';
 import { localDay } from './insights.js';
 import { validDate } from './stages.js';
@@ -28,7 +28,7 @@ export function nutritionForDay(data, date) {
       macros[key] = meals.reduce((total, m) => total + m[key], 0);
     }
   }
-  return addMeals({ meals, macros }, data.localMeals?.[date]);
+  return intake({ meals, macros }, data.localMeals?.[date], data.hiddenMeals?.[date]);
 }
 
 // Older feeds sometimes retain a dated daily total only in the weekly review.
@@ -87,12 +87,16 @@ export function mergeNutrition(saved, incoming) {
   return result;
 }
 
+export function loggedDay(entry) {
+  return !!entry && (!entry.removed?.length || entry.meals.length > 0 || Object.values(entry.macros).some(n => n > 0));
+}
+
 export function nutritionWeek(entries, today, selected) {
   // Local calendar arithmetic keeps the strip stable across DST and year boundaries.
   const daysAgo = Math.round((parseDay(today) - parseDay(selected)) / 86400000);
   const end = offsetDay(today, -7 * Math.floor(Math.max(0, daysAgo) / 7));
   const dates = Array.from({ length: 7 }, (_, i) => offsetDay(end, i - 6));
-  const recorded = dates.map(date => entries[date]).filter(Boolean);
+  const recorded = dates.map(date => entries[date]).filter(loggedDay);
   const average = key => {
     const values = recorded.filter(day => !day.partial?.includes(key)).map(day => day.macros[key]).filter(isNum);
     return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;

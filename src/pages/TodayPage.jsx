@@ -3,6 +3,7 @@ import {
   ArrowRight, ChevronRight, CircleCheck, Coffee, Dumbbell, Flame, Footprints,
   Layers, MoonStar, Play, Sparkles, Timer, Utensils, Weight,
 } from 'lucide-react';
+import { TodayMeals } from '../components/MealActions.jsx';
 import Ring from '../components/Ring.jsx';
 import { fmtLongDay, isNum, nf, pct } from '../lib/fitness.js';
 import { dailySummary } from '../lib/daily.js';
@@ -88,7 +89,8 @@ function PanelLink({ icon: Icon, children, open }) {
   );
 }
 
-function DailyNutrition({ macros, partial, targets = {}, onNavigate }) {
+function DailyNutrition({ readings, book, date, targets = {}, onNavigate }) {
+  const { macros, partial } = readings;
   const { kcal } = macros;
   const remaining = isNum(targets.kcal) && isNum(kcal) ? targets.kcal - kcal : null;
   const calories = remaining == null ? kcal ?? targets.kcal : Math.abs(remaining);
@@ -130,6 +132,7 @@ function DailyNutrition({ macros, partial, targets = {}, onNavigate }) {
           </div>
         ) : !isNum(calories) && <p>No nutrition data yet today.</p>}
       </div>
+      <TodayMeals readings={readings} book={book} date={date} />
       {!!partial?.length && <p className="food-source">Some meals have incomplete nutrition data.</p>}
     </section>
   );
@@ -169,9 +172,9 @@ function CoachPreview({ focus, onNavigate }) {
   );
 }
 
-export default function TodayPage({ data, plan, daily, onNavigate, nights }) {
+export default function TodayPage({ data, plan, daily, onNavigate, nights, nutrition }) {
   const { readings, completed, focus } = dailySummary(data, plan, daily, nights);
-  const { steps, stepsGoal, sleep, macros, workouts } = readings;
+  const { steps, stepsGoal, sleep, workouts } = readings;
   return (
     <div className="overview">
       <header className="today-heading">
@@ -185,7 +188,7 @@ export default function TodayPage({ data, plan, daily, onNavigate, nights }) {
         <Reading name="Sleep" icon={MoonStar} value={sleep} goal={sleepGoal(data)} format={duration}
           open={() => onNavigate('sleep')} />
       </div>
-      <DailyNutrition macros={macros} partial={readings.partial} targets={data.targets} onNavigate={onNavigate} />
+      <DailyNutrition readings={readings} date={daily.date} book={nutrition?.book} targets={data.targets} onNavigate={onNavigate} />
       {(workouts.length > 0 || daily.finished) && <DailyWorkout workouts={workouts} finished={daily.finished}
         prs={(data.prs || []).filter(pr => pr.date === daily.date)} onNavigate={onNavigate} />}
       {completed && !workouts.length && !daily.finished && <p className="day-pending">Time, volume and muscle focus will appear when your workout syncs from Hevy.</p>}

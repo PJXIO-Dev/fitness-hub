@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { Apple, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Coffee, Flame, History, Salad, UtensilsCrossed } from 'lucide-react';
 import { Card, SectionTitle } from '../components/Card.jsx';
 import EmptyState from '../components/EmptyState.jsx';
+import { RemoveMeal, RemovedMeals } from '../components/MealActions.jsx';
 import FoodBook, { SaveFood } from '../components/FoodBook.jsx';
 import Ring from '../components/Ring.jsx';
 import { fmtDay, fmtUpdated, isNum, nf, parseDay, pct } from '../lib/fitness.js';
-import { nutritionEntries, nutritionWeek, offsetDay } from '../lib/nutrition.js';
+import { loggedDay, nutritionEntries, nutritionWeek, offsetDay } from '../lib/nutrition.js';
 import { validDate } from '../lib/stages.js';
 import './nutrition.css';
 
@@ -69,11 +70,11 @@ function DateBar({ selected, today, dates, entries, select }) {
         {dates.map(date => (
           <button key={date} aria-pressed={date === selected}
             aria-label={fmtDay(date, { weekday: 'long', month: 'long', day: 'numeric' }) +
-              (entries[date] ? ', logged' : ', no entry')}
+              (loggedDay(entries[date]) ? ', logged' : ', no entry')}
             onClick={() => select(date)}>
             {fmtDay(date, { weekday: 'short' })}
             <b>{parseDay(date).getDate()}</b>
-            <i className={entries[date] ? 'recorded' : ''} />
+            <i className={loggedDay(entries[date]) ? 'recorded' : ''} />
           </button>
         ))}
       </div>
@@ -151,7 +152,7 @@ function Intake({ entry, targets, current }) {
   );
 }
 
-function Meals({ meals, book }) {
+function Meals({ meals, book, date }) {
   if (!meals.length) return null;
   return (
     <section className="food-log">
@@ -162,11 +163,6 @@ function Meals({ meals, book }) {
           <div className="min-w-0">
             {meal.time && <div className="meal-time">{meal.time}{meal.local && ' · Manual'}</div>}
             <h3 className="meal-name font-display">{meal.name || 'Meal'}{meal.local && meal.count !== 1 && ' × ' + nf(meal.count, 2)}</h3>
-            {meal.local && <button className="food-remove" onClick={() => {
-              if (window.confirm('Remove this entry from the day? Saved foods will stay in your logbook.')) {
-                book.change({ date: meal.date, removeId: meal.id });
-              }
-            }}>Remove entry</button>}
             <div className="meal-macros">
               {MACROS.filter(m => isNum(meal[m.key])).map(m => (
                 <span className={'pill tone-' + m.tone} key={m.key}>{m.label[0]} {nf(meal[m.key], 1)}g</span>
@@ -174,7 +170,10 @@ function Meals({ meals, book }) {
             </div>
           </div>
           <div className="meal-actions">
-            <SaveFood food={meal} book={book} />
+            <div className="meal-tools">
+              <SaveFood food={meal} book={book} />
+              <RemoveMeal meal={meal} book={book} date={date} />
+            </div>
             {isNum(meal.kcal) && <div className="meal-kcal font-display">
               <b>{nf(meal.kcal)}</b><span>kcal</span>
             </div>}
@@ -213,7 +212,7 @@ export default function NutritionPage({ data, daily, nutrition }) {
   const today = daily.date;
   const selected = date && date < today ? date : today;
   const entries = nutrition?.entries ?? nutritionEntries(data);
-  const dates = Object.keys(entries).filter(d => d <= today).sort().reverse();
+  const dates = Object.keys(entries).filter(d => d <= today && loggedDay(entries[d])).sort().reverse();
   const entry = entries[selected];
   const targets = Object.keys(entry?.targets || {}).length ? entry.targets : data.targets;
   const week = nutritionWeek(entries, today, selected);
@@ -241,7 +240,8 @@ export default function NutritionPage({ data, daily, nutrition }) {
       <div className="food-column">
         {entry ? <>
           {Object.keys(entry.macros).length > 0 && <Intake entry={entry} targets={targets} current={selected === today} />}
-          <Meals meals={entry.meals} book={nutrition?.book} />
+          <Meals meals={entry.meals} book={nutrition?.book} date={selected} />
+          <RemovedMeals removed={entry.removed} book={nutrition?.book} date={selected} />
         </> : (
           <Card>
             <EmptyState icon={UtensilsCrossed} title="No nutrition records" />

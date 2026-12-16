@@ -92,8 +92,8 @@ export default function App() {
   // Keep local meals separate so a feed refresh cannot re-archive and double-count them.
   const archive = useNutritionHistory(synced);
   const book = useFoodBook(synced);
-  const nutrition = archive && { ...archive, book, entries: withBook(archive.entries, book.days) };
-  const data = synced && { ...synced, localMeals: book.days };
+  const nutrition = archive && { ...archive, book, entries: withBook(archive.entries, book.days, book.hidden) };
+  const data = synced && { ...synced, localMeals: book.days, hiddenMeals: book.hidden };
 
   useEffect(() => {
     function receiveSleep() {
