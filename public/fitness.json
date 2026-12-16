@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T09:44:00+03:00",
+  "lastUpdated": "2026-12-16T09:53:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -42,6 +42,127 @@
     "fatG": 11.6
   },
   "workouts": [
+    {
+      "id": "c7642609-9f3f-4af1-8504-787159017f69",
+      "date": "2026-12-16",
+      "title": "Chest - Biceps & Shrug M2",
+      "durationMin": 78,
+      "exercises": [
+        {
+          "name": "Incline Bench Press (Dumbbell)",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 30
+            },
+            {
+              "reps": 6,
+              "weightKg": 50
+            },
+            {
+              "reps": 5,
+              "weightKg": 50
+            },
+            {
+              "reps": 4,
+              "weightKg": 50
+            }
+          ]
+        },
+        {
+          "name": "Decline Bench Press (Machine)",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 70
+            },
+            {
+              "reps": 6,
+              "weightKg": 70
+            }
+          ]
+        },
+        {
+          "name": "Chest Press (Machine)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 35
+            }
+          ]
+        },
+        {
+          "name": "Chest Fly (Machine)",
+          "sets": [
+            {
+              "reps": 11,
+              "weightKg": 55
+            },
+            {
+              "reps": 6,
+              "weightKg": 60
+            },
+            {
+              "reps": 7,
+              "weightKg": 65
+            }
+          ]
+        },
+        {
+          "name": "Low Cable Fly Crossovers",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 12.5
+            },
+            {
+              "reps": 12,
+              "weightKg": 12.5
+            }
+          ]
+        },
+        {
+          "name": "Preacher Curl (Machine)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 32
+            },
+            {
+              "reps": 10,
+              "weightKg": 32
+            }
+          ]
+        },
+        {
+          "name": "Preacher Curl (Dumbbell)",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 10
+            },
+            {
+              "reps": 8,
+              "weightKg": 10
+            }
+          ]
+        },
+        {
+          "name": "Shrug (Barbell)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 50
+            },
+            {
+              "reps": 7,
+              "weightKg": 50
+            }
+          ]
+        }
+      ],
+      "volumeKg": 5684
+    },
     {
       "id": "026337e6-baa4-4fb2-a55e-a65d9f06dc6b",
       "date": "2026-12-15",
@@ -778,118 +899,6 @@
         }
       ],
       "volumeKg": 5243
-    },
-    {
-      "id": "6a3e4805-6282-4dca-ade5-8e5096e97f24",
-      "date": "2026-12-02",
-      "title": "Back & Hamstring M2",
-      "durationMin": 88,
-      "exercises": [
-        {
-          "name": "Lat Pulldown (Cable)",
-          "sets": [
-            {
-              "reps": 8,
-              "weightKg": 39
-            },
-            {
-              "reps": 9,
-              "weightKg": 61
-            },
-            {
-              "reps": 8,
-              "weightKg": 61
-            },
-            {
-              "reps": 10,
-              "weightKg": 52
-            }
-          ]
-        },
-        {
-          "name": "Bent Over Row (Barbell)",
-          "sets": [
-            {
-              "reps": 9,
-              "weightKg": 40
-            },
-            {
-              "reps": 7,
-              "weightKg": 40
-            },
-            {
-              "reps": 11,
-              "weightKg": 35
-            }
-          ]
-        },
-        {
-          "name": "Seated Cable Row - Bar Grip",
-          "sets": [
-            {
-              "reps": 11,
-              "weightKg": 55
-            },
-            {
-              "reps": 8,
-              "weightKg": 55
-            }
-          ]
-        },
-        {
-          "name": "Back pulldown close grip (Cable)",
-          "sets": [
-            {
-              "reps": 9,
-              "weightKg": 45
-            }
-          ]
-        },
-        {
-          "name": "Seated Cable Row - V Grip (Cable)",
-          "sets": [
-            {
-              "reps": 10,
-              "weightKg": 65
-            },
-            {
-              "reps": 8,
-              "weightKg": 65
-            }
-          ]
-        },
-        {
-          "name": "Straight Arm Lat Pulldown (Cable)",
-          "sets": [
-            {
-              "reps": 11,
-              "weightKg": 25
-            },
-            {
-              "reps": 7,
-              "weightKg": 25
-            }
-          ]
-        },
-        {
-          "name": "Lying Leg Curl (Machine)",
-          "sets": [
-            {
-              "reps": 10,
-              "weightKg": 20
-            },
-            {
-              "reps": 10,
-              "weightKg": 50
-            },
-            {
-              "reps": 10,
-              "weightKg": 50
-            }
-          ]
-        }
-      ],
-      "volumeKg": 6652
     }
   ],
   "prs": [
@@ -1544,28 +1553,27 @@
       },
       {
         "week": "2026-12-14",
-        "volumeKg": 5436
+        "volumeKg": 11120
       }
     ]
   },
   "coach": {
-    "todayNote": "Last session: Back & Hamstring M2 on 2026-12-15, 57 min, 5,436 kg volume. You're on a 18-week streak of 3+ sessions. Lean bulk targets: 2,800 kcal and 140 g protein today. In training, the priority is progressing bench and rows.",
-    "weeklyReview": "Body composition: you're starting a lean bulk at about 68.5 kg after a big cut, from 81.9 kg at 28% body fat in Dec 2025 down to 66.7 kg at 15.9% in Oct 2026, while muscle mass held at about 31.5-31.7 kg. Targets are set: 2,800 kcal, 140 g protein, 390 g carbs, 75 g fat, aiming to gain 0.25-0.35 kg per week. Training consistency is strong: at least 3 sessions in each of the last 18 completed weeks, and you've trained every week for 26 weeks (31 workouts in the last 8 weeks, 3.88 per week; 15 in the last 4, 3.8 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 12 (2026-12-12). Key training focus now is bench and row progression: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Give both a clear progression plan, adding reps or small load increases week to week.",
+    "todayNote": "Last session: Chest - Biceps & Shrug M2 on 2026-12-16, 78 min, 5,684 kg volume. You're on a 18-week streak of 3+ sessions. Lean bulk targets: 2,800 kcal and 140 g protein today. In training, the priority is progressing bench and rows.",
+    "weeklyReview": "Body composition: you're starting a lean bulk at about 68.5 kg after a big cut, from 81.9 kg at 28% body fat in Dec 2025 down to 66.7 kg at 15.9% in Oct 2026, while muscle mass held at about 31.5-31.7 kg. Targets are set: 2,800 kcal, 140 g protein, 390 g carbs, 75 g fat, aiming to gain 0.25-0.35 kg per week. Training consistency is strong: at least 3 sessions in each of the last 18 completed weeks, and you've trained every week for 26 weeks (32 workouts in the last 8 weeks, 4.00 per week; 16 in the last 4, 4.0 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 12 (2026-12-12). Key training focus now is bench and row progression: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Give both a clear progression plan, adding reps or small load increases week to week.",
     "nextWorkout": {
-      "title": "Chest - Biceps & Shrug M2",
+      "title": "Shoulders - Tri & ABS M2",
       "exercises": [
-        "Incline Bench Press (Dumbbell): 3 working sets of 4-10 reps at 50 kg",
-        "Decline Bench Press (Machine): 2 working sets of 6-9 reps at 70 kg",
-        "Chest Press (Machine): 3 working sets of 10-12 reps at 45 kg",
-        "Chest Fly (Machine): 3 working sets of 10-12 reps at 55 kg",
-        "Cable Fly Crossovers: 3 working sets of 12-13 reps at 22.6 kg",
-        "Low Cable Fly Crossovers: 3 working sets of 4-8 reps at 17 kg",
-        "Bicep Curl (Barbell): 3 working sets of 6-10 reps at 30 kg",
-        "Preacher Curl (Machine): 3 working sets of 4-8 reps at 32 kg",
-        "Preacher Curl (Dumbbell): 3 working sets of 12 reps at 10 kg",
-        "Bicep Curl (Dumbbell): 3 working sets of 5-6 reps at 30 kg",
-        "Shrug (Barbell): 2 working sets of 7-12 reps at 70 kg",
-        "Upright Row (Barbell): 3 working sets of 8-10 reps at 25 kg"
+        "Single Arm Lateral Raise (Cable): 2 working sets of 8-10 reps at 5.5 kg",
+        "Lateral Raise (Dumbbell): 3 working sets of 8-12 reps at 16 kg",
+        "Upright Row (Barbell): 3 working sets of 8-10 reps at 25 kg",
+        "Overhead Press (Barbell): 3 working sets of 11-12 reps at 30 kg",
+        "Rear Delt Reverse Fly (Cable): 3 working sets of 8-12 reps at 9 kg",
+        "Chest Dip (Assisted): 3 working sets of 8-12 reps at 13.6 kg",
+        "Triceps Kickback (Cable): 3 working sets of 11-12 reps at 4.5 kg",
+        "Triceps Pushdown: 3 working sets of 9-12 reps at 28 kg",
+        "Lying Leg Raise: 3 working sets of 12 reps",
+        "Crunch: 3 working sets of 12 reps",
+        "Toe Touch: 3 working sets of 12 reps"
       ]
     },
     "flags": [
