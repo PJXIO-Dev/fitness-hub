@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T17:25:00+03:00",
+  "lastUpdated": "2026-12-16T18:59:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -60,13 +60,22 @@
       "proteinG": 52,
       "carbsG": 64,
       "fatG": 7
+    },
+    {
+      "id": "2026-12-16-4",
+      "time": "18:59",
+      "name": "1.5 chicken legs and 3 spoons of rice (estimate)",
+      "kcal": 314.5,
+      "proteinG": 36.8,
+      "carbsG": 8.4,
+      "fatG": 13.6
     }
   ],
   "macrosToday": {
-    "kcal": 1836,
-    "proteinG": 125.4,
-    "carbsG": 245.2,
-    "fatG": 38.6
+    "kcal": 2150.5,
+    "proteinG": 162.2,
+    "carbsG": 253.6,
+    "fatG": 52.2
   },
   "workouts": [
     {
