@@ -9,6 +9,8 @@ test('session card photo follows the workout name', () => {
   assert.equal(sessionPhoto('Back & Hamstring M2'), 'back');
   assert.equal(sessionPhoto('Leg day'), 'legs');
   assert.equal(sessionPhoto('Quads - Calvs & ABS M2'), 'legs');
-  assert.equal(sessionPhoto('Shoulders - Tri & ABS M2'), 'back');
+  assert.equal(sessionPhoto('Shoulders - Tri & ABS M2'), 'shoulders');
+  assert.equal(sessionPhoto('Delt & Traps'), 'shoulders');
+  assert.equal(sessionPhoto('Full body'), 'back');
   assert.equal(sessionPhoto(undefined), 'back');
 });

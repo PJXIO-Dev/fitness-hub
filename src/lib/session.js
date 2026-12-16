@@ -37,6 +37,7 @@ export function sessionPhoto(title = '') {
   if (/push|chest/.test(name)) return 'chest';
   if (/pull|back/.test(name)) return 'back';
   if (/leg|quad|calv|glute|hamstring/.test(name)) return 'legs';
+  if (/shoulder|delt/.test(name)) return 'shoulders';
   return 'back';
 }
 

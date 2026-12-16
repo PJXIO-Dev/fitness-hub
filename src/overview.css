@@ -56,6 +56,7 @@
 .next-session.photo-back { --session-photo: url('./training.webp'); }
 .next-session.photo-chest { --session-photo: url('./session-chest.webp'); }
 .next-session.photo-legs { --session-photo: url('./session-legs.webp'); }
+.next-session.photo-shoulders { --session-photo: url('./session-shoulders.webp'); }
 .next-session.rest-day::before {
   inset: 0;
   background:
