@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T10:55:00+03:00",
+  "lastUpdated": "2026-12-16T14:10:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -51,13 +51,22 @@
       "proteinG": 0,
       "carbsG": 75,
       "fatG": 0
+    },
+    {
+      "id": "2026-12-16-3",
+      "time": "14:10",
+      "name": "Salus Chicken 65 with Rice",
+      "kcal": 541,
+      "proteinG": 52,
+      "carbsG": 64,
+      "fatG": 7
     }
   ],
   "macrosToday": {
-    "kcal": 1295,
-    "proteinG": 73.4,
-    "carbsG": 181.2,
-    "fatG": 31.6
+    "kcal": 1836,
+    "proteinG": 125.4,
+    "carbsG": 245.2,
+    "fatG": 38.6
   },
   "workouts": [
     {
