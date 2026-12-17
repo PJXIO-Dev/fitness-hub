@@ -18,10 +18,30 @@ export function SaveFood({ food, book }) {
   const item = food.portion || food;
   const saved = book.saved.some(other => foodKey(other) === foodKey(item));
   const label = saved ? 'Remove from saved foods' : 'Save to logbook';
+  function toggle() {
+    if (saved && !window.confirm('Remove “' + (item.name || 'food') + '” from your logbook?')) return;
+    book.change({ food: item, save: !saved, forget: saved });
+  }
   return (
     <button type="button" className="food-save" aria-label={label + ' · ' + food.name}
-      title={label} aria-pressed={saved} onClick={() => book.change({ food: item, save: !saved, forget: saved })}>
+      title={label} aria-pressed={saved} onClick={toggle}>
       <Bookmark size={18} fill={saved ? 'currentColor' : 'none'} />
+    </button>
+  );
+}
+
+function RemoveFood({ food, book }) {
+  if (!book || !canSave(food)) return null;
+  const item = food.portion || food;
+  function remove() {
+    if (window.confirm('Remove “' + (item.name || 'food') + '” from your logbook?')) {
+      book.change({ food: item, forget: true });
+    }
+  }
+  return (
+    <button type="button" className="food-forget" aria-label={'Remove ' + (item.name || 'food') + ' from logbook'}
+      title="Remove from logbook" onClick={remove}>
+      <X size={19} aria-hidden="true" />
     </button>
   );
 }
@@ -141,7 +161,7 @@ const FoodBook = forwardRef(function FoodBook({ book, entries, date, notify }, r
               <button onClick={() => setItem(food)}>
                 <strong>{food.name}</strong><small>{details(food)}</small>
               </button>
-              <SaveFood food={food} book={book} />
+              {tab === 'Saved' ? <RemoveFood food={food} book={book} /> : <SaveFood food={food} book={book} />}
             </div>)}
             {!list.length && <p>{query ? 'No matching foods.' : tab === 'Saved'
               ? 'Tap the bookmark on a meal to save it here.' : 'Add a food to start your logbook.'}</p>}

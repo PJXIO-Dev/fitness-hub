@@ -1,6 +1,154 @@
 {
-  "updated": null,
-  "saved": [],
+  "updated": "2026-12-17T16:02:04.264Z",
+  "saved": [
+    {
+      "name": "Al Safi Fresh Full Fat Milk 180 ml",
+      "kcal": 112,
+      "proteinG": 5.4,
+      "carbsG": 8.3,
+      "fatG": 6.3
+    },
+    {
+      "name": "EFX Karbolyn Fuel, 1 scoop",
+      "kcal": 200,
+      "proteinG": 0,
+      "carbsG": 50,
+      "fatG": 0
+    },
+    {
+      "name": "Salus Chicken Katsu with Rice",
+      "kcal": 592,
+      "proteinG": 55,
+      "carbsG": 79,
+      "fatG": 8
+    },
+    {
+      "name": "Salus Fish Sayadiyah with Tahini Sauce",
+      "kcal": 568,
+      "proteinG": 45,
+      "carbsG": 41,
+      "fatG": 25
+    },
+    {
+      "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+      "kcal": 88,
+      "proteinG": 5,
+      "carbsG": 8,
+      "fatG": 4
+    },
+    {
+      "name": "Cooked chicken, 2 pieces with skin (estimate)",
+      "kcal": 447,
+      "proteinG": 59.3,
+      "carbsG": 0,
+      "fatG": 21.7
+    },
+    {
+      "name": "Salus Molokhiya with Chicken & Rice",
+      "kcal": 581,
+      "proteinG": 52,
+      "carbsG": 62,
+      "fatG": 13
+    },
+    {
+      "name": "Cheese manoushe with sauce, 1",
+      "kcal": 410,
+      "proteinG": 13.5,
+      "carbsG": 40,
+      "fatG": 21
+    },
+    {
+      "name": "Banana, 1 medium",
+      "kcal": 105,
+      "proteinG": 1.3,
+      "carbsG": 26.9,
+      "fatG": 0.4
+    },
+    {
+      "name": "Salus Fettuccini Alfredo with Chicken",
+      "kcal": 636,
+      "proteinG": 59,
+      "carbsG": 66,
+      "fatG": 15
+    },
+    {
+      "name": "Arabic brown bread, 1 loaf",
+      "kcal": 190,
+      "proteinG": 7,
+      "carbsG": 38,
+      "fatG": 1.5
+    },
+    {
+      "name": "Homemade lean meat, decent portion (~200 g cooked)",
+      "kcal": 400,
+      "proteinG": 50,
+      "carbsG": 6,
+      "fatG": 20
+    },
+    {
+      "name": "Salus Chicken Scallop with Pasta & Cream Sauce",
+      "kcal": 797,
+      "proteinG": 65,
+      "carbsG": 73,
+      "fatG": 26
+    },
+    {
+      "name": "Dates, 4 pieces (estimate)",
+      "kcal": 93.3,
+      "proteinG": 0.8,
+      "carbsG": 24,
+      "fatG": 0.1
+    },
+    {
+      "name": "1.5 chicken legs and 3 spoons of rice (estimate)",
+      "kcal": 314.5,
+      "proteinG": 36.8,
+      "carbsG": 8.4,
+      "fatG": 13.6
+    },
+    {
+      "name": "Nada Protein Coffee Milk 320 ml",
+      "kcal": 250,
+      "proteinG": 30.4,
+      "carbsG": 32,
+      "fatG": 0.2
+    },
+    {
+      "name": "EFX Karbolyn Fuel, 1.5 scoops",
+      "kcal": 300,
+      "proteinG": 0,
+      "carbsG": 75,
+      "fatG": 0
+    },
+    {
+      "name": "Salus Chicken 65 with Rice",
+      "kcal": 541,
+      "proteinG": 52,
+      "carbsG": 64,
+      "fatG": 7
+    },
+    {
+      "name": "Salus Chicken Fingers with Honey Mustard Sauce",
+      "kcal": 575,
+      "proteinG": 55,
+      "carbsG": 45,
+      "fatG": 20
+    },
+    {
+      "name": "Shakshuka sandwich (estimate)",
+      "kcal": 420,
+      "proteinG": 18.4,
+      "carbsG": 61.2,
+      "fatG": 11.6
+    },
+    {
+      "name": "Arabic brown bread, half a loaf (estimate)",
+      "kcal": 95,
+      "proteinG": 3.5,
+      "carbsG": 19,
+      "fatG": 0.8
+    }
+  ],
   "days": {},
   "hidden": {}
 }
