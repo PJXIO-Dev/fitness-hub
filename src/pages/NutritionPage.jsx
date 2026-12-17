@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Apple, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Coffee, Flame, History, Salad, UtensilsCrossed } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Apple, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Coffee, Flame, History, Plus, Salad, UtensilsCrossed } from 'lucide-react';
 import { Card, SectionTitle } from '../components/Card.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import { RemoveMeal, RemovedMeals } from '../components/MealActions.jsx';
@@ -152,11 +152,18 @@ function Intake({ entry, targets, current }) {
   );
 }
 
-function Meals({ meals, book, date }) {
+function Meals({ meals, book, date, onAdd }) {
   if (!meals.length) return null;
   return (
     <section className="food-log">
-      <SectionTitle icon={UtensilsCrossed} tone="fuel" aside={meals.length}>Meals</SectionTitle>
+      <SectionTitle icon={UtensilsCrossed} tone="fuel" aside={
+        <span className="meal-count">
+          <span>{meals.length}</span>
+          {onAdd && <button type="button" className="meal-add" aria-label="Log meal" title="Log meal" onClick={onAdd}>
+            <Plus size={19} strokeWidth={2.6} aria-hidden="true" />
+          </button>}
+        </span>
+      }>Meals</SectionTitle>
       {meals.map((meal, index) => (
         <Card key={meal.id || index} className="meal-card">
           <MealThumb meal={meal} />
@@ -204,6 +211,7 @@ export default function NutritionPage({ data, daily, nutrition }) {
   const [date, setDate] = useState(null);
   const [message, setMessage] = useState('');
   const [notice, notify] = useState('');
+  const bookDialog = useRef(null);
   React.useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => notify(''), 3000);
@@ -231,7 +239,7 @@ export default function NutritionPage({ data, daily, nutrition }) {
         <h1>Nutrition</h1>
         <div className="food-tools">
           {selected !== today && <button onClick={() => select(today)}>Today</button>}
-          {nutrition?.book && <FoodBook key={selected} book={nutrition.book} entries={entries} date={selected} notify={notify} />}
+          {nutrition?.book && <FoodBook key={selected} ref={bookDialog} book={nutrition.book} entries={entries} date={selected} notify={notify} />}
         </div>
       </header>
       {notice && <p className="food-toast" role="status">{notice}</p>}
@@ -240,7 +248,8 @@ export default function NutritionPage({ data, daily, nutrition }) {
       <div className="food-column">
         {entry ? <>
           {Object.keys(entry.macros).length > 0 && <Intake entry={entry} targets={targets} current={selected === today} />}
-          <Meals meals={entry.meals} book={nutrition?.book} date={selected} />
+          <Meals meals={entry.meals} book={nutrition?.book} date={selected}
+            onAdd={nutrition?.book ? () => bookDialog.current?.open() : undefined} />
           <RemovedMeals removed={entry.removed} book={nutrition?.book} date={selected} />
         </> : (
           <Card>

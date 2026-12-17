@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import { ArrowLeft, BookOpen, Bookmark, Plus, Search, X } from 'lucide-react';
 import { fmtDay, isNum, nf } from '../lib/fitness.js';
 import { canSave, foodKey, recentFoods, serving } from '../lib/foodBook.js';
@@ -81,7 +81,7 @@ function FoodEntry({ item, date, book, close }) {
   );
 }
 
-export default function FoodBook({ book, entries, date, notify }) {
+const FoodBook = forwardRef(function FoodBook({ book, entries, date, notify }, ref) {
   const dialog = useRef(null);
   const [item, setItem] = useState(null);
   const [tab, setTab] = useState('Saved');
@@ -90,8 +90,9 @@ export default function FoodBook({ book, entries, date, notify }) {
     setTab(book.saved.length ? 'Saved' : 'Recent');
     setQuery('');
     setItem(null);
-    dialog.current.showModal();
+    if (dialog.current && !dialog.current.open) dialog.current.showModal();
   }
+  useImperativeHandle(ref, () => ({ open }));
   function close(message) {
     dialog.current.close();
     if (message) notify(message);
@@ -99,7 +100,7 @@ export default function FoodBook({ book, entries, date, notify }) {
   const list = (tab === 'Saved' ? book.saved : recentFoods(entries))
     .filter(food => food.name.toLowerCase().includes(query.toLowerCase().trim()));
   return <>
-    <button className="food-launch" onClick={open}><BookOpen size={17} />Logbook</button>
+    <button type="button" className="food-launch" onClick={open}><BookOpen size={17} />Logbook</button>
     <dialog className="food-book" ref={dialog} aria-labelledby="book-title"
       onClick={e => { if (e.target === dialog.current) close(); }}>
       <div className="food-sheet">
@@ -133,4 +134,5 @@ export default function FoodBook({ book, entries, date, notify }) {
       </div>
     </dialog>
   </>;
-}
+});
+export default FoodBook;

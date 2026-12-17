@@ -78,6 +78,10 @@ test('the published feed can render every dashboard tab', async t => {
       assert.match(html, /Previous day/);
       assert.match(html, /Logged days \(1\)/);
       assert.doesNotMatch(html, /Calories by macro/);
+      const withBook = renderToStaticMarkup(React.createElement(Nutrition, {
+        data: sample, daily, nutrition: { book: { saved: [], days: {}, change() {} } },
+      }));
+      assert.match(withBook, /aria-label="Log meal"/);
     });
     await t.test('Today keeps only current readings and the session', async () => {
       const { default: Today } = await server.ssrLoadModule('/src/pages/TodayPage.jsx');
