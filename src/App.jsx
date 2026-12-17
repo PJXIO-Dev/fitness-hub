@@ -19,6 +19,7 @@ import CoachPage from './pages/CoachPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import { fmtUpdated, loadFitness } from './lib/fitness.js';
 import { startAutoRefresh } from './lib/refresh.js';
+import { checkForUpdate, reloadWithCacheBuster } from './lib/versionCheck.js';
 import { readChoice, saveChoice, resolvePlan } from './lib/plan.js';
 
 const SleepPage = lazy(() => import('./pages/SleepPage.jsx'));
@@ -89,6 +90,7 @@ export default function App() {
   const [choice, setChoice] = useState(readChoice);
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
   const [reloadKey, setReloadKey] = useState(0);
+  const [updateReady, setUpdateReady] = useState(false);
   const daily = useDailyPlan();
   const { nights: published, failed: sleepFailed } = usePublishedSleep(reloadKey, daily.date);
   const { days: health, failed: healthFailed } = usePublishedHealth(reloadKey, daily.date);
@@ -182,6 +184,18 @@ export default function App() {
   // The feed changes only when a commit lands, so re-read it on a timer while the tab is open.
   useEffect(() => startAutoRefresh(() => setReloadKey((k) => k + 1)), []);
 
+  // A deploy replaces the hashed bundle behind a cached index.html. Check the
+  // published HTML on load, tab return, Refresh and the 5-minute poll, and offer
+  // a cache-busting reload when it names different entry assets.
+  useEffect(() => {
+    if (updateReady) return undefined;
+    const controller = new AbortController();
+    checkForUpdate({ base: import.meta.env.BASE_URL, signal: controller.signal }).then((stale) => {
+      if (stale) setUpdateReady(true);
+    });
+    return () => controller.abort();
+  }, [reloadKey, updateReady]);
+
   const nights = data && stageNights(data, savedStages, publishedNights);
   const Page = PAGES[tab];
   const plan = data && resolvePlan(data, choice, daily.date);
@@ -241,6 +255,12 @@ export default function App() {
         </div>
       </header>
       <main className="workspace">
+        {updateReady && (
+          <p className="update-banner" role="status">
+            A new version of Fitness Hub is ready.{' '}
+            <button type="button" onClick={() => reloadWithCacheBuster()}>Reload</button>
+          </p>
+        )}
         {tab === 'sleep' && sleepNotice && <p role="status" className="mb-3 text-sm text-muted">{sleepNotice}</p>}
         {status === 'loading' && !data && <LoadingState />}
         {status === 'error' && !data && <ErrorState onRetry={() => setReloadKey((k) => k + 1)} />}
