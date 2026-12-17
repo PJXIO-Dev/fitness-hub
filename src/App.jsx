@@ -258,7 +258,7 @@ export default function App() {
         {updateReady && (
           <p className="update-banner" role="status">
             A new version of Fitness Hub is ready.{' '}
-            <button type="button" onClick={() => reloadWithCacheBuster()}>Reload</button>
+            <button type="button" title="Reload with the latest version" onClick={() => reloadWithCacheBuster()}>Reload</button>
           </p>
         )}
         {tab === 'sleep' && sleepNotice && <p role="status" className="mb-3 text-sm text-muted">{sleepNotice}</p>}
