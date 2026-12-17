@@ -45,7 +45,9 @@ test('the published feed can render every dashboard tab', async t => {
       assert.doesNotMatch(training, /Start workout|Reopen workout/);
       assert.match(training, /Rest today/);
       const finishedTraining = await render('Training', { ...daily, finished: { sets: 1, groups: {}, title: 'Done' } });
-      assert.doesNotMatch(finishedTraining, /Rest today|Undo rest|Rest day/);
+      assert.match(finishedTraining, /Rest today/);
+      assert.doesNotMatch(finishedTraining, /Undo rest|Pause/);
+      assert.match(await render('Training', { ...daily, resting: true, finished: { sets: 1, groups: {}, title: 'Done' } }), /Undo rest/);
       assert.match(await render('Today'), /Start workout/);
       assert.match(training, /3 sets · 5–9 reps/);
       assert.doesNotMatch(training, /Volume lifted|Time under the bar|Recent workouts|Weekly volume|Personal records/);
