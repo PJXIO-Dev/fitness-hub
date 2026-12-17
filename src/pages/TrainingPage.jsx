@@ -87,15 +87,15 @@ function Workout({ data, plan, daily, session, onChangePlan, library, onNavigate
         <section className={'next-session' + (daily.resting ? ' rest-day' : '') + (finished ? ' is-next' : '') + ' photo-' + sessionPhoto(plan.title)}>
           <p aria-live="polite"><Icon size={16} />{active ? progress : status}</p>
           <h2>{plan.title || 'Your workout'}</h2>
-          <div className="session-actions">
-            {active ? <>
-              <button onClick={() => setConfirming(true)}><Check size={16} />Finish</button>
-              <button className="rest-toggle" onClick={() => {
-                toggle(activeKey);
-                onNavigate('today');
-              }}><Pause size={15} />Pause</button>
-            </> : <button className="rest-toggle" onClick={daily.toggleRest}>{daily.resting ? 'Undo rest' : 'Rest today'}</button>}
-          </div>
+          {active ? <div className="session-actions">
+            <button onClick={() => setConfirming(true)}><Check size={16} />Finish</button>
+            <button className="rest-toggle" onClick={() => {
+              toggle(activeKey);
+              onNavigate('today');
+            }}><Pause size={15} />Pause</button>
+          </div> : !finished && <div className="session-actions">
+            <button className="rest-toggle" onClick={daily.toggleRest}>{daily.resting ? 'Undo rest' : 'Rest today'}</button>
+          </div>}
         </section>
         {active && confirming && (
           <Card className="finish-prompt" role="group" aria-label="Finish workout">
