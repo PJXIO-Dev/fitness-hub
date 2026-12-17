@@ -7,6 +7,8 @@ import { withBook } from './lib/foodBook.js';
 import useNutritionHistory from './lib/useNutritionHistory.js';
 import usePublishedSleep from './lib/usePublishedSleep.js';
 import { withPublishedSleep } from './lib/sleep.js';
+import usePublishedHealth from './lib/usePublishedHealth.js';
+import { healthNights, withPublishedHealth } from './lib/health.js';
 import { mergeShortcutSleep, parseShortcutSleep } from './lib/shortcutSleep.js';
 import BottomDock from './components/BottomDock.jsx';
 import { Card } from './components/Card.jsx';
@@ -16,6 +18,7 @@ import NutritionPage from './pages/NutritionPage.jsx';
 import CoachPage from './pages/CoachPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import { fmtUpdated, loadFitness } from './lib/fitness.js';
+import { startAutoRefresh } from './lib/refresh.js';
 import { readChoice, saveChoice, resolvePlan } from './lib/plan.js';
 
 const SleepPage = lazy(() => import('./pages/SleepPage.jsx'));
@@ -88,7 +91,12 @@ export default function App() {
   const [reloadKey, setReloadKey] = useState(0);
   const daily = useDailyPlan();
   const { nights: published, failed: sleepFailed } = usePublishedSleep(reloadKey, daily.date);
-  const synced = React.useMemo(() => withPublishedSleep(feed, published, savedStages), [feed, published, savedStages]);
+  const { days: health, failed: healthFailed } = usePublishedHealth(reloadKey, daily.date);
+  const publishedNights = React.useMemo(() => ({ ...published, ...healthNights(health) }), [published, health]);
+  const synced = React.useMemo(
+    () => withPublishedHealth(withPublishedSleep(feed, published, savedStages), health),
+    [feed, published, savedStages, health],
+  );
   // Keep local meals separate so a feed refresh cannot re-archive and double-count them.
   const archive = useNutritionHistory(synced);
   const book = useFoodBook(synced);
@@ -171,7 +179,10 @@ export default function App() {
     };
   }, []);
 
-  const nights = data && stageNights(data, savedStages, published);
+  // The feed changes only when a commit lands, so re-read it on a timer while the tab is open.
+  useEffect(() => startAutoRefresh(() => setReloadKey((k) => k + 1)), []);
+
+  const nights = data && stageNights(data, savedStages, publishedNights);
   const Page = PAGES[tab];
   const plan = data && resolvePlan(data, choice, daily.date);
   const profileChild = tab === 'coach' || tab === 'trends' || tab === 'history';
@@ -242,6 +253,12 @@ export default function App() {
         {sleepFailed && status === 'ready' && (tab === 'sleep' || tab === 'today') && (
           <p className="refresh-error" role="alert">
             Sleep data couldn’t refresh. Readings may be incomplete.{' '}
+            <button onClick={() => setReloadKey(k => k + 1)}>Retry</button>
+          </p>
+        )}
+        {healthFailed && status === 'ready' && (tab === 'sleep' || tab === 'today') && (
+          <p className="refresh-error" role="alert">
+            Steps and sleep couldn’t refresh. Readings may be incomplete.{' '}
             <button onClick={() => setReloadKey(k => k + 1)}>Retry</button>
           </p>
         )}
