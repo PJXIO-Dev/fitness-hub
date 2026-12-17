@@ -290,6 +290,35 @@ body:has(.food-book[open]) { overflow: hidden; }
 .food-option strong, .food-chosen h3 { display: block; overflow-wrap: anywhere; margin-bottom: 3px; }
 .food-chosen h3 { font-size: 17px; font-weight: 700; }
 .food-sheet > small { text-align: center; }
+.food-sync { display: grid; gap: 6px; justify-items: center; }
+.food-sync > small { text-align: center; }
+.food-sync-toggle { min-height: 34px; color: var(--accent); font-size: 12px; font-weight: 750; }
+.food-sync-panel {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: start;
+}
+.food-sync-panel label { font-size: 13px; font-weight: 700; }
+.food-sync-panel input {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-top: 5px;
+  padding: 11px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 13px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 550;
+}
+.food-sync-panel p[role=alert] { color: var(--heart); font-size: 12px; font-weight: 650; }
+.food-sync-actions { display: flex; gap: 8px; }
+.food-sync-actions .food-secondary { flex: 1; }
 .food-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .food-entry label { font-size: 13px; font-weight: 700; }
 .food-entry input:not([type=checkbox]) { display: block; margin-top: 5px; height: 48px; }

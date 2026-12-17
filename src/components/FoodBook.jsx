@@ -1,7 +1,8 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import { ArrowLeft, BookOpen, Bookmark, Plus, Search, X } from 'lucide-react';
-import { fmtDay, isNum, nf } from '../lib/fitness.js';
+import { fmtDay, fmtUpdated, isNum, nf } from '../lib/fitness.js';
 import { canSave, foodKey, recentFoods, serving } from '../lib/foodBook.js';
+import { LOGBOOK_REPO } from '../lib/logbookSync.js';
 
 const nutrients = [
   ['kcal', 'Calories', 'kcal'], ['proteinG', 'Protein', 'g'],
@@ -86,6 +87,23 @@ const FoodBook = forwardRef(function FoodBook({ book, entries, date, notify }, r
   const [item, setItem] = useState(null);
   const [tab, setTab] = useState('Saved');
   const [query, setQuery] = useState('');
+  const [syncOpen, setSyncOpen] = useState(false);
+  const [syncError, setSyncError] = useState('');
+  const [connecting, setConnecting] = useState(false);
+  const sync = book.sync;
+  async function connect(event) {
+    event.preventDefault();
+    setConnecting(true);
+    setSyncError('');
+    try {
+      await book.connect(new FormData(event.currentTarget).get('token'));
+      setSyncOpen(false);
+    } catch (error) {
+      setSyncError(error.message || 'Could not connect.');
+    } finally {
+      setConnecting(false);
+    }
+  }
   function open() {
     setTab(book.saved.length ? 'Saved' : 'Recent');
     setQuery('');
@@ -129,7 +147,39 @@ const FoodBook = forwardRef(function FoodBook({ book, entries, date, notify }, r
               ? 'Tap the bookmark on a meal to save it here.' : 'Add a food to start your logbook.'}</p>}
           </div>
           <button className="food-primary" onClick={() => setItem({})}><Plus size={18} /> New food</button>
-          <small>Saved in this browser · {fmtDay(date)}</small>
+          <div className="food-sync">
+            <small>{sync?.configured
+              ? sync.status === 'syncing' ? 'Syncing with GitHub…'
+                : sync.status === 'error' ? 'Local changes · GitHub sync failed'
+                : 'Stored on GitHub' + (sync.at ? ' · ' + fmtUpdated(sync.at) : '')
+              : 'Saved in this browser · ' + fmtDay(date)}</small>
+            <button type="button" className="food-sync-toggle" aria-expanded={syncOpen}
+              onClick={() => { setSyncOpen(!syncOpen); setSyncError(''); }}>
+              {sync?.configured ? 'Sync settings' : 'Store on GitHub'}
+            </button>
+            {syncOpen && (sync?.configured ? (
+              <div className="food-sync-panel">
+                {sync.status === 'error' && sync.message && <p role="alert">{sync.message}</p>}
+                <div className="food-sync-actions">
+                  <button type="button" className="food-secondary" onClick={() => book.syncNow()}>Sync now</button>
+                  <button type="button" className="food-secondary" onClick={() => { book.disconnect(); setSyncOpen(false); }}>Disconnect</button>
+                </div>
+                <small>Stored in public/logbook.json in {LOGBOOK_REPO}.</small>
+              </div>
+            ) : (
+              <form className="food-sync-panel" onSubmit={connect}>
+                <label>GitHub token
+                  <input name="token" type="password" autoComplete="off" spellCheck="false"
+                    placeholder="github_pat_…" required disabled={connecting} />
+                </label>
+                <small>Fine-grained token for {LOGBOOK_REPO} with Contents read and write. It stays in this browser.</small>
+                {syncError && <p role="alert">{syncError}</p>}
+                <button type="submit" className="food-primary" disabled={connecting}>
+                  {connecting ? 'Connecting…' : 'Connect and store logbook'}
+                </button>
+              </form>
+            ))}
+          </div>
         </>}
       </div>
     </dialog>
