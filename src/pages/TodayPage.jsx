@@ -33,14 +33,14 @@ function Session({ data, plan, daily, completed, workouts, onNavigate }) {
     <section className={'next-session' + (!completed && resting ? ' rest-day' : '') + ' photo-' + sessionPhoto(title)}>
       <p><Icon size={16} /> {status}</p>
       <h2>{title}</h2>
-      {!completed && <div className="session-actions">
-        {!resting && <button onClick={open}>
+      <div className="session-actions">
+        {!completed && !resting && <button onClick={open}>
           {hasPlan ? <Play size={14} fill="currentColor" /> : <ArrowRight size={16} />}
           {hasPlan ? (session.active || session.checkedSets ? 'Resume workout' : 'Start workout')
             : canRepeat(data) ? 'Choose workout' : 'View training'}
         </button>}
         <button className="rest-toggle" onClick={toggleRest}>{resting ? 'Undo rest' : 'Rest today'}</button>
-      </div>}
+      </div>
     </section>
   );
 }
