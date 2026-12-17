@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  decodeBase64, encodeBase64, fetchPublishedLogbook, logbookFile, normalizeLogbook, pullLogbook, pushLogbook,
+  decodeBase64, encodeBase64, fetchPublishedLogbook, logbookFile, normalizeLogbook, publishedLogbookUrl, pullLogbook, pushLogbook,
 } from './logbookSync.js';
 
 const jsonResponse = (status, body) => ({
@@ -45,6 +45,11 @@ test('The stored file keeps saved foods, days, hidden meals and an update time',
 test('Base64 helpers round-trip Unicode food names', () => {
   const text = JSON.stringify({ name: 'سالمون — Salmon bowl', kcal: 520 });
   assert.equal(decodeBase64(encodeBase64(text)), text);
+});
+
+test('Published logbook refreshes carry a timestamp to skip the CDN copy', () => {
+  assert.equal(publishedLogbookUrl('/fitness-hub/', 1700000000000), '/fitness-hub/logbook.json?v=1700000000000');
+  assert.match(publishedLogbookUrl('/'), /^\/logbook\.json\?v=\d+$/);
 });
 
 test('Reading the published logbook ignores 404 and parses valid files', async () => {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { updateBook, canSave } from './foodBook.js';
 import { validDate } from './stages.js';
-import { fetchPublishedLogbook, pushLogbook } from './logbookSync.js';
+import { fetchPublishedLogbook, publishedLogbookUrl, pushLogbook } from './logbookSync.js';
 
 const empty = { saved: [], days: {} };
 // Books created before sync existed start behind any published copy.
@@ -23,7 +23,7 @@ function readToken() {
   try { return localStorage.getItem(tokenKey) || ''; } catch { return ''; }
 }
 
-export default function useFoodBook(data) {
+export default function useFoodBook(data, refreshKey = 0) {
   const key = 'fitness-hub-foods-v1:' + (data?.profile?.id || data?.profile?.name || 'default');
   const [state, setState] = useState(null);
   const [token, setToken] = useState(readToken);
@@ -43,9 +43,10 @@ export default function useFoodBook(data) {
   }, [key]);
 
   // The published logbook.json is the shared copy; adopt it when it is newer.
+  // Runs on mount, on returning to the tab, on Refresh, and on the 5-minute poll.
   useEffect(() => {
     const controller = new AbortController();
-    const url = new URL(import.meta.env.BASE_URL + 'logbook.json', window.location.href).href;
+    const url = new URL(publishedLogbookUrl(import.meta.env.BASE_URL, Date.now()), window.location.href).href;
     fetchPublishedLogbook(url, fetch, controller.signal)
       .then((remote) => {
         if (!remote) return;
@@ -62,7 +63,7 @@ export default function useFoodBook(data) {
       })
       .catch(() => {});
     return () => controller.abort();
-  }, [key]);
+  }, [key, refreshKey]);
 
   function queuePush(book, authToken) {
     queue.current = queue.current.catch(() => {}).then(async () => {

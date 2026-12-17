@@ -64,6 +64,11 @@ function githubError(response) {
   return error;
 }
 
+// The timestamp keeps a focus or Refresh re-pull from reading the Pages CDN copy.
+export function publishedLogbookUrl(base, now = Date.now()) {
+  return base + 'logbook.json?v=' + now;
+}
+
 // Read the published file through the site. Returns null while it is missing.
 export async function fetchPublishedLogbook(url, fetchImpl = fetch, signal) {
   const response = await fetchImpl(url, { cache: 'no-store', signal });
