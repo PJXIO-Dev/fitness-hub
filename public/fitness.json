@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T13:52:00+03:00",
+  "lastUpdated": "2026-12-18T18:38:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -33,13 +33,22 @@
       "proteinG": 60,
       "carbsG": 66,
       "fatG": 11
+    },
+    {
+      "id": "2026-12-18-1",
+      "time": "18:38",
+      "name": "Botan tuna, 1 can drained",
+      "kcal": 238,
+      "proteinG": 36.4,
+      "carbsG": 0,
+      "fatG": 9.8
     }
   ],
   "macrosToday": {
-    "kcal": 589,
-    "proteinG": 60,
+    "kcal": 827,
+    "proteinG": 96.4,
     "carbsG": 66,
-    "fatG": 11
+    "fatG": 20.8
   },
   "workouts": [
     {
