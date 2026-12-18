@@ -6,7 +6,7 @@ import { RemoveMeal, RemovedMeals } from '../components/MealActions.jsx';
 import FoodBook, { SaveFood } from '../components/FoodBook.jsx';
 import Ring from '../components/Ring.jsx';
 import { fmtDay, fmtUpdated, isNum, nf, parseDay, pct } from '../lib/fitness.js';
-import { loggedDay, nutritionEntries, nutritionWeek, offsetDay } from '../lib/nutrition.js';
+import { loggedDay, mealsNewestFirst, nutritionEntries, nutritionWeek, offsetDay } from '../lib/nutrition.js';
 import { validDate } from '../lib/stages.js';
 import './nutrition.css';
 
@@ -164,7 +164,7 @@ function Meals({ meals, book, date, onAdd }) {
           </button>}
         </span>
       }>Meals</SectionTitle>
-      {meals.map((meal, index) => (
+      {mealsNewestFirst(meals).map((meal, index) => (
         <Card key={meal.id || index} className="meal-card">
           <MealThumb meal={meal} />
           <div className="min-w-0">

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { dailyState, dailySummary, toggleTask } from './daily.js';
-import { mergeNutrition, nutritionEntries, nutritionWeek, offsetDay } from './nutrition.js';
+import { mealsNewestFirst, mergeNutrition, nutritionEntries, nutritionWeek, offsetDay } from './nutrition.js';
 import { resolvePlan, revision } from './plan.js';
 import { workoutSession, sessionTimer, finishedSession } from './session.js';
 
@@ -91,6 +91,21 @@ test('Seven-day averages ignore missing readings, count recorded zeros and page 
   const previous = nutritionWeek(entries, today.date, offsetDay(week.dates[0], -1));
   assert.equal(previous.dates.at(-1), '2025-12-26');
   assert.equal(previous.calories, null);
+});
+
+test('The day list shows the newest meal at the top and untimed meals last', () => {
+  const meals = [
+    { name: 'Breakfast', time: '08:15' },
+    { name: 'No time' },
+    { name: 'Lunch', time: '12:40' },
+    { name: 'Snack', time: '16:05' },
+    { name: 'Lunch again', time: '12:40' },
+    { name: 'Bad time', time: '25:00' },
+  ];
+  assert.deepEqual(mealsNewestFirst(meals).map(m => m.name),
+    ['Snack', 'Lunch', 'Lunch again', 'Breakfast', 'No time', 'Bad time']);
+  assert.equal(meals[0].name, 'Breakfast');
+  assert.deepEqual(mealsNewestFirst([]), []);
 });
 
 test('Local finish retains only checked sets, excludes pauses and survives plan changes until midnight', () => {

@@ -15,6 +15,27 @@ export function offsetDay(date, offset) {
   return localDay(d);
 }
 
+function minuteOfDay(time) {
+  const match = /^(\d{1,2}):(\d{2})\b/.exec(String(time || '').trim());
+  if (!match) return null;
+  const hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  return hours <= 23 && minutes <= 59 ? hours * 60 + minutes : null;
+}
+
+// Show the day from the newest intake at the top to the oldest; untimed meals stay last.
+export function mealsNewestFirst(meals = []) {
+  return meals
+    .map((meal, index) => ({ meal, index, minute: minuteOfDay(meal?.time) }))
+    .sort((a, b) => {
+      if (a.minute != null && b.minute != null) return b.minute - a.minute || a.index - b.index;
+      if (a.minute != null) return -1;
+      if (b.minute != null) return 1;
+      return a.index - b.index;
+    })
+    .map(({ meal }) => meal);
+}
+
 // Published totals win. Reconstruct a nutrient only if all the day's meals include it.
 export function nutritionForDay(data, date) {
   const current = feedDay(data);
