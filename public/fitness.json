@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T23:13:00+03:00",
+  "lastUpdated": "2026-12-18T13:52:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -7,13 +7,13 @@
     "targetWeightKg": null
   },
   "today": {
-    "date": "2026-12-17",
-    "steps": 4802,
+    "date": "2026-12-18",
+    "steps": null,
     "stepsGoal": 10000,
     "activeKcal": null,
-    "restingHr": 70,
-    "hrv": 68.6,
-    "sleepHours": 6.62,
+    "restingHr": null,
+    "hrv": null,
+    "sleepHours": null,
     "sleepScore": null,
     "weightKg": 67.8,
     "bodyFatPct": 15.9
@@ -26,56 +26,20 @@
   },
   "meals": [
     {
-      "id": "2026-12-17-0",
-      "time": "09:51",
-      "name": "Salus Chicken Scallop with Pasta & Cream Sauce",
-      "kcal": 797,
-      "proteinG": 65,
-      "carbsG": 73,
-      "fatG": 26
-    },
-    {
-      "id": "2026-12-17-1",
-      "time": "09:51",
-      "name": "EFX Karbolyn Fuel, 1.5 scoops",
-      "kcal": 300,
-      "proteinG": 0,
-      "carbsG": 75,
-      "fatG": 0
-    },
-    {
-      "id": "2026-12-17-2",
-      "time": "23:13",
-      "name": "Medium cookie (estimate)",
-      "kcal": 220,
-      "proteinG": 2.5,
-      "carbsG": 30,
-      "fatG": 10
-    },
-    {
-      "id": "2026-12-17-3",
-      "time": "23:13",
-      "name": "Shawaya Al Khaleej chicken & white rice, shared (estimate)",
-      "kcal": 645,
-      "proteinG": 36,
-      "carbsG": 70,
-      "fatG": 24
-    },
-    {
-      "id": "2026-12-17-4",
-      "time": "23:13",
-      "name": "Home chopped chicken breast & 2 spoons rice (estimate)",
-      "kcal": 224,
-      "proteinG": 37.7,
-      "carbsG": 5.6,
-      "fatG": 4.4
+      "id": "2026-12-18-0",
+      "time": "13:52",
+      "name": "Chicken Pink Pasta",
+      "kcal": 589,
+      "proteinG": 60,
+      "carbsG": 66,
+      "fatG": 11
     }
   ],
   "macrosToday": {
-    "kcal": 2186,
-    "proteinG": 141.2,
-    "carbsG": 253.6,
-    "fatG": 64.4
+    "kcal": 589,
+    "proteinG": 60,
+    "carbsG": 66,
+    "fatG": 11
   },
   "workouts": [
     {
