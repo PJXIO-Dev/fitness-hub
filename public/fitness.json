@@ -42,13 +42,22 @@
       "proteinG": 36.4,
       "carbsG": 0,
       "fatG": 9.8
+    },
+    {
+      "id": "2026-12-18-2",
+      "time": "19:42",
+      "name": "Pizza with dynamite sauce",
+      "kcal": 342,
+      "proteinG": 28,
+      "carbsG": 44,
+      "fatG": 6
     }
   ],
   "macrosToday": {
-    "kcal": 827,
-    "proteinG": 96.4,
-    "carbsG": 66,
-    "fatG": 20.8
+    "kcal": 1169,
+    "proteinG": 124.4,
+    "carbsG": 110,
+    "fatG": 26.8
   },
   "workouts": [
     {
