@@ -24,12 +24,22 @@
     "carbsG": 390,
     "fatG": 75
   },
-  "meals": [],
+  "meals": [
+    {
+      "id": "2026-12-19-0",
+      "time": "14:35",
+      "name": "3 eggs with tomato + 3/4 brown pita (est.)",
+      "kcal": 395,
+      "proteinG": 24,
+      "carbsG": 29,
+      "fatG": 20
+    }
+  ],
   "macrosToday": {
-    "kcal": 0,
-    "proteinG": 0,
-    "carbsG": 0,
-    "fatG": 0
+    "kcal": 395,
+    "proteinG": 24,
+    "carbsG": 29,
+    "fatG": 20
   },
   "workouts": [
     {
