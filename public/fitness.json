@@ -33,12 +33,21 @@
       "proteinG": 24,
       "carbsG": 29,
       "fatG": 20
+    },
+    {
+      "id": "2026-12-19-1",
+      "time": "14:36",
+      "name": "Karbolyn 1.5 scoops",
+      "kcal": 300,
+      "proteinG": 0,
+      "carbsG": 75,
+      "fatG": 0
     }
   ],
   "macrosToday": {
-    "kcal": 395,
+    "kcal": 695,
     "proteinG": 24,
-    "carbsG": 29,
+    "carbsG": 104,
     "fatG": 20
   },
   "workouts": [
