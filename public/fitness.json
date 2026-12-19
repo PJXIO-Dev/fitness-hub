@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T14:35:00+03:00",
+  "lastUpdated": "2026-12-19T15:18:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -42,13 +42,22 @@
       "proteinG": 0,
       "carbsG": 75,
       "fatG": 0
+    },
+    {
+      "id": "2026-12-19-2",
+      "time": "15:18",
+      "name": "Shish tawook, grilled veg, rice, garlic sauce (est.)",
+      "kcal": 950,
+      "proteinG": 79,
+      "carbsG": 86,
+      "fatG": 33
     }
   ],
   "macrosToday": {
-    "kcal": 695,
-    "proteinG": 24,
-    "carbsG": 104,
-    "fatG": 20
+    "kcal": 1645,
+    "proteinG": 103,
+    "carbsG": 190,
+    "fatG": 53
   },
   "workouts": [
     {
