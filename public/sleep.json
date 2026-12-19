@@ -289,6 +289,22 @@
       "deep": 47,
       "rem": 77,
       "awake": 18
+    },
+    {
+      "date": "2026-12-18",
+      "asleepMinutes": 502,
+      "core": 279,
+      "deep": 100,
+      "rem": 124,
+      "awake": 15
+    },
+    {
+      "date": "2026-12-19",
+      "asleepMinutes": 502,
+      "core": 317,
+      "deep": 27,
+      "rem": 158,
+      "awake": 28
     }
   ]
 }

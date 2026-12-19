@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T18:38:00+03:00",
+  "lastUpdated": "2026-12-19T14:35:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -7,15 +7,15 @@
     "targetWeightKg": null
   },
   "today": {
-    "date": "2026-12-18",
-    "steps": null,
+    "date": "2026-12-19",
+    "steps": 2043,
     "stepsGoal": 10000,
-    "activeKcal": null,
-    "restingHr": null,
-    "hrv": null,
-    "sleepHours": null,
+    "activeKcal": 151,
+    "restingHr": 56,
+    "hrv": 61,
+    "sleepHours": 8.37,
     "sleepScore": null,
-    "weightKg": 67.8,
+    "weightKg": 67.9,
     "bodyFatPct": 15.9
   },
   "targets": {
@@ -24,40 +24,12 @@
     "carbsG": 390,
     "fatG": 75
   },
-  "meals": [
-    {
-      "id": "2026-12-18-0",
-      "time": "13:52",
-      "name": "Chicken Pink Pasta",
-      "kcal": 589,
-      "proteinG": 60,
-      "carbsG": 66,
-      "fatG": 11
-    },
-    {
-      "id": "2026-12-18-1",
-      "time": "18:38",
-      "name": "Botan tuna, 1 can drained",
-      "kcal": 238,
-      "proteinG": 36.4,
-      "carbsG": 0,
-      "fatG": 9.8
-    },
-    {
-      "id": "2026-12-18-2",
-      "time": "19:42",
-      "name": "Pizza with dynamite sauce",
-      "kcal": 342,
-      "proteinG": 28,
-      "carbsG": 44,
-      "fatG": 6
-    }
-  ],
+  "meals": [],
   "macrosToday": {
-    "kcal": 1169,
-    "proteinG": 124.4,
-    "carbsG": 110,
-    "fatG": 26.8
+    "kcal": 0,
+    "proteinG": 0,
+    "carbsG": 0,
+    "fatG": 0
   },
   "workouts": [
     {
@@ -1114,6 +1086,14 @@
       {
         "date": "2026-12-16",
         "value": 67.8
+      },
+      {
+        "date": "2026-12-18",
+        "value": 67.7
+      },
+      {
+        "date": "2026-12-19",
+        "value": 67.9
       }
     ],
     "steps": [
@@ -1244,6 +1224,14 @@
       {
         "date": "2026-12-17",
         "value": 4802
+      },
+      {
+        "date": "2026-12-18",
+        "value": 8895
+      },
+      {
+        "date": "2026-12-19",
+        "value": 2043
       }
     ],
     "sleep": [
@@ -1374,6 +1362,14 @@
       {
         "date": "2026-12-17",
         "value": 6.6
+      },
+      {
+        "date": "2026-12-18",
+        "value": 8.4
+      },
+      {
+        "date": "2026-12-19",
+        "value": 8.4
       }
     ],
     "restingHr": [
@@ -1504,6 +1500,14 @@
       {
         "date": "2026-12-17",
         "value": 70
+      },
+      {
+        "date": "2026-12-18",
+        "value": 57
+      },
+      {
+        "date": "2026-12-19",
+        "value": 56
       }
     ],
     "hrv": [
@@ -1634,6 +1638,14 @@
       {
         "date": "2026-12-17",
         "value": 68.6
+      },
+      {
+        "date": "2026-12-18",
+        "value": 66
+      },
+      {
+        "date": "2026-12-19",
+        "value": 61
       }
     ],
     "weeklyVolume": [
