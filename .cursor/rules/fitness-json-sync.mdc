@@ -1,0 +1,13 @@
+---
+description: Apply SYNC.md before writing coach.nextWorkout in public/fitness.json
+globs: public/fitness.json
+alwaysApply: true
+---
+
+Before you write `coach.nextWorkout` in `public/fitness.json`, read `SYNC.md` at the repository root and follow it exactly.
+
+- Pick the next routine with the least-recently-used rule in that file.
+- Take the exercises, weights and reps from the most recent logged instance of that routine.
+- Run the checks listed there, and write the workout and the new `nextWorkout` in the same commit.
+
+Never copy the title of the newest workout into `nextWorkout`, and never invent weights or reps that are not in the log.
