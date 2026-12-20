@@ -51,13 +51,22 @@
       "proteinG": 79,
       "carbsG": 86,
       "fatG": 33
+    },
+    {
+      "id": "2026-12-19-3",
+      "time": "20:40",
+      "name": "Honey Garlic Chicken Bowl",
+      "kcal": 722,
+      "proteinG": 55,
+      "carbsG": 85,
+      "fatG": 18
     }
   ],
   "macrosToday": {
-    "kcal": 1645,
-    "proteinG": 103,
-    "carbsG": 190,
-    "fatG": 53
+    "kcal": 2367,
+    "proteinG": 158,
+    "carbsG": 275,
+    "fatG": 71
   },
   "workouts": [
     {
