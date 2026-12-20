@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T15:18:00+03:00",
+  "lastUpdated": "2026-12-20T09:52:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -69,6 +69,105 @@
     "fatG": 71
   },
   "workouts": [
+    {
+      "id": "a696618f-c0a9-4964-8ec9-97c317494041",
+      "date": "2026-12-20",
+      "title": "Back & Hamstring M2",
+      "durationMin": 57.5,
+      "exercises": [
+        {
+          "name": "Lat Pulldown (Cable)",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 40
+            },
+            {
+              "reps": 10,
+              "weightKg": 61
+            },
+            {
+              "reps": 8,
+              "weightKg": 61
+            }
+          ]
+        },
+        {
+          "name": "Bent Over Row (Barbell)",
+          "sets": [
+            {
+              "reps": 5,
+              "weightKg": 40
+            },
+            {
+              "reps": 8,
+              "weightKg": 40
+            }
+          ]
+        },
+        {
+          "name": "Seated Cable Row - Bar Grip",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 55
+            },
+            {
+              "reps": 8,
+              "weightKg": 55
+            }
+          ]
+        },
+        {
+          "name": "Back pulldown close grip (Cable)",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 61
+            },
+            {
+              "reps": 6,
+              "weightKg": 61
+            }
+          ]
+        },
+        {
+          "name": "Straight Arm Lat Pulldown (Cable)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 24
+            },
+            {
+              "reps": 10,
+              "weightKg": 26
+            },
+            {
+              "reps": 6,
+              "weightKg": 26
+            }
+          ]
+        },
+        {
+          "name": "Lying Leg Curl (Machine)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 20
+            },
+            {
+              "reps": 10,
+              "weightKg": 50
+            },
+            {
+              "reps": 8,
+              "weightKg": 50
+            }
+          ]
+        }
+      ],
+      "volumeKg": 5066
+    },
     {
       "id": "ef1dbdf6-6d3a-4f4d-bdcd-6de80e25db0f",
       "date": "2026-12-19",
@@ -1178,6 +1277,12 @@
       "weightKg": 120.0,
       "reps": 12,
       "date": "2026-12-19"
+    },
+    {
+      "exercise": "Back pulldown close grip (Cable)",
+      "weightKg": 61.0,
+      "reps": 8,
+      "date": "2026-12-20"
     }
   ],
   "trends": {
@@ -1858,25 +1963,24 @@
       },
       {
         "week": "2026-12-14",
-        "volumeKg": 30750
+        "volumeKg": 35816
       }
     ]
   },
   "coach": {
-    "todayNote": "Last session: Shoulders - Tri & ABS M2 on 2026-12-17, 51 min, 1,329 kg volume. You're on a 18-week streak of 3+ sessions. Lean bulk targets: 2,800 kcal and 140 g protein today. In training, the priority is progressing bench and rows.",
+    "todayNote": "Last session: Back & Hamstring M2 on 2026-12-20, 57.5 min, 5,066 kg volume, with PRs on close-grip pulldown (61 kg x 8) and straight-arm pulldown (24 kg x 12). Lean bulk targets: 2,800 kcal and 140 g protein today. In training, the priority is progressing bench and rows.",
     "weeklyReview": "Body composition: you're starting a lean bulk at about 68.5 kg after a big cut, from 81.9 kg at 28% body fat in Dec 2025 down to 66.7 kg at 15.9% in Oct 2026, while muscle mass held at about 31.5-31.7 kg. Targets are set: 2,800 kcal, 140 g protein, 390 g carbs, 75 g fat, aiming to gain 0.25-0.35 kg per week. Training consistency is strong: at least 3 sessions in each of the last 18 completed weeks, and you've trained every week for 26 weeks (32 workouts in the last 8 weeks, 4.00 per week; 16 in the last 4, 4.0 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 12 (2026-12-12). Key training focus now is bench and row progression: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Give both a clear progression plan, adding reps or small load increases week to week.",
     "nextWorkout": {
-      "title": "Back & Hamstring M2",
+      "title": "Chest - Biceps & Shrug M2",
       "exercises": [
-        "Lat Pulldown (Cable): working sets at 61 kg, beat 10/8/8",
-        "Bent Over Row (Barbell): working sets at 40 kg, add reps toward 12",
-        "Seated Cable Row - Bar Grip: working sets at 55 kg",
-        "Back pulldown close grip (Cable): working sets at 54 kg",
-        "Seated Cable Row - V Grip (Cable): working sets at 65 kg",
-        "Straight Arm Lat Pulldown (Cable): 3 sets of 10 at 24 kg",
-        "Lying Leg Curl (Machine): working sets at 50 kg",
-        "Seated Leg Curl (Machine): working sets at 43 kg",
-        "Upright Row (Dumbbell): 12 reps at 15 kg"
+        "Incline Bench Press (Dumbbell): working sets at 50 kg, beat 6/5/4",
+        "Decline Bench Press (Machine): working sets at 70 kg, beat 8/6",
+        "Chest Press (Machine): 45 kg, beat 10/11",
+        "Chest Fly (Machine): 55/60/65 kg",
+        "Low Cable Fly Crossovers: 12.5 kg, beat 12/12",
+        "Preacher Curl (Machine): 32 kg, beat 12/10",
+        "Preacher Curl (Dumbbell): 10 kg, beat 8/8",
+        "Shrug (Barbell): 50 kg, beat 12/7"
       ]
     },
     "flags": [
