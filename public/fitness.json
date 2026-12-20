@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20T09:52:00+03:00",
+  "lastUpdated": "2026-12-20T10:09:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -7,13 +7,13 @@
     "targetWeightKg": null
   },
   "today": {
-    "date": "2026-12-19",
-    "steps": 2043,
+    "date": "2026-12-20",
+    "steps": null,
     "stepsGoal": 10000,
-    "activeKcal": 151,
-    "restingHr": 56,
-    "hrv": 61,
-    "sleepHours": 8.37,
+    "activeKcal": null,
+    "restingHr": null,
+    "hrv": null,
+    "sleepHours": null,
     "sleepScore": null,
     "weightKg": 67.9,
     "bodyFatPct": 15.9
@@ -26,47 +26,38 @@
   },
   "meals": [
     {
-      "id": "2026-12-19-0",
-      "time": "14:35",
-      "name": "3 eggs with tomato + 3/4 brown pita (est.)",
-      "kcal": 395,
-      "proteinG": 24,
-      "carbsG": 29,
-      "fatG": 20
+      "id": "2026-12-20-0",
+      "time": "10:08",
+      "name": "Salus Beef Teriyaki with Broccoli & Rice",
+      "kcal": 691,
+      "proteinG": 56,
+      "carbsG": 83,
+      "fatG": 13
     },
     {
-      "id": "2026-12-19-1",
-      "time": "14:36",
-      "name": "Karbolyn 1.5 scoops",
+      "id": "2026-12-20-1",
+      "time": "10:08",
+      "name": "Cheese manakish, 1 small (est.)",
+      "kcal": 330,
+      "proteinG": 13,
+      "carbsG": 35,
+      "fatG": 15
+    },
+    {
+      "id": "2026-12-20-2",
+      "time": "10:08",
+      "name": "Zaatar manakish, 1 small (est.)",
       "kcal": 300,
-      "proteinG": 0,
-      "carbsG": 75,
-      "fatG": 0
-    },
-    {
-      "id": "2026-12-19-2",
-      "time": "15:18",
-      "name": "Shish tawook, grilled veg, rice, garlic sauce (est.)",
-      "kcal": 950,
-      "proteinG": 79,
-      "carbsG": 86,
-      "fatG": 33
-    },
-    {
-      "id": "2026-12-19-3",
-      "time": "20:40",
-      "name": "Honey Garlic Chicken Bowl",
-      "kcal": 722,
-      "proteinG": 55,
-      "carbsG": 85,
-      "fatG": 18
+      "proteinG": 6,
+      "carbsG": 36,
+      "fatG": 15
     }
   ],
   "macrosToday": {
-    "kcal": 2367,
-    "proteinG": 158,
-    "carbsG": 275,
-    "fatG": 71
+    "kcal": 1321,
+    "proteinG": 75,
+    "carbsG": 154,
+    "fatG": 43
   },
   "workouts": [
     {
