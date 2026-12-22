@@ -1,10 +1,31 @@
 # fitness.json sync rules
 
-`public/fitness.json` is written by the sync that logs workouts, meals and Apple Health readings. Follow these rules every time you add a workout.
+`public/fitness.json` has two writers. Keep to your own fields.
+
+| Writer | Fields |
+| --- | --- |
+| `.github/workflows/hevy-sync.yml` | `workouts`, `prs`, `trends.weeklyVolume`, `coach.nextWorkout`, `coach.todayNote` |
+| Meals and coach sync | everything else |
+
+**Do not add or edit workouts, PRs or the next workout by hand.** The Hevy sync rebuilds them from Hevy every 2 hours and overwrites manual changes. To correct a workout, edit it in Hevy.
+
+## Hevy sync
+
+- Code: `scripts/hevy-sync.js` (rules) and `scripts/sync-hevy.js` (command).
+- Needs the `HEVY_API_KEY` repository secret. API keys require Hevy Pro.
+- Run it now: Actions → Sync Hevy workouts → Run workflow.
+- Test it without writing: `HEVY_API_KEY=... node scripts/sync-hevy.js --dry-run`.
+- It reads the full Hevy history, so late, edited and deleted workouts are followed. It publishes the sessions since the oldest one in the file, at most 84 days.
+- Dates use the `Asia/Riyadh` time zone, set in the workflow.
+- Volume is weight x reps over every set that is not a warm-up.
+- Hevy's API has no PRs. A PR is the heaviest working set, then the most reps; a tie keeps the first date. Listed exercises are refreshed, and an exercise joins the list when a published workout beats its earlier best.
+- It stops without writing if Hevy returns nothing or if more than 2 published workouts are missing.
+
+The rules below are what the script implements. `coach` only changes when there is a newer workout.
 
 ## Advance coach.nextWorkout
 
-Write the new `coach.nextWorkout` in the same commit as the workout.
+`coach.nextWorkout` is written in the same commit as the workout.
 
 1. Rotation set: the distinct `title` values in `workouts`.
 2. For each title, find the most recent date it was logged.
@@ -26,26 +47,6 @@ Take the most recent logged workout with that title and write one line per exerc
 - Keep the exercise names exactly as logged.
 
 Each line must parse with `parsePlanLine` and `parsePrescription` in `src/lib/insights.js`; the dashboard shows the parsed sets, reps and weight on the Training card.
-
-## Check before committing
-
-- `coach.nextWorkout.title` differs from the newest workout's title.
-- The plan has one line per exercise of that routine's last instance.
-- Every line parses.
-- The workout and the new `nextWorkout` are in the same commit.
-
-## Current expectation
-
-Log as of 2026-12-17, newest workout `Shoulders - Tri & ABS M2`. The next session is `Quads - Calvs & ABS M2`, last logged 2026-12-12:
-
-```
-Standing Calf Raise (Machine): 4 working sets of 7-12 reps at 135 kg
-Walking Lunge (Dumbbell): 2 working sets at 20 kg
-Seated Calf Raise: 3 working sets of 10-12 reps at 40 kg
-Leg Extension (Machine): 3 working sets of 5-12 reps at 95 kg
-```
-
-Update this section whenever you sync.
 
 ## Side effect
 

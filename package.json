@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5175 --host",
-    "test": "node --test src/lib/*.test.js",
+    "test": "node --test src/lib/*.test.js scripts/*.test.js",
     "prebuild": "npm test",
     "build": "vite build",
     "preview": "vite preview --port 5175"

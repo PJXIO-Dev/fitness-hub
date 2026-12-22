@@ -1,0 +1,54 @@
+name: Sync Hevy workouts
+
+on:
+  schedule:
+    # Every 2 hours, 06:37 to 00:37 in UTC+3. GitHub may start a run late.
+    - cron: '37 3-21/2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit public/fitness.json
+  actions: write # start the Pages deploy
+
+concurrency:
+  group: hevy-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Update fitness.json
+        id: sync
+        env:
+          HEVY_API_KEY: ${{ secrets.HEVY_API_KEY }}
+          HEVY_TIME_ZONE: Asia/Riyadh
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Meals and health are pushed to main too, so rebuild on the latest copy if a push loses the race.
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            node scripts/sync-hevy.js
+            if git diff --quiet -- public/fitness.json; then exit 0; fi
+            git commit --quiet -m 'Workout sync' -- public/fitness.json
+            if git push --quiet origin HEAD:main; then
+              echo 'pushed=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo 'main kept changing during the sync.' >&2
+          exit 1
+      # A push made with GITHUB_TOKEN does not trigger deploy.yml, so start it here.
+      - name: Deploy the site
+        if: steps.sync.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
