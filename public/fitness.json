@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T21:33:00+03:00",
+  "lastUpdated": "2026-12-22T22:04:12+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -42,6 +42,7 @@
           "name": "Single Arm Lateral Raise (Cable)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 10,
               "weightKg": 2.5
             },
@@ -106,6 +107,7 @@
           "name": "Triceps Pushdown",
           "sets": [
             {
+              "type": "warmup",
               "reps": 12,
               "weightKg": 15
             },
@@ -119,6 +121,7 @@
           "name": "Triceps Rope Pushdown",
           "sets": [
             {
+              "type": "warmup",
               "reps": 12,
               "weightKg": 15
             },
@@ -145,6 +148,7 @@
           "name": "Lat Pulldown (Cable)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 8,
               "weightKg": 40
             },
@@ -218,6 +222,7 @@
           "name": "Lying Leg Curl (Machine)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 12,
               "weightKg": 20
             },
@@ -244,6 +249,7 @@
           "name": "Standing Calf Raise (Machine)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 10,
               "weightKg": 55
             },
@@ -282,6 +288,7 @@
           "name": "Leg Extension (Machine)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 20,
               "weightKg": 20
             },
@@ -303,6 +310,7 @@
           "name": "Leg Press (Machine)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 10,
               "weightKg": 80
             },
@@ -380,6 +388,7 @@
           "name": "Single Arm Lateral Raise (Cable)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 10,
               "weightKg": 2.5
             },
@@ -434,12 +443,13 @@
       "id": "c7642609-9f3f-4af1-8504-787159017f69",
       "date": "2026-12-16",
       "title": "Chest - Biceps & Shrug M2",
-      "durationMin": 78,
+      "durationMin": 78.3,
       "exercises": [
         {
           "name": "Incline Bench Press (Dumbbell)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 10,
               "weightKg": 30
             },
@@ -555,12 +565,13 @@
       "id": "026337e6-baa4-4fb2-a55e-a65d9f06dc6b",
       "date": "2026-12-15",
       "title": "Back & Hamstring M2",
-      "durationMin": 57,
+      "durationMin": 57.3,
       "exercises": [
         {
           "name": "Lat Pulldown (Cable)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 10,
               "weightKg": 39
             },
@@ -641,12 +652,13 @@
       "id": "29b13249-c391-4bbe-8e15-28e2dce71396",
       "date": "2026-12-12",
       "title": "Quads - Calvs & ABS M2",
-      "durationMin": 91,
+      "durationMin": 90.7,
       "exercises": [
         {
           "name": "Standing Calf Raise (Machine)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 10,
               "weightKg": 65
             },
@@ -668,12 +680,12 @@
           "name": "Walking Lunge (Dumbbell)",
           "sets": [
             {
-              "reps": null,
-              "weightKg": 20
+              "weightKg": 20,
+              "distanceMeters": 25
             },
             {
-              "reps": null,
-              "weightKg": 20
+              "weightKg": 20,
+              "distanceMeters": 25
             }
           ]
         },
@@ -718,12 +730,13 @@
       "id": "7f43dff9-0071-4b9e-bf32-63e7ada39314",
       "date": "2026-12-10",
       "title": "Shoulders - Tri & ABS M2",
-      "durationMin": 57,
+      "durationMin": 57.2,
       "exercises": [
         {
           "name": "Single Arm Lateral Raise (Cable)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 10,
               "weightKg": 2.5
             },
@@ -808,12 +821,13 @@
       "id": "ad74eec7-d1f0-4f93-8f6c-7bed29c103c3",
       "date": "2026-12-09",
       "title": "Chest - Biceps & Shrug M2",
-      "durationMin": 68,
+      "durationMin": 67.7,
       "exercises": [
         {
           "name": "Incline Bench Press (Dumbbell)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 10,
               "weightKg": 20
             },
@@ -902,12 +916,13 @@
       "id": "22afde78-8f1c-407d-a63e-210ae99d0d08",
       "date": "2026-12-07",
       "title": "Quads - Calvs & ABS M2",
-      "durationMin": 74,
+      "durationMin": 74.5,
       "exercises": [
         {
           "name": "Standing Calf Raise (Machine)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 10,
               "weightKg": 55
             },
@@ -929,12 +944,12 @@
           "name": "Walking Lunge (Dumbbell)",
           "sets": [
             {
-              "reps": null,
-              "weightKg": 20
+              "weightKg": 20,
+              "distanceMeters": 25
             },
             {
-              "reps": null,
-              "weightKg": 20
+              "weightKg": 20,
+              "distanceMeters": 25
             }
           ]
         },
@@ -988,12 +1003,13 @@
       "id": "d9d53d3c-a93a-4cfe-ac05-828f46fb731a",
       "date": "2026-12-06",
       "title": "Shoulders - Tri & ABS M2",
-      "durationMin": 51,
+      "durationMin": 51.2,
       "exercises": [
         {
           "name": "Single Arm Lateral Raise (Cable)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 10,
               "weightKg": 2.5
             },
@@ -1057,12 +1073,13 @@
       "id": "9d5d35fa-1a97-40a2-9bec-719dd75718ab",
       "date": "2026-12-05",
       "title": "Back & Hamstring M2",
-      "durationMin": 110,
+      "durationMin": 110.1,
       "exercises": [
         {
           "name": "Lat Pulldown (Cable)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 8,
               "weightKg": 39
             },
@@ -1084,6 +1101,7 @@
           "name": "Bent Over Row (Barbell)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 8,
               "weightKg": 20
             },
@@ -1160,6 +1178,7 @@
           "name": "Lying Leg Curl (Machine)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 12,
               "weightKg": 20
             },
@@ -1184,12 +1203,13 @@
       "id": "90b2883a-9355-4477-a2d5-5f3b5d88af40",
       "date": "2026-12-03",
       "title": "Chest - Biceps & Shrug M2",
-      "durationMin": 84,
+      "durationMin": 84.3,
       "exercises": [
         {
           "name": "Incline Bench Press (Dumbbell)",
           "sets": [
             {
+              "type": "warmup",
               "reps": 8,
               "weightKg": 30
             },
@@ -1292,75 +1312,105 @@
   "prs": [
     {
       "exercise": "Leg Press (Machine)",
-      "weightKg": 160.0,
+      "weightKg": 160,
       "reps": 12,
       "date": "2026-11-23"
     },
     {
       "exercise": "Hip Thrust (Smith Machine)",
-      "weightKg": 90.0,
+      "weightKg": 90,
       "reps": 11,
       "date": "2026-09-23"
     },
     {
       "exercise": "Deadlift (Trap bar)",
-      "weightKg": 90.0,
+      "weightKg": 90,
       "reps": 9,
       "date": "2026-10-25"
     },
     {
       "exercise": "Deadlift (Barbell)",
-      "weightKg": 70.0,
+      "weightKg": 70,
       "reps": 9,
       "date": "2026-07-18"
     },
     {
       "exercise": "Lat Pulldown (Cable)",
-      "weightKg": 61.0,
+      "weightKg": 61,
       "reps": 10,
-      "date": "2026-12-15"
+      "date": "2026-10-22"
     },
     {
       "exercise": "Incline Bench Press (Dumbbell)",
-      "weightKg": 50.0,
+      "weightKg": 50,
       "reps": 10,
       "date": "2026-09-29"
     },
     {
       "exercise": "Bench Press (Dumbbell)",
-      "weightKg": 50.0,
+      "weightKg": 50,
       "reps": 9,
       "date": "2026-04-10"
     },
     {
       "exercise": "Bent Over Row (Barbell)",
-      "weightKg": 45.0,
+      "weightKg": 45,
       "reps": 12,
       "date": "2025-12-21"
     },
     {
       "exercise": "Calf Press (Machine)",
-      "weightKg": 120.0,
-      "reps": 12,
+      "weightKg": 140,
+      "reps": 6,
       "date": "2026-12-19"
     },
     {
       "exercise": "Back pulldown close grip (Cable)",
-      "weightKg": 61.0,
+      "weightKg": 61,
       "reps": 8,
       "date": "2026-12-20"
     },
     {
       "exercise": "Upright Row (Barbell)",
-      "weightKg": 30.0,
+      "weightKg": 30,
       "reps": 8,
       "date": "2026-12-21"
     },
     {
       "exercise": "Triceps Rope Pushdown",
-      "weightKg": 25.0,
+      "weightKg": 25,
       "reps": 8,
       "date": "2026-12-21"
+    },
+    {
+      "exercise": "Single Arm Lateral Raise (Cable)",
+      "weightKg": 5.5,
+      "reps": 12,
+      "date": "2026-12-17"
+    },
+    {
+      "exercise": "Leg Extension (Machine)",
+      "weightKg": 95,
+      "reps": 12,
+      "date": "2026-12-12"
+    },
+    {
+      "exercise": "Standing Calf Raise (Machine)",
+      "weightKg": 135,
+      "reps": 12,
+      "date": "2026-12-12"
+    },
+    {
+      "exercise": "Preacher Curl (Machine)",
+      "weightKg": 32,
+      "reps": 12,
+      "date": "2026-12-16"
+    },
+    {
+      "exercise": "Triceps Pushdown",
+      "weightKg": 28,
+      "reps": 10,
+      "date": "2026-12-06"
     }
   ],
   "trends": {
@@ -1439,7 +1489,7 @@
       },
       {
         "date": "2026-12-14",
-        "value": 69.0
+        "value": 69
       },
       {
         "date": "2026-12-15",
@@ -1631,7 +1681,7 @@
       },
       {
         "date": "2026-11-24",
-        "value": 6.0
+        "value": 6
       },
       {
         "date": "2026-11-25",
@@ -1707,11 +1757,11 @@
       },
       {
         "date": "2026-12-13",
-        "value": 5.0
+        "value": 5
       },
       {
         "date": "2026-12-14",
-        "value": 7.0
+        "value": 7
       },
       {
         "date": "2026-12-15",
@@ -2017,7 +2067,7 @@
       },
       {
         "week": "2026-11-02",
-        "volumeKg": 30634
+        "volumeKg": 30635
       },
       {
         "week": "2026-11-09",
@@ -2029,7 +2079,7 @@
       },
       {
         "week": "2026-11-23",
-        "volumeKg": 36832
+        "volumeKg": 36833
       },
       {
         "week": "2026-11-30",
@@ -2037,7 +2087,7 @@
       },
       {
         "week": "2026-12-07",
-        "volumeKg": 21828
+        "volumeKg": 21829
       },
       {
         "week": "2026-12-14",
