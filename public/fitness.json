@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T22:04:12+03:00",
+  "lastUpdated": "2026-12-22T22:19:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -24,12 +24,22 @@
     "carbsG": 390,
     "fatG": 75
   },
-  "meals": [],
+  "meals": [
+    {
+      "id": "2026-12-22-0",
+      "time": "22:19",
+      "name": "Pizza Hut garlic bread with cheese, 2 pieces (est.)",
+      "kcal": 360,
+      "proteinG": 14,
+      "carbsG": 44,
+      "fatG": 14
+    }
+  ],
   "macrosToday": {
-    "kcal": 0,
-    "proteinG": 0,
-    "carbsG": 0,
-    "fatG": 0
+    "kcal": 360,
+    "proteinG": 14,
+    "carbsG": 44,
+    "fatG": 14
   },
   "workouts": [
     {
