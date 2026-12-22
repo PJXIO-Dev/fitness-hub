@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20T10:09:00+03:00",
+  "lastUpdated": "2026-12-22T21:33:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -7,7 +7,7 @@
     "targetWeightKg": null
   },
   "today": {
-    "date": "2026-12-20",
+    "date": "2026-12-22",
     "steps": null,
     "stepsGoal": 10000,
     "activeKcal": null,
@@ -24,42 +24,117 @@
     "carbsG": 390,
     "fatG": 75
   },
-  "meals": [
-    {
-      "id": "2026-12-20-0",
-      "time": "10:08",
-      "name": "Salus Beef Teriyaki with Broccoli & Rice",
-      "kcal": 691,
-      "proteinG": 56,
-      "carbsG": 83,
-      "fatG": 13
-    },
-    {
-      "id": "2026-12-20-1",
-      "time": "10:08",
-      "name": "Cheese manakish, 1 small (est.)",
-      "kcal": 330,
-      "proteinG": 13,
-      "carbsG": 35,
-      "fatG": 15
-    },
-    {
-      "id": "2026-12-20-2",
-      "time": "10:08",
-      "name": "Zaatar manakish, 1 small (est.)",
-      "kcal": 300,
-      "proteinG": 6,
-      "carbsG": 36,
-      "fatG": 15
-    }
-  ],
+  "meals": [],
   "macrosToday": {
-    "kcal": 1321,
-    "proteinG": 75,
-    "carbsG": 154,
-    "fatG": 43
+    "kcal": 0,
+    "proteinG": 0,
+    "carbsG": 0,
+    "fatG": 0
   },
   "workouts": [
+    {
+      "id": "c9cee803-592b-45f1-95ca-19e790271668",
+      "date": "2026-12-21",
+      "title": "Shoulders - Tri & ABS M2",
+      "durationMin": 75.4,
+      "exercises": [
+        {
+          "name": "Single Arm Lateral Raise (Cable)",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 2.5
+            },
+            {
+              "reps": 9,
+              "weightKg": 5.5
+            },
+            {
+              "reps": 10,
+              "weightKg": 5.5
+            }
+          ]
+        },
+        {
+          "name": "Lateral Raise (Dumbbell)",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 16
+            },
+            {
+              "reps": 12,
+              "weightKg": 16
+            },
+            {
+              "reps": 7,
+              "weightKg": 16
+            }
+          ]
+        },
+        {
+          "name": "Upright Row (Barbell)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 25
+            },
+            {
+              "reps": 11,
+              "weightKg": 25
+            },
+            {
+              "reps": 8,
+              "weightKg": 30
+            }
+          ]
+        },
+        {
+          "name": "Triceps Kickback (Cable)",
+          "sets": [
+            {
+              "reps": 11,
+              "weightKg": 4.5
+            },
+            {
+              "reps": 12,
+              "weightKg": 4.5
+            }
+          ]
+        },
+        {
+          "name": "Triceps Pushdown",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 15
+            },
+            {
+              "reps": 8,
+              "weightKg": 25
+            }
+          ]
+        },
+        {
+          "name": "Triceps Rope Pushdown",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 15
+            },
+            {
+              "reps": 8,
+              "weightKg": 25
+            },
+            {
+              "reps": 6,
+              "weightKg": 25
+            }
+          ]
+        }
+      ],
+      "volumeKg": 2005
+    },
     {
       "id": "a696618f-c0a9-4964-8ec9-97c317494041",
       "date": "2026-12-20",
@@ -1274,6 +1349,18 @@
       "weightKg": 61.0,
       "reps": 8,
       "date": "2026-12-20"
+    },
+    {
+      "exercise": "Upright Row (Barbell)",
+      "weightKg": 30.0,
+      "reps": 8,
+      "date": "2026-12-21"
+    },
+    {
+      "exercise": "Triceps Rope Pushdown",
+      "weightKg": 25.0,
+      "reps": 8,
+      "date": "2026-12-21"
     }
   ],
   "trends": {
@@ -1955,11 +2042,15 @@
       {
         "week": "2026-12-14",
         "volumeKg": 35816
+      },
+      {
+        "week": "2026-12-21",
+        "volumeKg": 2005
       }
     ]
   },
   "coach": {
-    "todayNote": "Last session: Back & Hamstring M2 on 2026-12-20, 57.5 min, 5,066 kg volume, with PRs on close-grip pulldown (61 kg x 8) and straight-arm pulldown (24 kg x 12). Lean bulk targets: 2,800 kcal and 140 g protein today. In training, the priority is progressing bench and rows.",
+    "todayNote": "Last session: Shoulders - Tri & ABS M2 on 2026-12-21, PRs on barbell upright row (30 kg x 8) and rope pushdown (25 kg x 8). No Apple Health data since Dec 19. Lean bulk targets: 2,800 kcal and 140 g protein today. Chest - Biceps & Shrug M2 is still to do this week.",
     "weeklyReview": "Body composition: you're starting a lean bulk at about 68.5 kg after a big cut, from 81.9 kg at 28% body fat in Dec 2025 down to 66.7 kg at 15.9% in Oct 2026, while muscle mass held at about 31.5-31.7 kg. Targets are set: 2,800 kcal, 140 g protein, 390 g carbs, 75 g fat, aiming to gain 0.25-0.35 kg per week. Training consistency is strong: at least 3 sessions in each of the last 18 completed weeks, and you've trained every week for 26 weeks (32 workouts in the last 8 weeks, 4.00 per week; 16 in the last 4, 4.0 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 12 (2026-12-12). Key training focus now is bench and row progression: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Give both a clear progression plan, adding reps or small load increases week to week.",
     "nextWorkout": {
       "title": "Chest - Biceps & Shrug M2",
