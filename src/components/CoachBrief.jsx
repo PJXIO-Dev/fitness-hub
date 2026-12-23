@@ -59,7 +59,7 @@ export default function CoachBrief({ daily, summary, onNavigate }) {
           Daily check-in
         </SectionTitle>
         <div className="check-meter" aria-hidden="true">
-          {tasks.map(task => <span key={task.id} className={task.checked ? 'filled' : ''} />)}
+          {tasks.map((task, i) => <span key={task.id} className={i < done ? 'filled' : ''} />)}
         </div>
         {tasks.map(task => {
           const { id, kind, checked, auto } = task;

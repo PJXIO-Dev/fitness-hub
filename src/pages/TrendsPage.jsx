@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Droplets, Footprints, HeartPulse, Moon, Scale, TrendingUp } from 'lucide-react';
 import BodyComposition from '../components/BodyComposition.jsx';
 import ChartCard from '../components/ChartCard.jsx';
-import { reportNames } from './ProfilePage.jsx';
+import { reports } from './ProfilePage.jsx';
 import WorkoutReports from '../components/WorkoutReports.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import { hasItems, isNum } from '../lib/fitness.js';
@@ -20,16 +20,17 @@ export default function TrendsPage({ data, section = 'Activity' }) {
   const [range, setRange] = useState(30);
   const nothing = !['weight', 'sleep', 'restingHr', 'hrv', 'steps'].some((k) => hasItems(t[k]));
   const longest = Math.max(0, ...['weight', 'sleep', 'restingHr', 'hrv', 'steps'].map((k) => (t[k] || []).length));
+  const { name, Icon, tone } = reports[section];
   const slice = (series) => (series || []).slice(-range);
 
   return (
     <div className="dashboard-grid">
       <header className="page-heading">
         <div className="heading-title">
-          <span className="heading-icon" aria-hidden="true">
-            <TrendingUp size={26} strokeWidth={2.2} />
+          <span className={'heading-icon tone-' + tone} aria-hidden="true">
+            <Icon size={26} strokeWidth={2.2} />
           </span>
-          <h1>{reportNames[section]}</h1>
+          <h1>{name}</h1>
         </div>
       </header>
 
@@ -82,14 +83,10 @@ export default function TrendsPage({ data, section = 'Activity' }) {
               goodWhen="down"
               goal={isNum(profile?.targetWeightKg) ? profile.targetWeightKg : undefined}
               goalLabel="target"
-              domain={[
-                (min) => Math.floor(Math.min(min, profile?.targetWeightKg ?? min) - 1),
-                (max) => Math.ceil(max + 1),
-              ]}
             />
           )}
           {hasItems(t.sleep) && (
-            <ChartCard title="Sleep" icon={Moon} tone="sleep" data={slice(t.sleep)} color="var(--sleep)" unit="h" digits={1} domain={[4, 10]} />
+            <ChartCard title="Sleep" icon={Moon} tone="sleep" data={slice(t.sleep)} color="var(--sleep)" unit="h" digits={1} />
           )}
           {hasItems(t.restingHr) && (
             <ChartCard title="Resting heart rate" icon={HeartPulse} tone="heart" data={slice(t.restingHr)} color="var(--heart)" unit="bpm" goodWhen="down" />

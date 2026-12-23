@@ -378,8 +378,8 @@ button:focus-visible,
   border-radius: 17px;
   display: grid;
   place-items: center;
-  background: linear-gradient(140deg, var(--accent-soft), var(--gold-soft));
-  color: var(--accent);
+  background: var(--tone-soft, linear-gradient(140deg, var(--accent-soft), var(--gold-soft)));
+  color: var(--tone, var(--accent));
   border: 1px solid var(--line);
   flex-shrink: 0;
 }
@@ -956,9 +956,6 @@ button:focus-visible,
 /* ---------------------------------------------------------------
    Training
    --------------------------------------------------------------- */
-.workout-log .section-title {
-  margin-bottom: 6px;
-}
 .side-stack {
   display: grid;
   gap: 20px;
@@ -1013,6 +1010,7 @@ button:focus-visible,
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
+  margin-top: 4px;
   font-size: 12.5px;
   color: var(--muted);
 }
@@ -1361,22 +1359,21 @@ button:focus-visible,
   display: inline-flex;
   gap: 2px;
   padding: 3px;
-  border-radius: 12px;
-  background: var(--paper-2);
+  border-radius: 16px;
+  background: var(--surface);
   border: 1px solid var(--line);
 }
 .range-chips button {
   min-height: 34px;
   padding: 0 12px;
-  border-radius: 9px;
-  font-size: 12.5px;
-  font-weight: 600;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
   color: var(--muted);
 }
 .range-chips button[aria-pressed] {
-  background: var(--surface);
+  background: var(--accent-soft);
   color: var(--accent);
-  box-shadow: 0 4px 10px -8px var(--shadow);
 }
 
 /* ---------------------------------------------------------------
@@ -1641,6 +1638,8 @@ button:focus-visible,
   .consistency-week small .short {
     display: inline;
   }
+  .has-room .consistency-week small .long { display: inline; }
+  .has-room .consistency-week small .short { display: none; }
 
   .pr-card .pr-name {
     padding-inline-end: 22px;
@@ -1691,6 +1690,9 @@ button:focus-visible,
     padding: 12px;
     gap: 8px;
   }
+  .workout-head .workout-meta svg { display: none; }
+  .history-pages > .section-title { width: 100%; }
+  .history-pages > span { margin-right: auto; }
   .tile-value {
     font-size: 21px;
   }
@@ -1748,8 +1750,18 @@ button:focus-visible,
 .history-pages, .history-filter { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 14px; }
 .history-filter { justify-content: space-between; margin-bottom: 14px; }
 .history-filter select, .history-pages button {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-  min-height: 42px; padding-inline: 12px; color: var(--accent);
+  background-color: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  min-height: 44px; padding-inline: 12px; color: var(--accent);
 }
-.history-pages span { margin-right: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Native arrows sit against the edge, so draw one with the same inset as the text. */
+.history-filter select, .report select {
+  appearance: none;
+  padding-inline-end: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237f8d87' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+}
+.history-pages { flex-wrap: wrap; }
+.history-pages .section-title { margin: 0 auto 0 0; }
+.history-pages > span { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 .history-pages button:disabled { opacity: .35; cursor: default; }

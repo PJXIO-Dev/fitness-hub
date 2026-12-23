@@ -13,15 +13,10 @@ export default function ProfilePage({ data, onNavigate }) {
     ['Resting HR', today.restingHr, 'bpm'],
     ['HRV', today.hrv, 'ms'],
   ].filter(([, value]) => isNum(value));
-  const links = [
-    ['Coach', Sparkles, 'move', 'coach'],
-    ['History', Dumbbell, 'fuel', 'history'],
-    ['Activity', TrendingUp, 'sleep'],
-    (hasItems(data.workouts) || hasItems(data.prs)) &&
-      ['Monthly', CalendarDays, 'protein'],
-    hasItems(data.workouts) && ['Muscles', BicepsFlexed, 'fuel'],
-    ['Body', Scale, 'fat'],
-  ].filter(Boolean);
+  const links = ['Coach', 'History', 'Activity',
+    (hasItems(data.workouts) || hasItems(data.prs)) && 'Monthly',
+    hasItems(data.workouts) && 'Muscles',
+    'Body'].filter(Boolean);
   const hasVolume = trends?.weeklyVolume?.some(w => w.week && isNum(w.volumeKg));
 
   return (
@@ -34,13 +29,16 @@ export default function ProfilePage({ data, onNavigate }) {
       </header>
       <Card className={'profile-links' + (!readings.length && !hasVolume ? ' wide-card' : '')}>
         <h2>Coach &amp; reports</h2>
-        {links.map(([section, Icon, tone, page]) => (
-          <button key={section} onClick={() => page ? onNavigate(page) : onNavigate('trends', null, section)}>
-            <span className={'chip-icon tone-' + tone}><Icon size={19} /></span>
-            <strong>{reportNames[section]}</strong>
-            <ChevronRight size={17} />
-          </button>
-        ))}
+        {links.map(section => {
+          const { name, Icon, tone, page } = reports[section];
+          return (
+            <button key={section} onClick={() => page ? onNavigate(page) : onNavigate('trends', null, section)}>
+              <span className={'chip-icon tone-' + tone}><Icon size={19} /></span>
+              <strong>{name}</strong>
+              <ChevronRight size={17} />
+            </button>
+          );
+        })}
       </Card>
       <div className="side-stack">
         {readings.length > 0 && (
@@ -59,11 +57,12 @@ export default function ProfilePage({ data, onNavigate }) {
   );
 }
 
-export const reportNames = {
-  Coach: 'Coach',
-  History: 'Workout history',
-  Activity: 'Activity trends',
-  Monthly: 'Monthly report',
-  Muscles: 'Muscle groups',
-  Body: 'Body composition',
+// Each report page opens under the same name, icon and colour as its link here.
+export const reports = {
+  Coach: { name: 'Coach', Icon: Sparkles, tone: 'move', page: 'coach' },
+  History: { name: 'Workout history', Icon: Dumbbell, tone: 'fuel', page: 'history' },
+  Activity: { name: 'Activity trends', Icon: TrendingUp, tone: 'sleep' },
+  Monthly: { name: 'Monthly report', Icon: CalendarDays, tone: 'protein' },
+  Muscles: { name: 'Muscle groups', Icon: BicepsFlexed, tone: 'fuel' },
+  Body: { name: 'Body composition', Icon: Scale, tone: 'fat' },
 };

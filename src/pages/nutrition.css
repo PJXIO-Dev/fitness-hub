@@ -22,7 +22,10 @@
   font-weight: 750;
   font-size: 13px;
 }
-.latest-food { margin: 10px auto; }
+.latest-food { margin: 0; }
+.food-empty { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-bottom: 24px; }
+.food-empty .empty-state { width: 100%; padding: 14px 16px 6px; border: none; background: none; }
+.food-page .food-empty button { width: auto; min-height: 44px; border-radius: 24px; font-size: 13px; }
 .food-calendar {
   background: var(--surface);
   border: 1px solid var(--line);

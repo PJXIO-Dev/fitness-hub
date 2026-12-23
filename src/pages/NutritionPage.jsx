@@ -5,7 +5,7 @@ import EmptyState from '../components/EmptyState.jsx';
 import { RemoveMeal, RemovedMeals } from '../components/MealActions.jsx';
 import FoodBook, { SaveFood } from '../components/FoodBook.jsx';
 import Ring from '../components/Ring.jsx';
-import { fmtDay, fmtUpdated, isNum, nf, parseDay, pct } from '../lib/fitness.js';
+import { fmtDay, fmtTime, fmtUpdated, isNum, nf, parseDay, pct } from '../lib/fitness.js';
 import { loggedDay, mealsNewestFirst, nutritionEntries, nutritionWeek, offsetDay } from '../lib/nutrition.js';
 import { validDate } from '../lib/stages.js';
 import './nutrition.css';
@@ -168,7 +168,7 @@ function Meals({ meals, book, date, onAdd }) {
         <Card key={meal.id || index} className="meal-card">
           <MealThumb meal={meal} />
           <div className="min-w-0">
-            {meal.time && <div className="meal-time">{meal.time}{meal.local && ' · Manual'}</div>}
+            {meal.time && <div className="meal-time">{fmtTime(meal.time)}{meal.local && ' · Manual'}</div>}
             <h3 className="meal-name font-display">{meal.name || 'Meal'}{meal.local && meal.count !== 1 && ' × ' + nf(meal.count, 2)}</h3>
             <div className="meal-macros">
               {MACROS.filter(m => isNum(meal[m.key])).map(m => (
@@ -252,8 +252,11 @@ export default function NutritionPage({ data, daily, nutrition }) {
             onAdd={nutrition?.book ? () => bookDialog.current?.open() : undefined} />
           <RemovedMeals removed={entry.removed} book={nutrition?.book} date={selected} />
         </> : (
-          <Card>
-            <EmptyState icon={UtensilsCrossed} title="No nutrition records" />
+          <Card className="food-empty">
+            <EmptyState icon={UtensilsCrossed} title={selected === today ? 'No meals logged yet' : 'No meals logged this day'} />
+            {nutrition?.book && <button className="latest-food food-primary" onClick={() => bookDialog.current?.open()}>
+              <Plus size={17} strokeWidth={2.6} />Log a meal
+            </button>}
             {dates.length > 0 && <button className="latest-food" onClick={() => select(dates[0])}>
               View latest entry · {fmtDay(dates[0])}<ChevronRight size={16} />
             </button>}

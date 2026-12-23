@@ -145,7 +145,10 @@ function Reading({ icon, name, value, goal, format, open }) {
     <section className={'daily-panel reading reading-' + name.toLowerCase()}>
       <PanelLink icon={icon} open={open}>{name}</PanelLink>
       <div className="reading-body">
-        <strong>{recorded ? format(value) : <span aria-label="No reading">–</span>}</strong>
+        <div>
+          <strong className={recorded ? '' : 'is-empty'}>{recorded ? format(value) : <span aria-label="No reading">–</span>}</strong>
+          {hasGoal && <small>Goal {format(goal)}</small>}
+        </div>
         {hasGoal && recorded && (
           <Ring value={value} goal={goal} color="var(--gauge)" size={76} stroke={8}
             label={nf(pct(value, goal)) + '% of ' + name.toLowerCase() + ' goal of ' + format(goal)}>
@@ -168,6 +171,7 @@ function CoachPreview({ focus, onNavigate }) {
       </svg>
       <PanelLink icon={Sparkles} open={() => onNavigate('coach')}>Coach</PanelLink>
       <strong>{focus.title}</strong>
+      {focus.caption && <p>{focus.caption}</p>}
     </section>
   );
 }

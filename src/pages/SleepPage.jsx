@@ -139,7 +139,7 @@ export default function SleepPage({ data, savedStages, updateStages, nights = st
             <li key={date}>
               <time dateTime={date}>
                 {fmtDay(date, { weekday: 'short', day: 'numeric', month: 'short' })}
-                {nights[date] && <small className="stage-marker">Stages</small>}
+                {minutes != null && !nights[date] && <small className="stage-marker">No stages</small>}
               </time>
               {minutes != null ? <>
                 <b>{duration(minutes)}</b>

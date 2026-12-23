@@ -30,6 +30,17 @@ export function fmtUpdated(iso) {
   return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
 
+// One clock everywhere: '10:19 PM'
+export const fmtClock = (time) =>
+  new Date(time).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\s/, ' ');
+
+// Meal times are stored as 'HH:MM'; anything else is shown as written.
+export function fmtTime(time) {
+  if (!/^([01]?\d|2[0-3]):[0-5]\d$/.test(time ?? '')) return time ?? '';
+  const [hour, minute] = time.split(':').map(Number);
+  return fmtClock(new Date(2000, 0, 1, hour, minute));
+}
+
 export const pct = (value, goal) => (isNum(value) && isNum(goal) && goal > 0 ? (value / goal) * 100 : 0);
 
 export function avg(arr, n = 7) {

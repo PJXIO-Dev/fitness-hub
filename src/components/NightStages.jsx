@@ -1,10 +1,10 @@
 import React, { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { stageCards, stages } from '../lib/stages.js';
+import { fmtClock as clock } from '../lib/fitness.js';
 import { duration } from '../lib/sleep.js';
 import './night-stages.css';
 
-const clock = time => new Date(time).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 const timeRange = ([, start, end]) => clock(start) + ' – ' + clock(end);
 const elapsed = ([, start, end]) => end - start < 60000 ? '<1m' : duration(Math.round((end - start) / 60000));
 const stageText = {
@@ -87,7 +87,7 @@ export default function NightStages({ value, total }) {
     <div className="night-stages">
       <div className="night-total">
         <div><strong>{duration(asleep)}</strong> asleep</div>
-        {awake != null && <span>{duration(tracked)} tracked</span>}
+        {awake > 0 && <span>{duration(tracked)} tracked</span>}
       </div>
       {timeline.length > 0 && <Timeline rows={rows} timeline={timeline} selected={selection} choose={choose} />}
       {stage && <div ref={detail} className="night-selection" style={{ '--stage': stage.color }}>
@@ -97,7 +97,7 @@ export default function NightStages({ value, total }) {
           <strong>{stage.label} · {interval ? elapsed(interval) : duration(value[stage.id])}</strong>
           {interval ? timeRange(interval) : <>
             {stageText[stage.id]} · {share(value[stage.id])}
-            {times.length > 0 && <div className="night-periods">{times.map(t => <span key={t[1]}>{timeRange(t)}</span>)}</div>}
+            {times.length > 0 && <div className="night-periods stage-times">{times.map(t => <span key={t[1]}>{timeRange(t)}</span>)}</div>}
           </>}
         </div>
         {interval && <button type="button" aria-label="Next interval" disabled={selection === timeline.length - 1}

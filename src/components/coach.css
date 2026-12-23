@@ -76,9 +76,8 @@
 .check-meter span { flex: 1; background: var(--track); height: 5px; border-radius: 10px; }
 .check-meter .filled { background: var(--move); }
 .coach-checks .section-title > span { color: var(--accent); }
-.task-row { margin-left: -10px; }
 .task-row + .task-row { border-top: 1px solid var(--line); }
-.task-check { width: 44px; min-height: 52px; flex-shrink: 0; justify-content: center; }
+.task-check { width: 44px; margin-left: -11px; min-height: 52px; flex-shrink: 0; justify-content: center; }
 .task-check span { width: 22px; height: 22px; border: 1.5px solid var(--muted); border-radius: 7px; justify-content: center; }
 .task-check[aria-checked=true] span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .task-check[aria-checked=true] + button strong { color: var(--accent); }
