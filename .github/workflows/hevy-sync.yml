@@ -1,9 +1,14 @@
 name: Sync Hevy workouts
 
 on:
+  # Health, meal and logbook pushes. The iPhone's Health sync makes one, so running it checks Hevy too.
+  # This workflow's own push uses GITHUB_TOKEN, which never starts another run.
+  push:
+    branches: [main]
+    paths: ['public/*.json']
   schedule:
-    # Every 2 hours, 06:37 to 00:37 in UTC+3. GitHub may start a run late.
-    - cron: '37 3-21/2 * * *'
+    # A backup: GitHub often starts these hours late or drops them, so ask often.
+    - cron: '17,47 * * * *'
   workflow_dispatch:
 
 permissions:

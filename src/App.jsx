@@ -95,7 +95,7 @@ export default function App() {
   const daily = useDailyPlan();
   const { nights: published, failed: sleepFailed } = usePublishedSleep(reloadKey, daily.date);
   const { days: health, failed: healthFailed } = usePublishedHealth(reloadKey, daily.date);
-  const hevy = useHevyRuns(reloadKey);
+  const hevy = useHevyRuns(reloadKey, () => setReloadKey((k) => k + 1));
   const publishedNights = React.useMemo(() => ({ ...published, ...healthNights(health) }), [published, health]);
   const synced = React.useMemo(
     () => withPublishedHealth(withPublishedSleep(feed, published, savedStages), health),

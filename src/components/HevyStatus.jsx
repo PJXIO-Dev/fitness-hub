@@ -7,7 +7,7 @@ import './hevy-status.css';
 export default function HevyStatus({ hevy, daily, workouts, completed }) {
   if (!hevy) return null;
   const { tone, title, detail } = hevyStatus(hevy, {
-    date: daily.date, resting: daily.resting, workouts: workouts.length, completed,
+    resting: daily.resting, workouts: workouts.length, completed,
   });
   const problem = tone === 'failed' || tone === 'late';
   return (

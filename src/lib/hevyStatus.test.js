@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { hevyRuns, hevyStatus, nextSync, syncHours, syncMinute } from './hevyStatus.js';
+import { hevyRuns, hevyStatus, settling } from './hevyStatus.js';
 
-const now = new Date(2026, 11, 23, 15, 0).getTime();
+const now = Date.parse('2026-12-23T15:00:00+03:00');
 const ago = hours => now - hours * 3600e3;
-const show = (runs, day = {}) => hevyStatus({ runs, failed: false }, { date: '2026-12-23', now, ...day });
+const show = (runs, day = {}) => hevyStatus({ runs, failed: false }, { now, ...day });
 const worked = [{ ok: true, at: ago(1) }];
 
 test('an empty day after a good check reads as working, not broken', () => {
@@ -22,37 +21,45 @@ test('a failed check is reported even on a rest day, with the last good time', (
   assert.equal(show([{ ok: false, at: ago(1) }]).detail, 'Tried 2:00 PM');
 });
 
-test('late allows for the overnight gap and delayed runs', () => {
-  const last = Date.UTC(2026, 11, 22, 21, 50);
-  const at = (day, hour) => hevyStatus({ runs: [{ ok: true, at: last }] }, { date: '2026-12-23', now: Date.UTC(2026, 11, day, hour, 0) });
-  assert.equal(nextSync(last), Date.UTC(2026, 11, 23, 3, 37));
-  assert.equal(nextSync(Date.UTC(2026, 11, 31, 22, 0)), Date.UTC(2027, 0, 1, 3, 37));
-  assert.notEqual(at(23, 8).tone, 'late');
-  assert.equal(at(23, 9).tone, 'late');
+test('an old check stops claiming there is no workout, then warns', () => {
+  // Dec 23: the last check was 2:56 AM and a 7:47 AM workout was still missing at 11:01 AM.
+  const at = time => hevyStatus({ runs: [{ ok: true, at: Date.parse('2026-12-23T02:56:00+03:00') }] },
+    { now: Date.parse('2026-12-23T' + time + ':00+03:00') });
+  assert.equal(at('03:30').title, 'No workout today');
+  assert.deepEqual(at('04:30'), { tone: 'idle', title: 'No workout as of 2:56 AM' });
+  assert.deepEqual(at('11:01'), { tone: 'late', title: 'Hevy check is late', detail: 'Last checked 2:56 AM' });
+  assert.equal(show([{ ok: true, at: ago(9) }], { workouts: 1 }).title, '1 workout today');
+});
+
+test('a check that just started is not reported as an empty day', () => {
+  const runs = [{ ok: null, at: now - 20e3 }, { ok: true, at: ago(8) }];
+  assert.deepEqual(show(runs), { tone: 'idle', title: 'Checking Hevy now…' });
+  assert.equal(settling(runs, now), 160e3);
+  // Finished, but the deploy may not be live yet.
+  assert.equal(show([{ ok: true, at: now - 60e3 }]).title, 'Checking Hevy now…');
+  assert.equal(show([{ ok: false, at: now - 60e3 }]).title, 'Hevy sync failed');
+  // A run that got stuck does not hide how old the last good check is.
+  assert.equal(show([{ ok: null, at: now - 600e3 }, { ok: true, at: ago(8) }]).tone, 'late');
+  assert.equal(settling(null), 0);
 });
 
 test('a check from yesterday makes no claim about today', () => {
-  const midnight = new Date(2026, 11, 23, 0, 20).getTime();
-  const status = hevyStatus({ runs: [{ ok: true, at: midnight - 3600e3 }] }, { date: '2026-12-23', now: midnight });
+  const midnight = Date.parse('2026-12-23T00:20:00+03:00');
+  const status = hevyStatus({ runs: [{ ok: true, at: midnight - 3600e3 }] }, { now: midnight });
   assert.deepEqual(status, { tone: 'idle', title: 'Not checked yet today', detail: 'Hevy checked Dec 22, 11:20 PM' });
 });
 
 test('an unreachable GitHub is not reported as a Hevy failure', () => {
-  assert.equal(hevyStatus({ runs: null, failed: true }, { date: '2026-12-23' }).title, 'Hevy status unavailable');
-  assert.equal(hevyStatus({ runs: null, failed: false }, { date: '2026-12-23' }).title, 'Checking Hevy sync…');
-  assert.equal(hevyStatus({ runs: worked, failed: true }, { date: '2026-12-23', now }).title, 'No workout today');
+  assert.equal(hevyStatus({ runs: null, failed: true }, {}).title, 'Hevy status unavailable');
+  assert.equal(hevyStatus({ runs: null, failed: false }, {}).title, 'Checking Hevy sync…');
+  assert.equal(hevyStatus({ runs: worked, failed: true }, { now }).title, 'No workout today');
   assert.equal(show([]).title, 'Hevy hasn’t been checked yet');
 });
 
 test('runs are sorted and ones that never reached Hevy are ignored', () => {
   const run = (conclusion, run_started_at) => ({ conclusion, run_started_at });
   assert.deepEqual(hevyRuns({ workflow_runs: [run('success', '2026-12-22T19:00:00Z'), run('cancelled', '2026-12-23T01:00:00Z'),
-    run('failure', '2026-12-22T23:00:00Z'), run('success', 'bad date')] }),
-  [{ ok: false, at: Date.UTC(2026, 11, 22, 23) }, { ok: true, at: Date.UTC(2026, 11, 22, 19) }]);
+    run('failure', '2026-12-22T23:00:00Z'), run(null, '2026-12-23T02:00:00Z'), run('success', 'bad date')] }),
+  [{ ok: null, at: Date.UTC(2026, 11, 23, 2) }, { ok: false, at: Date.UTC(2026, 11, 22, 23) }, { ok: true, at: Date.UTC(2026, 11, 22, 19) }]);
   assert.deepEqual(hevyRuns(null), []);
-});
-
-test('the expected check times match the workflow schedule', async () => {
-  const yml = await readFile(new URL('../../.github/workflows/hevy-sync.yml', import.meta.url), 'utf8');
-  assert.ok(yml.includes(`cron: '${syncMinute} ${syncHours[0]}-${syncHours.at(-1)}/${syncHours[1] - syncHours[0]} * * *'`));
 });
