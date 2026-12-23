@@ -17,6 +17,7 @@
 - Test it without writing: `HEVY_API_KEY=... node scripts/sync-hevy.js --dry-run`.
 - It reads the full Hevy history, so late, edited and deleted workouts are followed. It publishes the sessions since the oldest one in the file, at most 84 days.
 - Dates use the `Asia/Riyadh` time zone, set in the workflow.
+- Today and Workout history show when the last check ran, read from GitHub's public run list (`src/lib/hevyStatus.js`). If you change the cron, update `syncHours` there; a test compares them.
 - Volume is weight x reps over every set that is not a warm-up.
 - Hevy's API has no PRs. A PR is the heaviest working set, then the most reps; a tie keeps the first date. Listed exercises are refreshed, and an exercise joins the list when a published workout beats its earlier best.
 - It stops without writing if Hevy returns nothing or if more than 2 published workouts are missing.

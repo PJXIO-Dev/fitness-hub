@@ -3,7 +3,7 @@
   --pad: clamp(18px, 2vw, 26px);
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  grid-template-areas: "title title" "session food" "readings tip";
+  grid-template-areas: "title title" "session food" "hevy hevy" "readings tip";
   gap: var(--gap);
 }
 .overview > *, .daily-panel { min-width: 0; overflow-wrap: anywhere; }
@@ -188,6 +188,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap);
 }
+.overview > .hevy-status { grid-area: hevy; }
 .reading { display: flex; flex-direction: column; container-type: inline-size; }
 .reading-steps { --symbol: var(--move); --gauge: #23b48a; --track: var(--move-soft); }
 .reading-sleep { --symbol: var(--sleep); --gauge: #789bfc; --track: var(--sleep-soft); }
@@ -244,7 +245,7 @@
     --gap: 12px;
     --pad: clamp(14px, 4.2vw, 21px);
     --radius: 21px;
-    grid-template-areas: "title" "session" "readings" "food" "tip";
+    grid-template-areas: "title" "session" "hevy" "readings" "food" "tip";
     grid-template-columns: minmax(0, 1fr);
     max-width: 580px;
     margin-inline: auto;
@@ -287,7 +288,7 @@
 }
 
 .overview:has(.day-workout, .day-pending) {
-  grid-template-areas: "title title" "session food" "readings tip" "results results";
+  grid-template-areas: "title title" "session food" "hevy hevy" "readings tip" "results results";
 }
 .day-workout, .overview > .day-pending { grid-area: results; }
 .day-pending { color: var(--muted); font-size: 14px; }
@@ -306,7 +307,7 @@
 .day-details svg:first-child { color: var(--accent); }
 .day-details svg:last-child { margin-left: auto; }
 @media (max-width: 780px) {
-  .overview:has(.day-workout, .day-pending) { grid-template-areas: "title" "session" "readings" "food" "results" "tip"; }
+  .overview:has(.day-workout, .day-pending) { grid-template-areas: "title" "session" "hevy" "readings" "food" "results" "tip"; }
   .day-workout { grid-template-columns: minmax(0,1fr); }
   .day-workout .tiles { gap: 7px; }
   .day-workout .tile { padding: 12px 9px; border-radius: 16px; }

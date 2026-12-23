@@ -4,6 +4,7 @@ import { readStages, saveStages, stageNights } from './lib/stages.js';
 import useDailyPlan from './lib/useDailyPlan.js';
 import useFoodBook from './lib/useFoodBook.js';
 import { withBook } from './lib/foodBook.js';
+import useHevyRuns from './lib/useHevyRuns.js';
 import useNutritionHistory from './lib/useNutritionHistory.js';
 import usePublishedSleep from './lib/usePublishedSleep.js';
 import { withPublishedSleep } from './lib/sleep.js';
@@ -94,6 +95,7 @@ export default function App() {
   const daily = useDailyPlan();
   const { nights: published, failed: sleepFailed } = usePublishedSleep(reloadKey, daily.date);
   const { days: health, failed: healthFailed } = usePublishedHealth(reloadKey, daily.date);
+  const hevy = useHevyRuns(reloadKey);
   const publishedNights = React.useMemo(() => ({ ...published, ...healthNights(health) }), [published, health]);
   const synced = React.useMemo(
     () => withPublishedHealth(withPublishedSleep(feed, published, savedStages), health),
@@ -292,7 +294,7 @@ export default function App() {
             <Suspense fallback={<LoadingState />}>
               <Page key={tab} data={data} plan={plan} onChangePlan={changePlan}
                 savedStages={savedStages} updateStages={updateStages} nights={nights}
-                daily={daily} nutrition={nutrition} section={section} workoutId={workoutId} onNavigate={navigate} />
+                daily={daily} nutrition={nutrition} hevy={hevy} section={section} workoutId={workoutId} onNavigate={navigate} />
             </Suspense>
           </PageBoundary>
         )}

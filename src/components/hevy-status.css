@@ -1,0 +1,22 @@
+.hevy-status {
+  --dot: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.hevy-status i { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--dot); }
+.hevy-status b { font-weight: 700; }
+.hevy-status span { margin-inline-start: auto; text-align: end; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.hevy-status a { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; margin: -10px -14px -10px -14px; color: var(--dot); }
+.hevy-status.is-ok { --dot: var(--move); }
+.hevy-status.is-found { --dot: var(--accent); }
+.hevy-status.is-late { --dot: var(--carbs); }
+.hevy-status.is-failed { --dot: var(--heart); }
+.hevy-status:is(.is-late, .is-failed) { border-color: color-mix(in srgb, var(--dot) 45%, var(--line)); }
