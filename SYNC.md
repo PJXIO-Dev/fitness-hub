@@ -7,17 +7,18 @@
 | `.github/workflows/hevy-sync.yml` | `workouts`, `prs`, `trends.weeklyVolume`, `coach.nextWorkout`, `coach.todayNote` |
 | Meals and coach sync | everything else |
 
-**Do not add or edit workouts, PRs or the next workout by hand.** The Hevy sync rebuilds them from Hevy every 2 hours and overwrites manual changes. To correct a workout, edit it in Hevy.
+**Do not add or edit workouts, PRs or the next workout by hand.** The Hevy sync rebuilds them from Hevy at every check and overwrites manual changes. To correct a workout, edit it in Hevy.
 
 ## Hevy sync
 
 - Code: `scripts/hevy-sync.js` (rules) and `scripts/sync-hevy.js` (command).
 - Needs the `HEVY_API_KEY` repository secret. API keys require Hevy Pro.
+- It runs after every push to main that changes a `public/*.json` file, such as the iPhone's Health sync, and every 30 minutes as a backup. GitHub often starts scheduled runs hours late or drops them, so do not rely on the schedule alone.
 - Run it now: Actions → Sync Hevy workouts → Run workflow.
 - Test it without writing: `HEVY_API_KEY=... node scripts/sync-hevy.js --dry-run`.
 - It reads the full Hevy history, so late, edited and deleted workouts are followed. It publishes the sessions since the oldest one in the file, at most 84 days.
 - Dates use the `Asia/Riyadh` time zone, set in the workflow.
-- Today and Workout history show when the last check ran, read from GitHub's public run list (`src/lib/hevyStatus.js`). If you change the cron, update `syncHours` there; a test compares them.
+- Today and Workout history show when the last check ran, read from GitHub's public run list (`src/lib/hevyStatus.js`). Times there are always `Asia/Riyadh`. After an hour without a check they stop saying there is no workout today, and after 3 hours they warn.
 - Volume is weight x reps over every set that is not a warm-up.
 - Hevy's API has no PRs. A PR is the heaviest working set, then the most reps; a tie keeps the first date. Listed exercises are refreshed, and an exercise joins the list when a published workout beats its earlier best.
 - It stops without writing if Hevy returns nothing or if more than 2 published workouts are missing.
