@@ -31,16 +31,6 @@ export function workoutSession(data, plan, daily, logged = dayReadings(data, dai
   };
 }
 
-// Pick the session card photo from the workout name.
-export function sessionPhoto(title = '') {
-  const name = String(title).toLowerCase();
-  if (/push|chest/.test(name)) return 'chest';
-  if (/pull|back/.test(name)) return 'back';
-  if (/leg|quad|calv|glute|hamstring/.test(name)) return 'legs';
-  if (/shoulder|delt/.test(name)) return 'shoulders';
-  return 'back';
-}
-
 // Measure only active time. Never calculate a lifted load from a prescription.
 export function sessionTimer(timer, key, running, now = Date.now()) {
   const previous = timer?.key === key ? timer : null;

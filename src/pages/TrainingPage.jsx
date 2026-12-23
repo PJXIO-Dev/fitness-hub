@@ -8,7 +8,8 @@ import EmptyState from '../components/EmptyState.jsx';
 import PlanEditor from '../components/PlanEditor.jsx';
 import { isNum, nf } from '../lib/fitness.js';
 import { options, revision } from '../lib/plan.js';
-import { workoutSession, sessionPhoto } from '../lib/session.js';
+import { workoutSession } from '../lib/session.js';
+import { SessionCard } from '../components/SessionCard.jsx';
 import './training.css';
 
 const countLabel = (count, noun) => count + ' ' + noun + (count === 1 ? '' : 's');
@@ -84,7 +85,7 @@ function Workout({ data, plan, daily, session, onChangePlan, library, onNavigate
   return (
     <>
       <div className="workout-lead">
-        <section className={'next-session' + (daily.resting ? ' rest-day' : '') + (finished ? ' is-next' : '') + ' photo-' + sessionPhoto(plan.title)}>
+        <SessionCard title={plan.title} resting={daily.resting} className={finished ? ' is-next' : ''}>
           <p aria-live="polite"><Icon size={16} />{active ? progress : status}</p>
           <h2>{plan.title || 'Your workout'}</h2>
           {active ? <div className="session-actions">
@@ -96,7 +97,7 @@ function Workout({ data, plan, daily, session, onChangePlan, library, onNavigate
           </div> : <div className="session-actions">
             <button className="rest-toggle" onClick={daily.toggleRest}>{daily.resting ? 'Undo rest' : 'Rest today'}</button>
           </div>}
-        </section>
+        </SessionCard>
         {active && confirming && (
           <Card className="finish-prompt" role="group" aria-label="Finish workout">
             <h2>Finish workout?</h2>

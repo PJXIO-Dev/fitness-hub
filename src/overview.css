@@ -51,13 +51,45 @@
   inset: 0 0 0 15%;
   background:
     linear-gradient(90deg, #0a0e0c 0, #090d0bce 34%, transparent 76%),
-    var(--session-photo, url('./training.webp')) 62% 25% / cover;
+    var(--session-photo, url('./training.webp')) 62% var(--photo-y, 25%) / cover;
   mask-image: linear-gradient(90deg, transparent, black 12px); /* hides the photo's left edge */
 }
-.next-session.photo-back { --session-photo: url('./training.webp'); }
-.next-session.photo-chest { --session-photo: url('./session-chest.webp'); }
-.next-session.photo-legs { --session-photo: url('./session-legs.webp'); }
-.next-session.photo-shoulders { --session-photo: url('./session-shoulders.webp'); }
+/* A title with two muscles: the second photo covers the right side, joined by a soft diagonal. */
+.second-photo {
+  --photo-y: initial; /* not the first photo's */
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 55%;
+  background: var(--session-photo) 76% var(--photo-y, 25%) / cover;
+  mask-image: linear-gradient(100deg, transparent 18%, black 34%); /* clear before the box's edge, so no line shows */
+}
+.next-session.photo-pair::before {
+  inset: 0 26% 0 22%;
+  background:
+    linear-gradient(90deg, #0a0e0c 0, #090d0b99 40%, transparent 80%),
+    var(--session-photo) 76% var(--photo-y, 25%) / cover;
+}
+@media (min-width: 781px) {
+  section.next-session.photo-pair h2 { max-width: 50%; } /* wraps before the first photo's face */
+}
+.photo-back { --session-photo: url('./training.webp'); }
+.photo-chest { --session-photo: url('./session-chest.webp'); }
+.photo-legs { --session-photo: url('./session-legs.webp'); }
+.photo-shoulders { --session-photo: url('./session-shoulders.webp'); }
+.photo-arms { --session-photo: url('./session-arms.webp'); }
+.photo-triceps { --session-photo: url('./session-triceps.webp'); }
+.photo-abs { --session-photo: url('./session-abs.webp'); }
+.photo-hamstrings { --session-photo: url('./session-hamstrings.webp'); }
+.photo-fullbody { --session-photo: url('./session-fullbody.webp'); }
+.photo-running { --session-photo: url('./session-running.webp'); }
+.photo-cycling { --session-photo: url('./session-cycling.webp'); }
+.photo-swimming { --session-photo: url('./session-swimming.webp'); }
+.photo-hiit { --session-photo: url('./session-hiit.webp'); }
+.photo-boxing { --session-photo: url('./session-boxing.webp'); }
+.photo-mobility { --session-photo: url('./session-mobility.webp'); }
+/* The head or hands sit at the top of these photos. */
+:is(.photo-arms, .photo-triceps, .photo-abs, .photo-hamstrings, .photo-fullbody, .photo-running,
+  .photo-cycling, .photo-hiit, .photo-mobility) { --photo-y: 0%; }
 .next-session.rest-day::before {
   inset: 0;
   background:
@@ -257,7 +289,7 @@
   }
   .today-heading { margin: 0 0 2px; }
   .today-heading time { font-size: 13px; }
-  .next-session::before { left: 17%; background-position: center, 58% 22%; }
+  .next-session::before { left: 17%; background-position: center, 58% var(--photo-y, 22%); }
   .next-session h2 { max-width: 67%; font-size: clamp(21px, 5.55vw, 28px); margin: 9px 0 5px; }
   .next-session p { font-size: 10px; gap: 6px; }
   .session-actions { padding-top: 15px; }
