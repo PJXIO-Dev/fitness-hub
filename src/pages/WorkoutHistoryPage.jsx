@@ -13,10 +13,12 @@ import {
 } from 'lucide-react';
 import { Card, SectionTitle } from '../components/Card.jsx';
 import ChartCard from '../components/ChartCard.jsx';
+import HevyStatus from '../components/HevyStatus.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import { MuscleFocus, PersonalRecords } from '../components/WorkoutHighlights.jsx';
 import Tile from '../components/Tile.jsx';
 import { fmtDay, hasItems, isNum, nf, parseDay } from '../lib/fitness.js';
+import { dailySummary } from '../lib/daily.js';
 import { fmtDuration, setsOf, trainingSummary, weeklySessions, workoutGroups } from '../lib/insights.js';
 
 function loadLabel(s) {
@@ -159,7 +161,7 @@ function Consistency({ weeks }) {
   );
 }
 
-export default function WorkoutHistoryPage({ data, workoutId }) {
+export default function WorkoutHistoryPage({ data, plan, daily, nights, workoutId, hevy }) {
   const { workouts = [], prs = [], trends } = data;
   const sorted = [...workouts].sort((a, b) => b.date.localeCompare(a.date));
   const pageSize = 5;
@@ -180,6 +182,7 @@ export default function WorkoutHistoryPage({ data, workoutId }) {
 
   const maxVolume = Math.max(1, ...sorted.map((w) => (isNum(w.volumeKg) ? w.volumeKg : 0)));
   const weekly = trends?.weeklyVolume;
+  const { readings, completed } = dailySummary(data, plan, daily, nights);
 
 
   return (
@@ -192,6 +195,10 @@ export default function WorkoutHistoryPage({ data, workoutId }) {
           <h1>Workout history</h1>
         </div>
       </header>
+
+      {hevy && <div className="wide-card">
+        <HevyStatus hevy={hevy} daily={daily} workouts={readings.workouts} completed={completed} />
+      </div>}
 
       {hasItems(workouts) && (
         <Card className="wide-card training-totals">

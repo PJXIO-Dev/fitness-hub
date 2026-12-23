@@ -11,6 +11,7 @@ import { canRepeat } from '../lib/plan.js';
 import { workoutSession, sessionPhoto } from '../lib/session.js';
 import { fmtDuration, trainingSummary } from '../lib/insights.js';
 import { MuscleFocus, PersonalRecords } from '../components/WorkoutHighlights.jsx';
+import HevyStatus from '../components/HevyStatus.jsx';
 import Tile from '../components/Tile.jsx';
 import { duration, sleepGoal } from '../lib/sleep.js';
 
@@ -172,7 +173,7 @@ function CoachPreview({ focus, onNavigate }) {
   );
 }
 
-export default function TodayPage({ data, plan, daily, onNavigate, nights, nutrition }) {
+export default function TodayPage({ data, plan, daily, onNavigate, nights, nutrition, hevy }) {
   const { readings, completed, focus } = dailySummary(data, plan, daily, nights);
   const { steps, stepsGoal, sleep, workouts } = readings;
   return (
@@ -182,6 +183,7 @@ export default function TodayPage({ data, plan, daily, onNavigate, nights, nutri
         <time dateTime={daily.date}>{fmtLongDay(daily.date)}</time>
       </header>
       <Session data={data} plan={plan} daily={daily} completed={completed} workouts={workouts} onNavigate={onNavigate} />
+      <HevyStatus hevy={hevy} daily={daily} workouts={workouts} completed={completed} />
       <div className="daily-readings">
         <Reading name="Steps" icon={Footprints} value={steps} goal={stepsGoal} format={n => nf(n)}
           open={() => onNavigate('trends', null, 'Activity')} />
