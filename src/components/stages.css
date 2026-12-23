@@ -71,7 +71,25 @@
 }
 .stage-inputs { margin-top: 12px; }
 .stage-clear { margin: 7px auto -8px; color: var(--muted); font-size: 12px; font-weight: 650; }
-.night-log .stage-marker { display: block; color: var(--sleep); text-align: left; font-size: 11px; }
+.stage-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 116px; /* half of the fourth row shows that the list scrolls */
+  overflow-y: auto;
+}
+.stage-times span {
+  padding: 4px 9px;
+  border: 1px solid color-mix(in srgb, var(--stage) 30%, var(--line));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--stage) 14%, var(--surface));
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.night-log .stage-marker { display: block; text-align: left; font-size: 11px; }
 @media (max-width: 380px) {
   .stage-actions button { font-size: 12px; padding: 0 8px; }
   .stage-date { gap: 0; font-size: 12px; }

@@ -79,11 +79,11 @@
   color: var(--muted);
   font-size: 13px;
 }
-.trend-detail > div { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.trend-detail > div:first-child { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
 .trend-detail strong { color: var(--ink); font-size: 15px; }
 .trend-detail b { margin-left: auto; font: 650 20px 'Sora Variable', sans-serif; letter-spacing: -.04em; color: var(--ink); }
 .trend-detail p { margin-top: 4px; }
-.trend-times { max-height: 80px; overflow-y: auto; margin-top: 8px; color: var(--ink); font-size: 12px; }
+.trend-times { margin-top: 10px; }
 @container (min-width: 480px) {
   .trend-bars button { flex-basis: 10%; }
 }

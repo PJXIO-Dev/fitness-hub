@@ -84,7 +84,11 @@
 .night-selection > div { flex: 1; text-align: center; font-size: 12px; }
 .night-selection strong { display: block; font-size: 15px; color: var(--ink); }
 .night-selection button { width: 44px; display: grid; place-items: center; color: var(--ink); }
-.night-periods { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 12px; max-height: 65px; overflow-y: auto; margin-top: 5px; }
+.night-periods { justify-content: center; margin-top: 8px; }
+@container (max-width: 420px) {
+  /* Keep the start, middle and end times; five do not fit. */
+  .night-timeline figcaption span:nth-child(even) { visibility: hidden; }
+}
 @container (max-width: 340px) {
   .night-rings { gap: 7px; }
   .night-rings button { padding: 10px 9px; font-size: 12px; }

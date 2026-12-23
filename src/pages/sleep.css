@@ -18,9 +18,9 @@
   letter-spacing: -.055em;
 }
 .night-sky { position: absolute; inset: auto 0 0 auto; width: auto; height: 105%; max-width: 80%; z-index: -1; }
-.night-range { display: flex; background: var(--track); padding: 4px; border-radius: 18px; }
-.night-range button { flex: 1; min-height: 44px; border-radius: 14px; font-size: 14px; color: var(--muted); font-weight: 700; }
-.night-range [aria-pressed=true] { color: var(--ink); background: var(--surface); box-shadow: 0 2px 6px var(--shadow); }
+.night-range { display: flex; gap: 2px; background: var(--surface); border: 1px solid var(--line); padding: 3px; border-radius: 16px; }
+.night-range button { flex: 1; min-height: 44px; border-radius: 12px; font-size: 13px; color: var(--muted); font-weight: 700; }
+.night-range [aria-pressed=true] { color: var(--sleep); background: var(--sleep-soft); }
 .night-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px; color: var(--muted); }
 .night-stats strong { display: block; font-size: clamp(19px, 5vw, 26px); color: var(--ink); letter-spacing: -.04em; }
 .night-stats small { font-size: 12px; letter-spacing: 0; }

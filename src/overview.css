@@ -52,6 +52,7 @@
   background:
     linear-gradient(90deg, #0a0e0c 0, #090d0bce 34%, transparent 76%),
     var(--session-photo, url('./training.webp')) 62% 25% / cover;
+  mask-image: linear-gradient(90deg, transparent, black 12px); /* hides the photo's left edge */
 }
 .next-session.photo-back { --session-photo: url('./training.webp'); }
 .next-session.photo-chest { --session-photo: url('./session-chest.webp'); }
@@ -203,6 +204,8 @@
   font: 650 clamp(20px, 13cqw, 33px)/1.25 'Sora Variable', sans-serif;
   letter-spacing: -.055em;
 }
+.reading-body .is-empty { color: var(--muted); }
+.reading-body small { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
 .reading .progress-ring { max-width: 36%; }
 .reading .ring-center b { font-size: clamp(11px, 6.4cqw, 15px); letter-spacing: -.025em; }
 .coach-preview {
@@ -234,6 +237,8 @@
   letter-spacing: -.035em;
   margin: 19px 0 0;
 }
+.coach-preview p { margin-top: 5px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.coach-preview p::first-letter { text-transform: uppercase; }
 
 @media (max-width: 900px) {
   .overview { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -250,7 +255,7 @@
     max-width: 580px;
     margin-inline: auto;
   }
-  .today-heading { margin: 0 2px 2px; }
+  .today-heading { margin: 0 0 2px; }
   .today-heading time { font-size: 13px; }
   .next-session::before { left: 17%; background-position: center, 58% 22%; }
   .next-session h2 { max-width: 67%; font-size: clamp(21px, 5.55vw, 28px); margin: 9px 0 5px; }

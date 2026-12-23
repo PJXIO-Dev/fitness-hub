@@ -58,6 +58,7 @@
   line-height: 1.45;
 }
 .exercise-target small { display: block; margin-top: 3px; }
+.exercise-target small::first-letter { text-transform: uppercase; }
 .training-page .exercise-sheet { padding-block: 15px 9px; }
 .sheet-heading { justify-content: space-between; margin-bottom: 3px; }
 .sheet-heading button:hover, .restore-workout:hover { text-decoration: underline; }

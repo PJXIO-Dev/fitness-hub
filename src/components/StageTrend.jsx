@@ -1,12 +1,11 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { ChartNoAxesColumn } from 'lucide-react';
 import { Card, SectionTitle } from './Card.jsx';
-import { fmtDay, fmtLongDay } from '../lib/fitness.js';
+import { fmtClock as clock, fmtDay, fmtLongDay } from '../lib/fitness.js';
 import { duration } from '../lib/sleep.js';
 import { stageCards } from '../lib/stages.js';
+import './stages.css';
 import './stage-trend.css';
-
-const clock = time => new Date(time).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
 function StageDetail({ stage, date, night, average }) {
   const minutes = night?.[stage.id];
@@ -21,7 +20,7 @@ function StageDetail({ stage, date, night, average }) {
       <p>{minutes == null ? 'Not recorded' : stage.id === 'awake' ? 'Excluded from sleep' :
         Math.round(minutes * 100 / night.asleep) + '% of sleep'}
         {' · '}Avg {duration(average)}</p>
-      {intervals.length > 0 && <div className="trend-times">
+      {intervals.length > 0 && <div className="trend-times stage-times">
         {intervals.map(([, start, end]) => <span key={start}>{clock(start)} – {clock(end)}</span>)}
       </div>}
     </div>

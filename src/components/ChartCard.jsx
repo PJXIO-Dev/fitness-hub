@@ -12,6 +12,7 @@ import {
   YAxis,
 } from 'recharts';
 import { Card, Delta } from './Card.jsx';
+import { axisTicks } from '../lib/axis.js';
 import { fmtDay, isNum, nf } from '../lib/fitness.js';
 
 function ChartTooltip({ active, payload, unit, digits, xKey }) {
@@ -46,19 +47,21 @@ export default function ChartCard({
   goal,
   goalLabel,
   goodWhen = 'up',
-  domain,
   height = 170,
   showDelta = true,
-  latestLabel,
 }) {
   const gid = `g-${useId().replace(/:/g, '')}`;
   const values = data.map((d) => d[yKey]).filter(isNum);
-  const last = values.at(-1);
+  const latest = data.findLast((d) => isNum(d[yKey]));
+  const last = latest?.[yKey];
   const first = values[0];
   const delta = last != null && first != null ? last - first : null;
   const min = values.length ? Math.min(...values) : null;
   const max = values.length ? Math.max(...values) : null;
   const mean = values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
+
+  const ticks = axisTicks(isNum(goal) ? [...values, goal] : values, { zero: kind === 'bar' });
+  const thousands = ticks.at(-1) >= 10000;
 
   const common = {
     data,
@@ -77,12 +80,14 @@ export default function ChartCard({
         tickMargin={8}
       />
       <YAxis
-        domain={domain || ['auto', 'auto']}
+        domain={[ticks[0], ticks.at(-1)]}
+        ticks={ticks}
+        interval={0}
         tick={{ fill: 'var(--muted)', fontSize: 11, opacity: 1 }}
         axisLine={false}
         tickLine={false}
         width={45}
-        tickFormatter={(v) => (Math.abs(v) >= 10000 ? `${nf(v / 1000)}k` : nf(v, digits))}
+        tickFormatter={(v) => (thousands && v ? `${nf(v / 1000, 1)}k` : nf(v, 2))}
       />
       <Tooltip
         cursor={{ stroke: color, strokeOpacity: 0.25 }}
@@ -114,7 +119,7 @@ export default function ChartCard({
           <div className="chart-value font-display">
             {nf(last, digits)}
             <small>{unit}</small>
-            {latestLabel && <small>· {latestLabel}</small>}
+            {latest && <small>· {fmtDay(latest[xKey])}</small>}
           </div>
           {values.length > 1 && (
             <div className="chart-stats">

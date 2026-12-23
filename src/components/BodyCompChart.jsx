@@ -9,6 +9,7 @@ import {
   YAxis,
 } from 'recharts';
 import { Card } from './Card.jsx';
+import { axisTicks } from '../lib/axis.js';
 import { fmtDay, nf, parseDay } from '../lib/fitness.js';
 
 const isScanned = (src) => typeof src === 'string' && /inbody/i.test(src);
@@ -60,6 +61,7 @@ export default function BodyCompChart({ title, icon: Icon, data, color, unit = '
   if (!rows.length) return null;
   const last = rows[rows.length - 1];
   const prev = rows.length > 1 ? rows[rows.length - 2] : null;
+  const ticks = axisTicks(rows.map((d) => d.value));
   const change = prev ? last.value - prev.value : null;
 
   return (
@@ -108,12 +110,14 @@ export default function BodyCompChart({ title, icon: Icon, data, color, unit = '
               tickMargin={8}
             />
             <YAxis
-              domain={[(min) => Math.floor(min - 1), (max) => Math.ceil(max + 1)]}
+              domain={[ticks[0], ticks.at(-1)]}
+              ticks={ticks}
+              interval={0}
               tick={{ fill: 'var(--muted)', fontSize: 11, opacity: 1 }}
               axisLine={false}
               tickLine={false}
               width={45}
-              tickFormatter={(v) => nf(v, digits)}
+              tickFormatter={(v) => nf(v, 2)}
             />
             <Tooltip cursor={{ stroke: color, strokeOpacity: 0.25 }} content={<BodyTooltip unit={unit} digits={digits} />} />
             <Area

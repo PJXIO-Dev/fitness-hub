@@ -61,7 +61,16 @@ function WorkoutCard({ w, maxVolume, selected }) {
           <small>{d.toLocaleDateString('en-US', { month: 'short' })}</small>
           <b>{d.getDate()}</b>
         </span>
-        <span className="workout-title min-w-0 font-display">{w.title}</span>
+        <span className="min-w-0">
+          <span className="workout-title block font-display">{w.title}</span>
+          {(isNum(w.durationMin) || isNum(w.volumeKg) || sets > 0) && (
+            <span className="workout-meta">
+              {isNum(w.durationMin) && <span><Clock size={13} aria-hidden="true" /> {fmtDuration(w.durationMin)}</span>}
+              {isNum(w.volumeKg) && <span><Weight size={13} aria-hidden="true" /> {nf(w.volumeKg)} kg</span>}
+              {sets > 0 && <span><Layers size={13} aria-hidden="true" /> {sets} sets</span>}
+            </span>
+          )}
+        </span>
         <ChevronDown
           className={`h-5 w-5 shrink-0 text-muted transition-transform ${open ? 'rotate-180' : ''}`}
           aria-hidden="true"
@@ -69,13 +78,6 @@ function WorkoutCard({ w, maxVolume, selected }) {
       </button>
       {open && (
         <div className="workout-body">
-          {(isNum(w.durationMin) || isNum(w.volumeKg) || sets > 0) && (
-            <div className="workout-meta">
-              {isNum(w.durationMin) && <span><Clock size={13} /> {fmtDuration(w.durationMin)}</span>}
-              {isNum(w.volumeKg) && <span><Weight size={13} /> {nf(w.volumeKg)} kg</span>}
-              {sets > 0 && <span><Layers size={13} /> {sets} sets</span>}
-            </div>
-          )}
           {!!groups.length && (
             <div className="workout-chips">
               {groups.map(g => <span key={g.id} className="chip">{g.label} · {g.sets}</span>)}
@@ -137,7 +139,7 @@ function Consistency({ weeks }) {
       <SectionTitle icon={CalendarDays} tone="move" aside={`${total} sessions · ${weeks.length} weeks`}>
         Consistency
       </SectionTitle>
-      <div className="consistency">
+      <div className={'consistency' + (weeks.length <= 6 ? ' has-room' : '')}>
         {weeks.map((w) => (
           <div
             key={w.week}
@@ -189,7 +191,7 @@ export default function WorkoutHistoryPage({ data, plan, daily, nights, workoutI
     <div className="dashboard-grid">
       <header className="page-heading">
         <div className="heading-title">
-          <span className="heading-icon" aria-hidden="true">
+          <span className="heading-icon tone-fuel" aria-hidden="true">
             <Dumbbell size={26} strokeWidth={2.2} />
           </span>
           <h1>Workout history</h1>
@@ -232,10 +234,10 @@ export default function WorkoutHistoryPage({ data, plan, daily, nights, workoutI
 
       {hasItems(workouts) ? (
         <div ref={list} className="workout-log space-y-3">
-          <SectionTitle icon={Dumbbell} tone="move">
-            {months.includes(month) ? 'Workouts this month' : 'Recent workouts'}
-          </SectionTitle>
           <div className="history-pages">
+            <SectionTitle icon={Dumbbell} tone="move">
+              {months.includes(month) ? 'Workouts this month' : 'Recent workouts'}
+            </SectionTitle>
             <span aria-live="polite">{start + 1}–{Math.min(start + pageSize, filtered.length)} of {filtered.length}</span>
             <button aria-label="Newer workouts" disabled={!current} onClick={() => turn(current - 1)}><ChevronLeft size={19} /></button>
             <button aria-label="Older workouts" disabled={current === last} onClick={() => turn(current + 1)}><ChevronRight size={19} /></button>
@@ -268,7 +270,6 @@ export default function WorkoutHistoryPage({ data, plan, daily, nights, workoutI
             color="var(--move)"
             unit="kg"
             showDelta={false}
-            latestLabel={fmtDay(weekly.at(-1)?.week)}
             height={180}
           />
         )}
