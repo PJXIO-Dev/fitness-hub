@@ -8,7 +8,8 @@ import Ring from '../components/Ring.jsx';
 import { fmtLongDay, isNum, nf, pct } from '../lib/fitness.js';
 import { dailySummary } from '../lib/daily.js';
 import { canRepeat } from '../lib/plan.js';
-import { workoutSession, sessionPhoto } from '../lib/session.js';
+import { workoutSession } from '../lib/session.js';
+import { SessionCard } from '../components/SessionCard.jsx';
 import { fmtDuration, trainingSummary } from '../lib/insights.js';
 import { MuscleFocus, PersonalRecords } from '../components/WorkoutHighlights.jsx';
 import HevyStatus from '../components/HevyStatus.jsx';
@@ -31,7 +32,7 @@ function Session({ data, plan, daily, completed, workouts, onNavigate }) {
     onNavigate('training');
   }
   return (
-    <section className={'next-session' + (!completed && resting ? ' rest-day' : '') + ' photo-' + sessionPhoto(title)}>
+    <SessionCard title={title} resting={!completed && resting}>
       <p><Icon size={16} /> {status}</p>
       <h2>{title}</h2>
       {!completed && <div className="session-actions">
@@ -42,7 +43,7 @@ function Session({ data, plan, daily, completed, workouts, onNavigate }) {
         </button>}
         <button className="rest-toggle" onClick={toggleRest}>{resting ? 'Undo rest' : 'Rest today'}</button>
       </div>}
-    </section>
+    </SessionCard>
   );
 }
 
