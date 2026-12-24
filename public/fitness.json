@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T18:45:00+03:00",
+  "lastUpdated": "2026-12-24T11:58:38+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -42,6 +42,80 @@
     "fatG": 18
   },
   "workouts": [
+    {
+      "id": "86c3dd23-eda5-4126-bdc8-beb27d5f0da4",
+      "date": "2026-12-24",
+      "title": "Chest - Biceps & Shrug M2",
+      "durationMin": 43.2,
+      "exercises": [
+        {
+          "name": "Incline Bench Press (Dumbbell)",
+          "sets": [
+            {
+              "type": "warmup",
+              "reps": 10,
+              "weightKg": 30
+            },
+            {
+              "reps": 7,
+              "weightKg": 50
+            },
+            {
+              "reps": 3,
+              "weightKg": 50
+            }
+          ]
+        },
+        {
+          "name": "Decline Bench Press (Machine)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 50
+            },
+            {
+              "reps": 12,
+              "weightKg": 70
+            },
+            {
+              "reps": 8,
+              "weightKg": 70
+            }
+          ]
+        },
+        {
+          "name": "Chest Press (Machine)",
+          "sets": [
+            {
+              "reps": 6,
+              "weightKg": 42
+            },
+            {
+              "reps": 14,
+              "weightKg": 27.5
+            }
+          ]
+        },
+        {
+          "name": "Chest Fly (Machine)",
+          "sets": [
+            {
+              "reps": 11,
+              "weightKg": 55
+            },
+            {
+              "reps": 6,
+              "weightKg": 60
+            },
+            {
+              "reps": 6,
+              "weightKg": 72.5
+            }
+          ]
+        }
+      ],
+      "volumeKg": 4537
+    },
     {
       "id": "6294d699-e68c-417d-af1c-a2d23c53706f",
       "date": "2026-12-23",
@@ -1528,6 +1602,18 @@
       "weightKg": 7.5,
       "reps": 8,
       "date": "2026-12-23"
+    },
+    {
+      "exercise": "Decline Bench Press (Machine)",
+      "weightKg": 70,
+      "reps": 12,
+      "date": "2026-12-24"
+    },
+    {
+      "exercise": "Chest Fly (Machine)",
+      "weightKg": 72.5,
+      "reps": 6,
+      "date": "2026-12-24"
     }
   ],
   "trends": {
@@ -2212,24 +2298,23 @@
       },
       {
         "week": "2026-12-21",
-        "volumeKg": 4528
+        "volumeKg": 9065
       }
     ]
   },
   "coach": {
-    "todayNote": "Last session: Arms & abs M3 on 2026-12-23, 46.7 min, 2,523 kg volume, with PRs on Triceps Rope Pushdown (25 kg x 10), Preacher Curl (Machine) (40 kg x 10), Behind the Back Curl (Cable) (9.5 kg x 10), Triceps Kickback (Cable) (7.5 kg x 8). Daily targets: 2,800 kcal and 140 g protein.",
+    "todayNote": "Last session: Chest - Biceps & Shrug M2 on 2026-12-24, 43.2 min, 4,537 kg volume, with PRs on Decline Bench Press (Machine) (70 kg x 12), Chest Fly (Machine) (72.5 kg x 6). Daily targets: 2,800 kcal and 140 g protein.",
     "weeklyReview": "Body composition: you're starting a lean bulk at about 68.5 kg after a big cut, from 81.9 kg at 28% body fat in Dec 2025 down to 66.7 kg at 15.9% in Oct 2026, while muscle mass held at about 31.5-31.7 kg. Targets are set: 2,800 kcal, 140 g protein, 390 g carbs, 75 g fat, aiming to gain 0.25-0.35 kg per week. Training consistency is strong: at least 3 sessions in each of the last 18 completed weeks, and you've trained every week for 26 weeks (32 workouts in the last 8 weeks, 4.00 per week; 16 in the last 4, 4.0 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 12 (2026-12-12). Key training focus now is bench and row progression: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Give both a clear progression plan, adding reps or small load increases week to week.",
     "nextWorkout": {
-      "title": "Chest - Biceps & Shrug M2",
+      "title": "Quads - Calvs & ABS M2",
       "exercises": [
-        "Incline Bench Press (Dumbbell): 3 working sets of 4-6 reps at 50 kg",
-        "Decline Bench Press (Machine): 2 working sets of 6-8 reps at 70 kg",
-        "Chest Press (Machine): 1 working sets of 12 reps at 35 kg",
-        "Chest Fly (Machine): 3 working sets of 7 reps at 65 kg",
-        "Low Cable Fly Crossovers: 2 working sets of 12 reps at 12.5 kg",
-        "Preacher Curl (Machine): 2 working sets of 10-12 reps at 32 kg",
-        "Preacher Curl (Dumbbell): 2 working sets of 8 reps at 10 kg",
-        "Shrug (Barbell): 2 working sets of 7-12 reps at 50 kg"
+        "Standing Calf Raise (Machine): 3 working sets of 8 reps at 135 kg",
+        "Calf Press (Machine): 3 working sets of 6 reps at 140 kg",
+        "Leg Extension (Machine): 3 working sets of 11 reps at 95 kg",
+        "Leg Press (Machine): 3 working sets of 6 reps at 160 kg",
+        "Hack Squat (Machine): 2 working sets of 8 reps at 40 kg",
+        "Hip Abduction (Machine): 3 working sets of 8 reps at 67 kg",
+        "Hip Adduction (Machine): 3 working sets of 8-10 reps at 87.5 kg"
       ]
     },
     "flags": [
