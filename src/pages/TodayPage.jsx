@@ -41,7 +41,7 @@ function Session({ data, plan, daily, completed, workouts, onNavigate }) {
           {hasPlan ? (session.active || session.checkedSets ? 'Resume workout' : 'Start workout')
             : canRepeat(data) ? 'Choose workout' : 'View training'}
         </button>}
-        <button className="rest-toggle" onClick={toggleRest}>{resting ? 'Undo rest' : 'Rest today'}</button>
+        <button className="rest-toggle" onClick={toggleRest}>{resting ? 'Undo rest' : 'Rest day'}</button>
       </div>}
     </SessionCard>
   );

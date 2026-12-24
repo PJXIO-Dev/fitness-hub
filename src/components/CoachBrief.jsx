@@ -42,7 +42,7 @@ export default function CoachBrief({ daily, summary, onNavigate }) {
       <section className="coach-brief">
         <div className="brief-top">
           <h1><Sparkles size={19} />Coach</h1>
-          {!completed && <button onClick={toggleRest}>{resting ? 'Undo rest' : 'Rest today'}</button>}
+          {!completed && <button onClick={toggleRest}>{resting ? 'Undo rest' : 'Rest day'}</button>}
         </div>
         <div className="brief-lead">
           <p>{resting ? 'Rest day' : completed ? 'After training' : 'Today’s focus'}</p>

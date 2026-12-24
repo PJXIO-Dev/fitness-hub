@@ -43,9 +43,9 @@ test('the published feed can render every dashboard tab', async t => {
       }
       const training = await render('Training');
       assert.doesNotMatch(training, /Start workout|Reopen workout/);
-      assert.match(training, /Rest today/);
+      assert.match(training, />Rest day<\/button>/);
       const finishedTraining = await render('Training', { ...daily, finished: { sets: 1, groups: {}, title: 'Done' } });
-      assert.match(finishedTraining, /Rest today/);
+      assert.match(finishedTraining, />Rest day<\/button>/);
       assert.doesNotMatch(finishedTraining, /Undo rest|Pause/);
       assert.match(await render('Training', { ...daily, resting: true, finished: { sets: 1, groups: {}, title: 'Done' } }), /Undo rest/);
       assert.match(await render('Today'), /Start workout/);
@@ -71,7 +71,7 @@ test('the published feed can render every dashboard tab', async t => {
       for (const label of ['Row · Squat', '900', '1h 10m', 'Muscle focus', 'New lift']) {
         assert.ok(html.includes(label), label);
       }
-      assert.doesNotMatch(html, /Start workout|Rest today|Undo rest|Older lift|2 sets/);
+      assert.doesNotMatch(html, /Start workout|Rest day|Undo rest|Older lift|2 sets/);
       assert.match(html, /daily-readings.*daily-nutrition.*day-workout/s);
     });
     await t.test('Nutrition shows a dated lunch and omits unavailable macro estimates', async () => {
@@ -105,11 +105,11 @@ test('the published feed can render every dashboard tab', async t => {
       assert.match(show(false), /Upper body/);
       assert.match(show(true), /rest-day/);
       assert.match(show(true), /Undo rest/);
-      assert.match(show(false), /Rest today/);
+      assert.match(show(false), />Rest day<\/button>/);
       const done = renderToStaticMarkup(React.createElement(Today, {
         data: sample, daily: { ...daily, finished: { sets: 1, groups: {}, title: 'Done' } },
       }));
-      assert.doesNotMatch(done, /Rest today|Undo rest|Start workout/);
+      assert.doesNotMatch(done, /Rest day|Undo rest|Start workout/);
       assert.doesNotMatch(show(false), /15,260|Daily goals|Body &amp; recovery|Old session|Weekly volume|Recent workouts/);
       const nav = renderToStaticMarkup(React.createElement(Dock, { activeTab: 'today' }));
       assert.equal(nav.match(/<button/g).length, 4);
