@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T15:02:00+03:00",
+  "lastUpdated": "2026-12-24T21:41:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -42,13 +42,22 @@
       "proteinG": 10,
       "carbsG": 45,
       "fatG": 15
+    },
+    {
+      "id": "2026-12-24-2",
+      "time": "21:41",
+      "name": "Shish Tawook with Spicy Potato (garlic sauce)",
+      "kcal": 726,
+      "proteinG": 54,
+      "carbsG": 60,
+      "fatG": 27
     }
   ],
   "macrosToday": {
-    "kcal": 1147,
-    "proteinG": 75,
-    "carbsG": 118,
-    "fatG": 41
+    "kcal": 1873,
+    "proteinG": 129,
+    "carbsG": 178,
+    "fatG": 68
   },
   "workouts": [
     {
