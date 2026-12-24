@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T11:58:38+03:00",
+  "lastUpdated": "2026-12-24T15:02:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -7,7 +7,7 @@
     "targetWeightKg": null
   },
   "today": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "steps": null,
     "stepsGoal": 10000,
     "activeKcal": null,
@@ -26,20 +26,29 @@
   },
   "meals": [
     {
-      "id": "2026-12-23-0",
-      "time": "18:45",
-      "name": "Entrecote Chicken (grilled chicken, entrecote sauce)",
-      "kcal": 514,
-      "proteinG": 51,
-      "carbsG": 37,
-      "fatG": 18
+      "id": "2026-12-24-0",
+      "time": "15:01",
+      "name": "Chicken Scallop with Pasta & Cream Sauce",
+      "kcal": 797,
+      "proteinG": 65,
+      "carbsG": 73,
+      "fatG": 26
+    },
+    {
+      "id": "2026-12-24-1",
+      "time": "15:02",
+      "name": "Falafel fatayer (est.)",
+      "kcal": 350,
+      "proteinG": 10,
+      "carbsG": 45,
+      "fatG": 15
     }
   ],
   "macrosToday": {
-    "kcal": 514,
-    "proteinG": 51,
-    "carbsG": 37,
-    "fatG": 18
+    "kcal": 1147,
+    "proteinG": 75,
+    "carbsG": 118,
+    "fatG": 41
   },
   "workouts": [
     {
