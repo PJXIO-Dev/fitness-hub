@@ -7,7 +7,7 @@ const nutrients = ['kcal', 'proteinG', 'carbsG', 'fatG'];
 const amounts = obj => Object.fromEntries(nutrients.filter(k => isNum(obj?.[k]) && obj[k] >= 0).map(k => [k, obj[k]]));
 const feedDay = data => data.today?.date || data.lastUpdated?.slice(0, 10);
 const historyRows = data => Array.isArray(data.nutritionHistory) ? data.nutritionHistory.filter(d => validDate(d?.date)) : [];
-const mealDay = (meal, fallback) => meal.date || String(meal.id || '').match(/^\d{4}-\d{2}-\d{2}(?=-|$)/)?.[0] || fallback;
+export const mealDay = (meal, fallback) => meal.date || String(meal.id || '').match(/^\d{4}-\d{2}-\d{2}(?=-|$)/)?.[0] || fallback;
 
 export function offsetDay(date, offset) {
   const d = parseDay(date);

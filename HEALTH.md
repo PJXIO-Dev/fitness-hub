@@ -46,3 +46,20 @@ PUT https://api.github.com/repos/PJXIO-Dev/fitness-hub/contents/public/health.js
 ```
 
 Send `{"message": "Health sync", "content": "<base64 of the file>", "sha": "<blob sha from GET>", "branch": "main"}`, and omit `sha` the first time. Keep the token inside the Shortcut on the phone. Never commit it.
+
+# Nutrition to Apple Health
+
+The other direction: the **Fitness Hub Nutrition** shortcut adds logged meals to Apple Health as Dietary Energy, Protein, Carbohydrates and Total Fat, at the time of the meal. It only reads the site, so it needs no token.
+
+- Every deployment writes `nutrition.json` with `scripts/write-nutrition-feed.js`. `fitness.json` keeps one day of meals, so earlier days come from its older versions in Git; the newest version of a day wins. That is why `deploy.yml` checks out the full history.
+- The file covers 7 days, today included. A phone that does not run the shortcut for longer misses the older meals.
+- It includes meals from `logbook.json` and leaves out hidden ones. Meals added on the site reach it only when the site's GitHub sync is connected.
+- The shortcut keeps `fitness-hub-health-log.txt` in iCloud Drive > Shortcuts, one line per meal and nutrient it added. Deleting that file adds the last 7 days again.
+- A meal's id is its date, time and order within that minute, such as `2026-12-20 10:08 #2`. Changing a published meal's time makes it a new meal.
+- Shortcuts can't change or delete Health samples. Correcting or removing a meal after it was added does not reach Health; edit it there.
+
+Build the signed shortcut on a Mac, then open it on the iPhone:
+
+```
+node scripts/build-nutrition-shortcut.js <folder>
+```
