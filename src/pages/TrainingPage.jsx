@@ -95,7 +95,7 @@ function Workout({ data, plan, daily, session, onChangePlan, library, onNavigate
               onNavigate('today');
             }}><Pause size={15} />Pause</button>
           </div> : <div className="session-actions">
-            <button className="rest-toggle" onClick={daily.toggleRest}>{daily.resting ? 'Undo rest' : 'Rest today'}</button>
+            <button className="rest-toggle" onClick={daily.toggleRest}>{daily.resting ? 'Undo rest' : 'Rest day'}</button>
           </div>}
         </SessionCard>
         {active && confirming && (
