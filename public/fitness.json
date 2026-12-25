@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T21:41:00+03:00",
+  "lastUpdated": "2026-12-25T12:44:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -7,7 +7,7 @@
     "targetWeightKg": null
   },
   "today": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "steps": null,
     "stepsGoal": 10000,
     "activeKcal": null,
@@ -26,38 +26,38 @@
   },
   "meals": [
     {
-      "id": "2026-12-24-0",
-      "time": "15:01",
-      "name": "Chicken Scallop with Pasta & Cream Sauce",
-      "kcal": 797,
-      "proteinG": 65,
-      "carbsG": 73,
-      "fatG": 26
+      "id": "2026-12-25-0",
+      "time": "12:44",
+      "name": "Eggs, 3 large (est.)",
+      "kcal": 216,
+      "proteinG": 19,
+      "carbsG": 1,
+      "fatG": 14
     },
     {
-      "id": "2026-12-24-1",
-      "time": "15:02",
-      "name": "Falafel fatayer (est.)",
-      "kcal": 350,
-      "proteinG": 10,
-      "carbsG": 45,
-      "fatG": 15
+      "id": "2026-12-25-1",
+      "time": "12:44",
+      "name": "Tomato, 1 medium (est.)",
+      "kcal": 22,
+      "proteinG": 1,
+      "carbsG": 5,
+      "fatG": 0
     },
     {
-      "id": "2026-12-24-2",
-      "time": "21:41",
-      "name": "Shish Tawook with Spicy Potato (garlic sauce)",
-      "kcal": 726,
-      "proteinG": 54,
-      "carbsG": 60,
-      "fatG": 27
+      "id": "2026-12-25-2",
+      "time": "12:44",
+      "name": "Arabic brown bread, 1 loaf",
+      "kcal": 190,
+      "proteinG": 7,
+      "carbsG": 38,
+      "fatG": 1.5
     }
   ],
   "macrosToday": {
-    "kcal": 1873,
-    "proteinG": 129,
-    "carbsG": 178,
-    "fatG": 68
+    "kcal": 428,
+    "proteinG": 27,
+    "carbsG": 44,
+    "fatG": 15.5
   },
   "workouts": [
     {
