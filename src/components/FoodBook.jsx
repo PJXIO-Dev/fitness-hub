@@ -1,5 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import { ArrowLeft, BookOpen, Bookmark, Plus, Search, X } from 'lucide-react';
+import { ask } from '../lib/confirm.js';
 import { fmtDay, fmtUpdated, isNum, nf } from '../lib/fitness.js';
 import { canSave, foodKey, recentFoods, serving } from '../lib/foodBook.js';
 import { LOGBOOK_REPO } from '../lib/logbookSync.js';
@@ -13,13 +14,18 @@ function details(food) {
     .map(([key, label, unit]) => (key === 'kcal' ? '' : label[0] + ' ') + nf(food[key], 1) + (key === 'kcal' ? ' ' : '') + unit).join(' · ');
 }
 
+const askForget = food => ask({
+  icon: Bookmark, title: 'Remove from saved foods?', name: food.name || 'Food', yes: 'Remove',
+  text: 'It will leave your logbook. Meals you already logged stay.',
+});
+
 export function SaveFood({ food, book }) {
   if (!book || !canSave(food)) return null;
   const item = food.portion || food;
   const saved = book.saved.some(other => foodKey(other) === foodKey(item));
   const label = saved ? 'Remove from saved foods' : 'Save to logbook';
-  function toggle() {
-    if (saved && !window.confirm('Remove “' + (item.name || 'food') + '” from your logbook?')) return;
+  async function toggle() {
+    if (saved && !await askForget(item)) return;
     book.change({ food: item, save: !saved, forget: saved });
   }
   return (
@@ -33,10 +39,8 @@ export function SaveFood({ food, book }) {
 function RemoveFood({ food, book }) {
   if (!book || !canSave(food)) return null;
   const item = food.portion || food;
-  function remove() {
-    if (window.confirm('Remove “' + (item.name || 'food') + '” from your logbook?')) {
-      book.change({ food: item, forget: true });
-    }
+  async function remove() {
+    if (await askForget(item)) book.change({ food: item, forget: true });
   }
   return (
     <button type="button" className="food-forget" aria-label={'Remove ' + (item.name || 'food') + ' from logbook'}
