@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T12:44:00+03:00",
+  "lastUpdated": "2026-12-26T15:12:14+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -60,6 +60,110 @@
     "fatG": 15.5
   },
   "workouts": [
+    {
+      "id": "916670ab-bc80-4e01-bbb2-3fbfd9933e52",
+      "date": "2026-12-26",
+      "title": "Back & triceps M3",
+      "durationMin": 102.8,
+      "exercises": [
+        {
+          "name": "Lat Pulldown (Cable)",
+          "sets": [
+            {
+              "type": "warmup",
+              "reps": 10,
+              "weightKg": 32
+            },
+            {
+              "reps": 7,
+              "weightKg": 61
+            },
+            {
+              "reps": 7,
+              "weightKg": 61
+            },
+            {
+              "reps": 7,
+              "weightKg": 61
+            }
+          ]
+        },
+        {
+          "name": "Back pulldown close grip (Cable)",
+          "sets": [
+            {
+              "reps": 15,
+              "weightKg": 54
+            },
+            {
+              "reps": 6,
+              "weightKg": 61
+            },
+            {
+              "reps": 6,
+              "weightKg": 61
+            }
+          ]
+        },
+        {
+          "name": "Iso-Lateral Row (Machine)",
+          "sets": [
+            {
+              "reps": 8,
+              "weightKg": 100
+            },
+            {
+              "reps": 12,
+              "weightKg": 70
+            },
+            {
+              "reps": 8,
+              "weightKg": 80
+            }
+          ]
+        },
+        {
+          "name": "Seated Cable Row - V Grip (Cable)",
+          "sets": [
+            {
+              "reps": 6,
+              "weightKg": 65
+            },
+            {
+              "reps": 6,
+              "weightKg": 65
+            }
+          ]
+        },
+        {
+          "name": "Triceps Pushdown",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 18
+            },
+            {
+              "reps": 8,
+              "weightKg": 28
+            }
+          ]
+        },
+        {
+          "name": "Pullover (Machine)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 40
+            },
+            {
+              "reps": 6,
+              "weightKg": 50
+            }
+          ]
+        }
+      ],
+      "volumeKg": 7067
+    },
     {
       "id": "86c3dd23-eda5-4126-bdc8-beb27d5f0da4",
       "date": "2026-12-24",
@@ -1632,6 +1736,18 @@
       "weightKg": 72.5,
       "reps": 6,
       "date": "2026-12-24"
+    },
+    {
+      "exercise": "Iso-Lateral Row (Machine)",
+      "weightKg": 100,
+      "reps": 8,
+      "date": "2026-12-26"
+    },
+    {
+      "exercise": "Pullover (Machine)",
+      "weightKg": 50,
+      "reps": 6,
+      "date": "2026-12-26"
     }
   ],
   "trends": {
@@ -2316,12 +2432,12 @@
       },
       {
         "week": "2026-12-21",
-        "volumeKg": 9065
+        "volumeKg": 16132
       }
     ]
   },
   "coach": {
-    "todayNote": "Last session: Chest - Biceps & Shrug M2 on 2026-12-24, 43.2 min, 4,537 kg volume, with PRs on Decline Bench Press (Machine) (70 kg x 12), Chest Fly (Machine) (72.5 kg x 6). Daily targets: 2,800 kcal and 140 g protein.",
+    "todayNote": "Last session: Back & triceps M3 on 2026-12-26, 102.8 min, 7,067 kg volume, with PRs on Iso-Lateral Row (Machine) (100 kg x 8), Pullover (Machine) (50 kg x 6). Daily targets: 2,800 kcal and 140 g protein.",
     "weeklyReview": "Body composition: you're starting a lean bulk at about 68.5 kg after a big cut, from 81.9 kg at 28% body fat in Dec 2025 down to 66.7 kg at 15.9% in Oct 2026, while muscle mass held at about 31.5-31.7 kg. Targets are set: 2,800 kcal, 140 g protein, 390 g carbs, 75 g fat, aiming to gain 0.25-0.35 kg per week. Training consistency is strong: at least 3 sessions in each of the last 18 completed weeks, and you've trained every week for 26 weeks (32 workouts in the last 8 weeks, 4.00 per week; 16 in the last 4, 4.0 per week). Recent bests: leg press 160 kg x 12 (2026-11-23) and standing calf raise 135 kg x 12 (2026-12-12). Key training focus now is bench and row progression: barbell bench has stayed around 40-45 kg since late 2025, and barbell bent-over row peaked at 45 kg x 12 in Dec 2025 and has mostly been 30-40 kg since. Give both a clear progression plan, adding reps or small load increases week to week.",
     "nextWorkout": {
       "title": "Quads - Calvs & ABS M2",
