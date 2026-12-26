@@ -67,7 +67,7 @@ export default function StageTrend({ days, nights }) {
         {available.map(({ id, label, color }) => (
           <button type="button" key={id} aria-pressed={id === stage.id}
             onClick={() => { setStageId(id); revealDetail(); }}>
-            <i style={{ background: color }} />{id === 'unspecified' ? 'Other' : label}
+            <i style={{ background: color }} />{label}
           </button>
         ))}
       </div>

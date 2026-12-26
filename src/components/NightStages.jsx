@@ -12,7 +12,7 @@ const stageText = {
   rem: 'Rapid eye movement',
   core: 'Light sleep',
   deep: 'Deep sleep',
-  unspecified: 'Unclassified sleep',
+  unspecified: 'Asleep, stage not recorded',
 };
 
 function Timeline({ rows, timeline, selected, choose }) {
@@ -24,7 +24,7 @@ function Timeline({ rows, timeline, selected, choose }) {
     <figure className="night-timeline" aria-label="Recorded sleep intervals">
       {rows.map(({ id, label, color }) => (
         <div className="night-lane" key={id} style={{ '--stage': color }}>
-          <span>{id === 'unspecified' ? 'Other' : label}</span>
+          <span>{label}</span>
           <div>
             {timeline.map(([key, start, end], i) => {
               if (key !== id) return null;

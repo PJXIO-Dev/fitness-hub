@@ -38,6 +38,16 @@ test('health feed overrides feed steps and sleep for the dates it covers', () =>
   assert.equal(merged.trends.steps[0].value, 9000);
 });
 
+test('a longer night synced by the shortcut replaces the feed total, a shorter or manual one does not', () => {
+  const days = healthDays({ days: [{ date: '2026-12-17', asleepMinutes: 366 }] });
+  const hours = night => withPublishedHealth(feed, days, { '2026-12-17': night });
+  const synced = hours({ asleep: 510, shortcut: true });
+  assert.equal(synced.today.sleepHours, 510 / 60);
+  assert.equal(synced.trends.sleep.at(-1).value, 510 / 60);
+  assert.equal(hours({ asleep: 300, shortcut: true }).today.sleepHours, 366 / 60);
+  assert.equal(hours({ asleep: 510 }).today.sleepHours, 366 / 60);
+});
+
 test('health feed leaves the dashboard untouched when it is empty', () => {
   assert.equal(withPublishedHealth(feed, {}), feed);
   assert.equal(withPublishedHealth(null, { '2026-12-17': { steps: 1 } }), null);

@@ -5,7 +5,7 @@ export const stages = [
   { id: 'rem', label: 'REM', color: '#35c8db' },
   { id: 'core', label: 'Core', color: '#3585f9' },
   { id: 'deep', label: 'Deep', color: '#6461db' },
-  { id: 'unspecified', label: 'Unspecified', color: '#9da7b4' },
+  { id: 'unspecified', label: 'No stage', color: '#9da7b4' },
 ];
 
 export const stageCards = ['core', 'deep', 'rem', 'awake', 'unspecified'].map(id => stages.find(s => s.id === id));
