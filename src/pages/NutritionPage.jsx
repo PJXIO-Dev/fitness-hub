@@ -5,6 +5,7 @@ import EmptyState from '../components/EmptyState.jsx';
 import { RemoveMeal, RemovedMeals } from '../components/MealActions.jsx';
 import FoodBook, { SaveFood } from '../components/FoodBook.jsx';
 import Ring from '../components/Ring.jsx';
+import { ask } from '../lib/confirm.js';
 import { fmtDay, fmtTime, fmtUpdated, isNum, nf, parseDay, pct } from '../lib/fitness.js';
 import { loggedDay, mealsNewestFirst, nutritionEntries, nutritionWeek, offsetDay } from '../lib/nutrition.js';
 import { validDate } from '../lib/stages.js';
@@ -212,6 +213,8 @@ export default function NutritionPage({ data, daily, nutrition }) {
   const [message, setMessage] = useState('');
   const [notice, notify] = useState('');
   const bookDialog = useRef(null);
+  const latest = useRef(nutrition);
+  latest.current = nutrition;
   React.useEffect(() => {
     if (!notice) return;
     const timer = setTimeout(() => notify(''), 3000);
@@ -228,9 +231,13 @@ export default function NutritionPage({ data, daily, nutrition }) {
     if (!validDate(value) || value > today) return;
     setDate(value === today ? null : value);
   }
-  function clearArchive() {
-    if (!window.confirm('Clear nutrition history saved in this browser? Synced meals, manual entries and saved foods will stay available.')) return;
-    setMessage(nutrition.clear() ? 'Saved history cleared.' : 'Could not clear browser storage.');
+  async function clearArchive() {
+    if (!await ask({
+      icon: History, title: 'Clear saved history?', yes: 'Clear',
+      text: 'This clears the nutrition history saved in this browser. Synced meals, manual entries and saved foods stay.',
+    })) return;
+    // The feed may have refreshed while the question was open.
+    setMessage(latest.current.clear() ? 'Saved history cleared.' : 'Could not clear browser storage.');
   }
 
   return (

@@ -1,14 +1,17 @@
 import React from 'react';
 import { ChevronDown, Trash2, Undo2 } from 'lucide-react';
+import { ask } from '../lib/confirm.js';
 import { fmtDay, fmtTime, nf } from '../lib/fitness.js';
 
 export function RemoveMeal({ meal, book, date }) {
   if (!book) return null;
   const label = 'Remove ' + (meal.name || 'meal') + (meal.time ? ' · ' + fmtTime(meal.time) : '');
-  function remove() {
-    const message = 'Remove “' + (meal.name || 'Meal') + '” from ' + fmtDay(date) + ' intake?' +
-      (meal.local ? ' Saved foods will stay in your logbook.' : ' This only changes your intake in this browser.');
-    if (window.confirm(message)) {
+  async function remove() {
+    if (await ask({
+      icon: Trash2, title: 'Remove from ' + fmtDay(date) + '?', name: meal.name || 'Meal', yes: 'Remove',
+      text: meal.local ? 'This entry will be deleted. Saved foods stay in your logbook.'
+        : 'It won’t count toward your intake. You can restore it under Removed meals.',
+    })) {
       book.change(meal.local ? { date, removeId: meal.id } : { date, hide: meal });
     }
   }

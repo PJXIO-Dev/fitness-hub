@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
-import { ChevronLeft, Moon, RefreshCw, Sun, UserRound, WifiOff } from 'lucide-react';
+import { BedDouble, ChevronLeft, Moon, RefreshCw, Sun, UserRound, WifiOff } from 'lucide-react';
 import { readStages, saveStages, stageNights } from './lib/stages.js';
 import useDailyPlan from './lib/useDailyPlan.js';
 import useFoodBook from './lib/useFoodBook.js';
@@ -12,7 +12,9 @@ import usePublishedHealth from './lib/usePublishedHealth.js';
 import { healthNights, withPublishedHealth } from './lib/health.js';
 import { mergeShortcutSleep, parseShortcutSleep } from './lib/shortcutSleep.js';
 import { sleepResult } from './lib/syncNotice.js';
+import { ask } from './lib/confirm.js';
 import BottomDock from './components/BottomDock.jsx';
+import ConfirmDialog from './components/ConfirmDialog.jsx';
 import { Card } from './components/Card.jsx';
 import { LogoMark } from './components/Icons.jsx';
 import SyncNotice from './components/SyncNotice.jsx';
@@ -111,16 +113,16 @@ export default function App() {
   const data = synced && { ...synced, localMeals: book.days, hiddenMeals: book.hidden };
 
   useEffect(() => {
-    function receiveSleep() {
+    async function receiveSleep() {
       const fragment = location.hash;
       if (!fragment.startsWith('#sleep-v1=')) return;
       history.replaceState(history.state, '', location.pathname + location.search);
       setPage({ tab: 'today' });
       window.scrollTo({ top: 0, behavior: 'instant' });
-      const sleep = saveSleep(fragment);
+      const sleep = await saveSleep(fragment);
       if (sleep) setSync({ at: Date.now(), sleep });
     }
-    function saveSleep(fragment) {
+    async function saveSleep(fragment) {
       let received;
       try {
         received = parseShortcutSleep(decodeURIComponent(fragment));
@@ -130,7 +132,10 @@ export default function App() {
       try {
         const key = 'fitness-hub-sleep-pair';
         if (localStorage.getItem(key) !== received.pairing) {
-          if (!window.confirm('Did you just run Fitness Hub Sleep? Allow this shortcut to save sleep intervals in this browser on future runs?')) {
+          if (!await ask({
+            icon: BedDouble, tone: 'ok', title: 'Save sleep from your iPhone?', yes: 'Allow', no: 'Not now', must: true,
+            text: 'Did you just run Fitness Hub Sync? Allow it to save sleep in this browser, now and on future runs.',
+          })) {
             return null;
           }
           localStorage.setItem(key, received.pairing);
@@ -303,6 +308,7 @@ export default function App() {
           </PageBoundary>
         )}
       </main>
+      <ConfirmDialog />
     </>
   );
 }
