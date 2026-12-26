@@ -98,7 +98,7 @@ export default function App() {
   const hevy = useHevyRuns(reloadKey, () => setReloadKey((k) => k + 1));
   const publishedNights = React.useMemo(() => ({ ...published, ...healthNights(health) }), [published, health]);
   const synced = React.useMemo(
-    () => withPublishedHealth(withPublishedSleep(feed, published, savedStages), health),
+    () => withPublishedHealth(withPublishedSleep(feed, published, savedStages), health, savedStages),
     [feed, published, savedStages, health],
   );
   // Keep local meals separate so a feed refresh cannot re-archive and double-count them.

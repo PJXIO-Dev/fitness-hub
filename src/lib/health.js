@@ -33,7 +33,9 @@ export function healthNights(days) {
 
 // The automated feed wins over fitness.json and sleep.json for the dates it covers.
 // Locally saved nights still take precedence; stageNights() applies them last.
-export function withPublishedHealth(data, days) {
+// The feed's total only counts staged sleep. The shortcut's own intervals can hold more, and a night
+// only grows as the watch syncs, so the longer of the two is the complete one.
+export function withPublishedHealth(data, days, saved = {}) {
   if (!data) return data;
   const entries = Object.entries(days || {});
   if (!entries.length) return data;
@@ -46,7 +48,8 @@ export function withPublishedHealth(data, days) {
       if (today?.date === date) today = { ...today, steps: day.steps };
     }
     if (isNum(day.asleepMinutes)) {
-      const value = day.asleepMinutes / 60;
+      const synced = saved[date]?.shortcut && validMinutes(saved[date].asleep) ? saved[date].asleep : 0;
+      const value = Math.max(day.asleepMinutes, synced) / 60;
       sleep.set(date, { ...sleep.get(date), date, value });
       if (today?.date === date) today = { ...today, sleepHours: value };
     }

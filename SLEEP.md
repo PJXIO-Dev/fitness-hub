@@ -10,6 +10,10 @@ Tap a ring to see the stage duration and any recorded time ranges. Rings show th
 
 In Stage trend, choose a stage and tap a night. Swipe sideways for earlier dates in longer ranges. The average includes recorded zeros and skips missing readings. Sleep percentages in this chart exclude Awake.
 
+## Intervals from the shortcut
+
+Fitness Hub Sync opens the site with one `stage|start|end` line per sample. Sleep the watch recorded without stages has the value `Asleep`; send it too, or the night comes up short of Apple Health. The site shows it as **No stage**, and ignores it wherever a stage or Awake covers the same minutes. In the shortcut's section C2, the last block handles both: **If StageText contains `A`** (only Awake and Asleep do) with the text `StageText|StartISO|EndISO`.
+
 ## Optional feed support
 
 A Shortcut or other feed producer can supply totals for each wake date. This repository does not control the Shortcut. The following example uses synthetic minutes.

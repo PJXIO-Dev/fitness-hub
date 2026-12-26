@@ -31,6 +31,7 @@
 ## How the dashboard uses it
 
 - Steps and sleep in `health.json` override `fitness.json` and `sleep.json` for the dates it covers.
+- The shortcut's `asleepMinutes` adds up Core, Deep and REM only. When the same shortcut has also sent a longer night to this browser, that total is used.
 - Nights imported or added locally still win. Remove them under Sleep → Manage local data to see the feed value.
 - The file is read when the page opens, on refresh, when the tab becomes visible, and every five minutes.
 - A missing file means the sync is not set up and shows nothing. A malformed file is ignored.

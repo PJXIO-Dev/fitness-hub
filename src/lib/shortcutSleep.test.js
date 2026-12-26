@@ -26,6 +26,18 @@ test('shortcut preserves overnight times, skips In Bed and counts Awake separate
   assert.deepEqual(mergeShortcutSleep(manual, nights), manual);
   assert.equal(withPublishedSleep({ today: { date: '2026-12-15' } }, {}, saved).today.sleepHours, 3);
 });
+test('sleep without stages counts toward the night, except where a stage or Awake covers it', () => {
+  const morning = [
+    'Asleep|2026-12-15T07:00:00+03:00|2026-12-15T08:30:00+03:00',
+    'Awake|2026-12-15T07:20:00+03:00|2026-12-15T07:30:00+03:00',
+    'Asleep|2026-12-15T01:00:00+03:00|2026-12-15T02:45:00+03:00',
+  ];
+  const n = parseShortcutSleep(fragment([sample, ...morning].join('\n')), now).nights['2026-12-15'];
+  assert.deepEqual(n.timeline.map(t => t[0]), ['core','awake','deep','rem','unspecified','awake','unspecified']);
+  assert.equal(n.unspecified, 80);
+  assert.equal(n.asleep, 260);
+  assert.equal(n.awake, 25);
+});
 test('invalid or empty transfers cannot replace existing nights', () => {
   for (const input of ['', 'Core|bad|bad', sample.replace('REM|','Unknown|'), sample.replace('02:45','01:45')]) {
     assert.throws(() => parseShortcutSleep(fragment(input), now));
