@@ -14,6 +14,8 @@ In Stage trend, choose a stage and tap a night. Swipe sideways for earlier dates
 
 Fitness Hub Sync opens the site with one `stage|start|end` line per sample. Sleep the watch recorded without stages has the value `Asleep`; send it too, or the night comes up short of Apple Health. The site shows it as **No stage**, and ignores it wherever a stage or Awake covers the same minutes. In the shortcut's section C2, the last block handles both: **If StageText contains `A`** (only Awake and Asleep do) with the text `StageText|StartISO|EndISO`.
 
+The site then opens on Today with a bar that lists what the run updated. Sleep is known at once, because it came with the link. For steps, the page reads `health.json` straight from GitHub for up to 75 seconds, and calls them updated only when the file's `updated` time belongs to this run.
+
 ## Optional feed support
 
 A Shortcut or other feed producer can supply totals for each wake date. This repository does not control the Shortcut. The following example uses synthetic minutes.

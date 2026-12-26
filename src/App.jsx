@@ -11,9 +11,11 @@ import { withPublishedSleep } from './lib/sleep.js';
 import usePublishedHealth from './lib/usePublishedHealth.js';
 import { healthNights, withPublishedHealth } from './lib/health.js';
 import { mergeShortcutSleep, parseShortcutSleep } from './lib/shortcutSleep.js';
+import { sleepResult } from './lib/syncNotice.js';
 import BottomDock from './components/BottomDock.jsx';
 import { Card } from './components/Card.jsx';
 import { LogoMark } from './components/Icons.jsx';
+import SyncNotice from './components/SyncNotice.jsx';
 import TodayPage from './pages/TodayPage.jsx';
 import NutritionPage from './pages/NutritionPage.jsx';
 import CoachPage from './pages/CoachPage.jsx';
@@ -87,14 +89,15 @@ export default function App() {
   const [{ tab, workoutId, section }, setPage] = useState({ tab: 'today' });
   const [feed, setData] = useState(null);
   const [savedStages, setSavedStages] = useState(readStages);
-  const [sleepNotice, setSleepNotice] = useState('');
+  const [sync, setSync] = useState(null); // what the iPhone shortcut just sent: { at, sleep }
   const [choice, setChoice] = useState(readChoice);
   const [status, setStatus] = useState('loading'); // 'loading' | 'ready' | 'error'
   const [reloadKey, setReloadKey] = useState(0);
   const [updateReady, setUpdateReady] = useState(false);
   const daily = useDailyPlan();
   const { nights: published, failed: sleepFailed } = usePublishedSleep(reloadKey, daily.date);
-  const { days: health, failed: healthFailed } = usePublishedHealth(reloadKey, daily.date);
+  const healthSync = usePublishedHealth(reloadKey, daily.date, sync?.at);
+  const { days: health, failed: healthFailed } = healthSync;
   const hevy = useHevyRuns(reloadKey, () => setReloadKey((k) => k + 1));
   const publishedNights = React.useMemo(() => ({ ...published, ...healthNights(health) }), [published, health]);
   const synced = React.useMemo(
@@ -112,31 +115,32 @@ export default function App() {
       const fragment = location.hash;
       if (!fragment.startsWith('#sleep-v1=')) return;
       history.replaceState(history.state, '', location.pathname + location.search);
-      setPage({ tab: 'sleep' });
-      let sync;
+      setPage({ tab: 'today' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      const sleep = saveSleep(fragment);
+      if (sleep) setSync({ at: Date.now(), sleep });
+    }
+    function saveSleep(fragment) {
+      let received;
       try {
-        sync = parseShortcutSleep(decodeURIComponent(fragment));
+        received = parseShortcutSleep(decodeURIComponent(fragment));
       } catch (error) {
-        setSleepNotice(error.message);
-        return;
+        return { error: error.message };
       }
       try {
         const key = 'fitness-hub-sleep-pair';
-        if (localStorage.getItem(key) !== sync.pairing) {
+        if (localStorage.getItem(key) !== received.pairing) {
           if (!window.confirm('Did you just run Fitness Hub Sleep? Allow this shortcut to save sleep intervals in this browser on future runs?')) {
-            setSleepNotice('Sleep sync cancelled.');
-            return;
+            return null;
           }
-          localStorage.setItem(key, sync.pairing);
+          localStorage.setItem(key, received.pairing);
         }
-        const next = mergeShortcutSleep(readStages(), sync.nights);
+        const next = mergeShortcutSleep(readStages(), received.nights);
         saveStages(next);
         setSavedStages(next);
-        const latest = Object.keys(sync.nights).sort().at(-1);
-        setSleepNotice(next[latest].shortcut ? 'Sleep synced through ' + latest + ' on this device.'
-          : 'Kept your existing local entry for ' + latest + '.');
+        return sleepResult(next, received.nights);
       } catch {
-        setSleepNotice('Sleep could not be saved. Allow browser storage and run the shortcut again.');
+        return { error: 'Couldn’t be saved. Allow browser storage and run the shortcut again.' };
       }
     }
     receiveSleep();
@@ -263,7 +267,7 @@ export default function App() {
             <button type="button" title="Reload with the latest version" onClick={() => reloadWithCacheBuster()}>Reload</button>
           </p>
         )}
-        {tab === 'sleep' && sleepNotice && <p role="status" className="mb-3 text-sm text-muted">{sleepNotice}</p>}
+        {tab === 'today' && sync && <SyncNotice sync={sync} health={healthSync} today={daily.date} onClose={() => setSync(null)} />}
         {status === 'loading' && !data && <LoadingState />}
         {status === 'error' && !data && <ErrorState onRetry={() => setReloadKey((k) => k + 1)} />}
         {status === 'error' && data && (
