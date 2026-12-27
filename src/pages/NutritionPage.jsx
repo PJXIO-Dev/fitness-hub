@@ -52,10 +52,23 @@ function DateBar({ selected, today, dates, entries, select }) {
   const yesterday = offsetDay(today, -1);
   const label = selected === today ? 'Today' : selected === yesterday ? 'Yesterday' :
     fmtDay(selected, { weekday: 'long' });
+  // The strip slides in from the side the new week lies on.
+  const [shown, setShown] = useState({ start: dates[0] });
+  if (shown.start !== dates[0]) setShown({ start: dates[0], from: dates[0] < shown.start ? 'left' : 'right' });
+  const slide = weeks => select(offsetDay(selected, 7 * weeks));
+  const touch = useRef(null);
+  function endSwipe(event) {
+    const { clientX, clientY } = event.changedTouches[0];
+    const x = clientX - touch.current.x;
+    const y = clientY - touch.current.y;
+    if (Math.abs(x) < 45 || Math.abs(x) < 2 * Math.abs(y)) return;
+    event.preventDefault(); // The finger must not also pick the day it lifts from.
+    slide(x > 0 ? -1 : 1);
+  }
   return (
     <section className="food-calendar wide-card" aria-label="Nutrition history">
       <div className="date-controls">
-        <button aria-label="Previous day" onClick={() => select(offsetDay(selected, -1))}><ChevronLeft size={19} /></button>
+        <button aria-label="Previous week" onClick={() => slide(-1)}><ChevronLeft size={19} /></button>
         <label className="calendar-picker">
           <CalendarDays size={17} />
           <span aria-live="polite">{label}, {fmtDay(selected, {
@@ -64,10 +77,11 @@ function DateBar({ selected, today, dates, entries, select }) {
           <input aria-label="Choose nutrition date" type="date" max={today} value={selected}
             onChange={event => select(event.target.value)} />
         </label>
-        <button aria-label="Next day" disabled={selected === today}
-          onClick={() => select(offsetDay(selected, 1))}><ChevronRight size={19} /></button>
+        <button aria-label="Next week" disabled={dates.includes(today)}
+          onClick={() => slide(1)}><ChevronRight size={19} /></button>
       </div>
-      <div className="food-days" role="group" aria-label="Select day">
+      <div key={dates[0]} className={'food-days' + (shown.from ? ' from-' + shown.from : '')} role="group" aria-label="Select day"
+        onTouchStart={({ touches: [{ clientX: x, clientY: y }] }) => { touch.current = { x, y }; }} onTouchEnd={endSwipe}>
         {dates.map(date => (
           <button key={date} aria-pressed={date === selected}
             aria-label={fmtDay(date, { weekday: 'long', month: 'long', day: 'numeric' }) +

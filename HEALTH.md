@@ -1,6 +1,6 @@
-# Automated steps and sleep feed
+# Automated steps, sleep and weight feed
 
-`public/health.json` is an optional file an iOS Shortcut can write a few times a day. It carries only steps and sleep, so a sync never overwrites the workouts, meals and trends that live in `fitness.json`.
+`public/health.json` is an optional file an iOS Shortcut can write a few times a day. It carries only steps, sleep and weight, so a sync never overwrites the workouts, meals and trends that live in `fitness.json`.
 
 ## Shape
 
@@ -18,20 +18,23 @@
       "rem": 77,
       "awake": 18
     }
-  ]
+  ],
+  "weights": ["2026-12-17 07:12|67.9|kg", "2026-12-16 07:30|67.8|kg"]
 }
 ```
 
 - `date` is the calendar date for steps and the wake date for sleep, as `YYYY-MM-DD`.
 - `steps` and `asleepMinutes` are whole numbers. `asleepMinutes` excludes awake time and time in bed.
 - `core`, `deep`, `rem` and `awake` are optional minutes; send them when the Shortcut can read sleep stages.
-- Send one entry per day. Dates the file does not mention keep their `fitness.json` values.
+- `weights` is optional: one `YYYY-MM-DD HH:mm|value|unit` text per weigh-in, in any order. The unit is `kg`, `lb` or `st`. Lines the site can't read are skipped.
+- Send one entry per day in `days`. Dates the file does not mention keep their `fitness.json` values.
 - A run after midnight has no sleep for the new date yet. Read the file first and keep the existing `asleepMinutes` for that date instead of dropping it.
 
 ## How the dashboard uses it
 
 - Steps and sleep in `health.json` override `fitness.json` and `sleep.json` for the dates it covers.
 - The shortcut's `asleepMinutes` adds up Core, Deep and REM only. When the same shortcut has also sent a longer night to this browser, that total is used.
+- The first weigh-in of a day counts, because morning weights compare best. It replaces the `fitness.json` weight for that date, and the coach uses the last four weeks to judge the weekly change.
 - Nights imported or added locally still win. Remove them under Sleep → Manage local data to see the feed value.
 - The file is read when the page opens, on refresh, when the tab becomes visible, and every five minutes.
 - A missing file means the sync is not set up and shows nothing. A malformed file is ignored.
@@ -47,6 +50,21 @@ PUT https://api.github.com/repos/PJXIO-Dev/fitness-hub/contents/public/health.js
 ```
 
 Send `{"message": "Health sync", "content": "<base64 of the file>", "sha": "<blob sha from GET>", "branch": "main"}`, and omit `sha` the first time. Keep the token inside the Shortcut on the phone. Never commit it.
+
+## The shortcut
+
+**Fitness Hub Sync** reads steps, sleep and weight, writes this file and then opens the site with the night's sleep stages. The weight steps are under the comment **F2**: they read the last 60 days of weigh-ins, 40 at most, and add them to the JSON as `weights`. With no weigh-in in those 60 days the file is sent without `weights`.
+
+- Everything in `health.json` is public, weight included.
+- The iPhone asks for the GitHub token when the shortcut is added. The shortcut file never contains one.
+- Shortcuts stops with "No Samples Found" when Health has no weight at all or Shortcuts may not read it. Nothing is saved then, steps and sleep included, so allow Weight on the first run.
+- Adding a new version does not update automations, even with **Replace**. Rename the old shortcut first, add the new one, choose it in each automation, then delete the old one.
+
+Build the signed shortcut on a Mac, then open it on the iPhone. `sync.json` is the unsigned shortcut without the weight steps, kept outside this repository, with `PASTE_GH_TOKEN_HERE` as its token:
+
+```
+node scripts/build-sync-shortcut.js <sync.json> <folder>
+```
 
 # Nutrition to Apple Health
 

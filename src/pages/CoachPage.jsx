@@ -12,7 +12,7 @@ const pages = {
   nutrition: { label: 'Open nutrition', Icon: Utensils, tone: 'fuel', open: go => go('nutrition') },
   sleep: { label: 'Open sleep', Icon: MoonStar, tone: 'sleep', open: go => go('sleep') },
   training: { label: 'Open workout', Icon: Dumbbell, tone: 'move', open: go => go('training') },
-  body: { label: 'Open body composition', Icon: Scale, tone: 'fat', open: go => go('trends', null, 'Body') },
+  weight: { label: 'Open weight chart', Icon: Scale, tone: 'fat', open: go => go('trends', null, 'Activity') },
   muscles: { label: 'Open muscle groups', Icon: PersonStanding, tone: 'protein', open: go => go('trends', null, 'Muscles') },
   steps: { label: 'Open activity', Icon: Footprints, tone: 'move', open: go => go('trends', null, 'Activity') },
 };

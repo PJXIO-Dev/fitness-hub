@@ -99,12 +99,12 @@ export default function App() {
   const daily = useDailyPlan();
   const { nights: published, failed: sleepFailed } = usePublishedSleep(reloadKey, daily.date);
   const healthSync = usePublishedHealth(reloadKey, daily.date, sync?.at);
-  const { days: health, failed: healthFailed } = healthSync;
+  const { days: health, weights, failed: healthFailed } = healthSync;
   const hevy = useHevyRuns(reloadKey, () => setReloadKey((k) => k + 1));
   const publishedNights = React.useMemo(() => ({ ...published, ...healthNights(health) }), [published, health]);
   const synced = React.useMemo(
-    () => withPublishedHealth(withPublishedSleep(feed, published, savedStages), health, savedStages),
-    [feed, published, savedStages, health],
+    () => withPublishedHealth(withPublishedSleep(feed, published, savedStages), health, savedStages, weights),
+    [feed, published, savedStages, health, weights],
   );
   // Keep local meals separate so a feed refresh cannot re-archive and double-count them.
   const archive = useNutritionHistory(synced);

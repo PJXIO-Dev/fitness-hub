@@ -22,6 +22,27 @@ export function healthDays(payload) {
   return days;
 }
 
+const kilogramsPer = { kg: 1, lb: 0.45359237, lbs: 0.45359237, st: 6.35029318 };
+
+// The phone writes numbers its own way, so 67,9 and Arabic digits have to be read too.
+function kilograms(value, unit) {
+  const digits = value.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660).replace(/[,٫]/, '.').replace(/[^\d.]/g, '');
+  const kg = Number(digits) * kilogramsPer[unit.trim().toLowerCase()];
+  return kg >= 20 && kg <= 400 ? Math.round(kg * 100) / 100 : null;
+}
+
+// Weigh-ins arrive as '2026-12-27 07:12|67.9|kg'. The first one of a day counts, so days stay comparable.
+export function healthWeights(payload) {
+  const first = {};
+  for (const line of Array.isArray(payload?.weights) ? payload.weights : []) {
+    const [time = '', value = '', unit = ''] = String(line).split('|');
+    const date = time.slice(0, 10);
+    const kg = kilograms(value, unit);
+    if (kg && validDate(date) && !(first[date]?.time <= time)) first[date] = { time, kg };
+  }
+  return Object.fromEntries(Object.keys(first).sort().map((date) => [date, first[date].kg]));
+}
+
 // Nights with stage detail, in the shape stageNights() already reads.
 export function healthNights(days) {
   const nights = {};
@@ -31,14 +52,15 @@ export function healthNights(days) {
   return nights;
 }
 
-// The automated feed wins over fitness.json and sleep.json for the dates it covers.
+// The automated feed wins over fitness.json and sleep.json for the dates it covers, weigh-ins included.
 // Locally saved nights still take precedence; stageNights() applies them last.
 // The feed's total only counts staged sleep. The shortcut's own intervals can hold more, and a night
 // only grows as the watch syncs, so the longer of the two is the complete one.
-export function withPublishedHealth(data, days, saved = {}) {
+export function withPublishedHealth(data, days, saved = {}, weights = {}) {
   if (!data) return data;
   const entries = Object.entries(days || {});
-  if (!entries.length) return data;
+  const weighIns = Object.entries(weights);
+  if (!entries.length && !weighIns.length) return data;
   const steps = new Map((data.trends?.steps ?? []).map((day) => [day.date, day]));
   const sleep = new Map((data.trends?.sleep ?? []).map((day) => [day.date, day]));
   let today = data.today;
@@ -54,6 +76,13 @@ export function withPublishedHealth(data, days, saved = {}) {
       if (today?.date === date) today = { ...today, sleepHours: value };
     }
   }
+  const weight = new Map((data.trends?.weight ?? []).map((day) => [day.date, day]));
+  for (const [date, value] of weighIns) weight.set(date, { ...weight.get(date), date, value });
   const sorted = (map) => [...map.values()].sort((a, b) => a.date.localeCompare(b.date));
-  return { ...data, today, trends: { ...data.trends, steps: sorted(steps), sleep: sorted(sleep) } };
+  const trends = { ...data.trends, steps: sorted(steps), sleep: sorted(sleep) };
+  if (weighIns.length) {
+    trends.weight = sorted(weight);
+    today = { ...today, weightKg: trends.weight.at(-1).value };
+  }
+  return { ...data, today, trends };
 }

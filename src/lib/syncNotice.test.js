@@ -19,6 +19,12 @@ test('a complete run lists sleep and steps with the time', () => {
   assert.equal(show({ date: today, kept: true }, fresh)[2], 'Sleep: Kept your own entry');
 });
 
+test('a synced weight is listed with its day, and left out when none came', () => {
+  assert.equal(show(sleep, { ...fresh, weights: { '2026-12-24': 68, [today]: 67.85 } })[4], 'Weight: 67.9 kg');
+  assert.equal(show(sleep, { ...fresh, weights: { '2026-12-24': 68 } })[4], 'Weight: 68 kg · Dec 24');
+  assert.equal(show(sleep, { ...fresh, weights: {} }).length, 4);
+});
+
 test('steps are only called updated when the saved file belongs to this run', () => {
   const old = { days: { [today]: { steps: 900 } }, updated: ago(90) };
   assert.deepEqual(show(sleep, { ...old, check: 'checking' }), ['idle', 'Syncing from iPhone…', 'Sleep: 8h 30m', 'Steps: Checking…']);

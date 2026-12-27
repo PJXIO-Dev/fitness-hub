@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { healthDays, healthNights, withPublishedHealth } from './health.js';
+import { healthDays, healthNights, healthWeights, withPublishedHealth } from './health.js';
 
 const feed = {
   today: { date: '2026-12-17', steps: 100, sleepHours: 5 },
@@ -51,6 +51,26 @@ test('a longer night synced by the shortcut replaces the feed total, a shorter o
 test('health feed leaves the dashboard untouched when it is empty', () => {
   assert.equal(withPublishedHealth(feed, {}), feed);
   assert.equal(withPublishedHealth(null, { '2026-12-17': { steps: 1 } }), null);
+});
+
+test('weigh-ins are read however the phone writes numbers, and the first one of a day counts', () => {
+  const weights = [
+    '2026-12-27 21:40|68.8|kg', '2026-12-27 07:12|67.9|kg', '2026-12-26 07:05|67,85|kg', '2026-12-25 07:01|٦٧٫٦|kg',
+    '2026-12-24 07:00|149.9|lb', '2026-12-23 07:00|67.9|', '2026-12-22 07:00||kg', 'today|67.9|kg', '2026-12-21 07:00|6.79|kg', null,
+  ];
+  assert.deepEqual(healthWeights({ weights }),
+    { '2026-12-24': 67.99, '2026-12-25': 67.6, '2026-12-26': 67.85, '2026-12-27': 67.9 });
+  assert.deepEqual(Object.keys(healthWeights({ weights })).at(-1), '2026-12-27');
+  for (const payload of [null, {}, { weights: 'nope' }]) assert.deepEqual(healthWeights(payload), {});
+});
+
+test('weigh-ins join the older ones and become the current weight', () => {
+  const data = { ...feed, trends: { ...feed.trends, weight: [{ date: '2026-12-15', value: 69 }, { date: '2026-12-16', value: 68 }] } };
+  const merged = withPublishedHealth(data, {}, {}, { '2026-12-16': 67.8, '2026-12-18': 67.7 });
+  assert.deepEqual(merged.trends.weight.map((d) => d.value), [69, 67.8, 67.7]);
+  assert.equal(merged.today.weightKg, 67.7);
+  assert.equal(merged.today.steps, 100);
+  assert.equal(withPublishedHealth(data, healthDays({ days: [{ date: '2026-12-17', steps: 1 }] })).trends.weight.length, 2);
 });
 
 test('only nights with stage detail reach the stage charts', () => {
