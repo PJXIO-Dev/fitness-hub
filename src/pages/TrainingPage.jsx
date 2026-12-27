@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowDownUp, CalendarClock, Check, ChevronDown, ChevronRight, CircleCheck, Coffee, Dumbbell,
-  History, ListFilter, Pause, Sparkles,
+  History, ListFilter, Pause, Sparkles, Target,
 } from 'lucide-react';
 import { Card } from '../components/Card.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import PlanEditor from '../components/PlanEditor.jsx';
+import { planTargets, readiness } from '../lib/coach.js';
 import { isNum, nf } from '../lib/fitness.js';
 import { options, revision } from '../lib/plan.js';
 import { workoutSession } from '../lib/session.js';
@@ -33,7 +34,7 @@ function RoutineList({ routines, plan, onChoose, expanded }) {
   );
 }
 
-function Exercise({ exercise, number, active, toggle }) {
+function Exercise({ exercise, goal, number, active, toggle }) {
   const { name, prescription, rx, count, steps, done } = exercise;
   const target = rx.parsed
     ? [countLabel(rx.sets, 'set'), rx.reps && rx.reps + ' reps', rx.rest].filter(Boolean).join(' · ')
@@ -44,6 +45,7 @@ function Exercise({ exercise, number, active, toggle }) {
       <div className="exercise-target">
         <b>{name}</b>
         {target && <small>{target}</small>}
+        {goal?.last && <small className="exercise-aim" title={goal.note || undefined}><Target size={13} aria-hidden="true" />Aim for {goal.aim}</small>}
       </div>
       {isNum(rx.kg) && <strong>{nf(rx.kg, 2)} <small>kg</small></strong>}
       {active && (
@@ -61,10 +63,12 @@ function Exercise({ exercise, number, active, toggle }) {
   );
 }
 
-function Workout({ data, plan, daily, session, onChangePlan, library, onNavigate }) {
+function Workout({ data, plan, daily, nights, session, onChangePlan, library, onNavigate }) {
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const { active, activeKey, finished, exercises, totalSets, checkedExercises, checkedSets } = session;
+  const goals = useMemo(() => planTargets(data, plan, daily.date,
+    !finished && readiness(data, plan, daily.date, nights).level === 'easy'), [data, plan, daily.date, finished, nights]);
   const status = finished ? 'Next session' : daily.resting ? 'Rest day · Up next'
     : plan.suggested ? 'Suggested repeat' : plan.date ? 'Repeat workout' : 'Coach plan';
   const progress = totalSets ? checkedSets + ' of ' + totalSets + ' sets' : checkedExercises + ' of ' + exercises.length + ' exercises';
@@ -127,7 +131,7 @@ function Workout({ data, plan, daily, session, onChangePlan, library, onNavigate
             {!exercises.length && <p className="source-note">This plan has no exercises yet.</p>}
             <ol>
               {exercises.map((exercise, i) => (
-                <Exercise key={exercise.id} exercise={exercise} number={i + 1} active={active} toggle={toggle} />
+                <Exercise key={exercise.id} exercise={exercise} goal={goals[i]} number={i + 1} active={active} toggle={toggle} />
               ))}
             </ol>
             {active && !confirming && (
@@ -146,7 +150,7 @@ function Workout({ data, plan, daily, session, onChangePlan, library, onNavigate
   );
 }
 
-export default function TrainingPage({ data, plan, daily, onChangePlan, onNavigate }) {
+export default function TrainingPage({ data, plan, daily, nights, onChangePlan, onNavigate }) {
   const [expanded, setExpanded] = useState(false);
   const routines = options(data);
   const session = workoutSession(data, plan, daily);
@@ -174,7 +178,7 @@ export default function TrainingPage({ data, plan, daily, onChangePlan, onNaviga
         )}
       </header>
       {plan ? (
-        <Workout key={session.key + daily.date} data={data} plan={plan} daily={daily} session={session}
+        <Workout key={session.key + daily.date} data={data} plan={plan} daily={daily} nights={nights} session={session}
           onNavigate={onNavigate} onChangePlan={onChangePlan} library={!session.active && routines.length > 1 && library} />
       ) : library || (
         <Card className="wide-card">

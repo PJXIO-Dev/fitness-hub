@@ -14,10 +14,11 @@ export const MUSCLES = [
 // Order matters: the first rule that matches an exercise name wins.
 const RULES = [
   ['calves', /calf|calves|calvs/i],
-  ['legs', /leg press|leg extension|leg curl|squat|lunge|quad|hamstring|hip thrust|glute|deadlift|\bleg\b/i],
-  ['shoulders', /shoulder|lateral raise|upright row|overhead|face pull|rear delt|shrug|arnold/i],
+  ['legs', /leg press|leg extension|leg curl|squat|lunge|quad|hamstring|hip (?:thrust|abduct|adduct)|glute|deadlift|\bleg\b/i],
+  ['shoulders', /shoulder|lateral raise|upright row|overhead press|face pull|rear delt|shrug|arnold/i],
   ['chest', /bench|chest|fly|pec|push[- ]?up|\bdip\b|incline|decline/i],
-  ['back', /row|pulldown|pull[- ]?up|\blat\b|\bback\b/i],
+  ['arms', /\bcurl|skull ?crusher/i], // before back: "Behind the Back Curl"
+  ['back', /row|pulldown|pull[- ]?up|pullover|\blat\b|\bback\b/i],
   ['arms', /curl|tricep|bicep|extension|kickback|pushdown/i],
   ['core', /\babs?\b|plank|crunch|core|sit[- ]?up|leg raise/i],
 ];

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dailyState, dailySummary, dayReadings, nutritionForDay, toggleTask, weeklyRecap } from './daily.js';
+import { dailyState, dailySummary, dayReadings, nutritionForDay, toggleTask } from './daily.js';
 import { resolvePlan } from './plan.js';
 import { stageNights } from './stages.js';
 
@@ -16,21 +16,17 @@ const plan = resolvePlan(data, null);
 
 test('Daily checks follow recorded events and do not imply nutrition or sleep targets were met', () => {
   assert.equal(day.date, '2026-01-05');
-  const { progress, completed, focus } = dailySummary(data, plan, day);
+  const { progress, completed } = dailySummary(data, plan, day);
   assert.deepEqual(progress.tasks.filter(t => t.checked).map(t => t.kind), ['fuel', 'sleep']);
   assert.equal(completed, false);
-  assert.equal(focus.title, 'Squat');
   const rest = dailySummary(data, plan, { ...day, resting: true });
   assert.equal(rest.progress.total, 3);
-  assert.equal(rest.focus.page, 'sleep');
   const logged = { ...data, today: { ...data.today, steps: 10000 },
     workouts: [...data.workouts, { date: day.date, title: 'Pull', durationMin: 23 }] };
   const result = dailySummary(logged, plan, day);
   assert.equal(result.completed, true);
   assert.equal(result.readings.workout.title, 'Pull');
   assert.equal(result.progress.done, 4);
-  assert.equal(result.focus.page, 'nutrition');
-  assert.match(result.focus.title, /75 g/);
 });
 
 test('Explicit overrides survive a refresh and expire at local midnight', () => {
@@ -96,20 +92,4 @@ test('When a plan is missing only recurring routines can be suggested, with publ
   assert.equal(suggestion.id, '4');
   assert.equal(resolvePlan({ workouts: workouts.slice(0, 4) }, null, day.date), undefined);
   assert.equal(resolvePlan({ ...data, workouts }, null, day.date).id, 'coach');
-});
-
-test('Automatic recap uses the previous calendar week, skipping missing days and incomplete volume', () => {
-  const sample = {
-    workouts: [{ date: '2025-12-28', volumeKg: 900 }, { date: '2025-12-29', volumeKg: 800 },
-      { date: '2026-01-04', durationMin: 40 }, { date: day.date, volumeKg: 550 }],
-    trends: { steps: [{ date: day.date, value: 12000 }, { date: '2026-01-01', value: 4000 },
-      { date: '2026-01-03', value: 6000 }], sleep: [{ date: '2025-12-31', value: 7.25 }] },
-  };
-  const result = weeklyRecap(sample, day.date);
-  assert.match(result, /Dec 29 – Jan 4/);
-  assert.match(result, /2 workouts/);
-  assert.doesNotMatch(result, /kg lifted/);
-  assert.match(result, /5,000 steps per day \(2 of 7 recorded\)/);
-  assert.match(result, /7h 15m/);
-  assert.equal(weeklyRecap({}, day.date), '');
 });

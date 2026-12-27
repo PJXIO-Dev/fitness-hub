@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   ArrowRight, ChevronRight, CircleCheck, Coffee, Dumbbell, Flame, Footprints,
   Layers, MoonStar, Play, Sparkles, Timer, Utensils, Weight,
@@ -7,6 +7,7 @@ import { TodayMeals } from '../components/MealActions.jsx';
 import Ring from '../components/Ring.jsx';
 import { fmtLongDay, isNum, nf, pct } from '../lib/fitness.js';
 import { dailySummary } from '../lib/daily.js';
+import { coachDay } from '../lib/coach.js';
 import { canRepeat } from '../lib/plan.js';
 import { workoutSession } from '../lib/session.js';
 import { SessionCard } from '../components/SessionCard.jsx';
@@ -162,7 +163,7 @@ function Reading({ icon, name, value, goal, format, open }) {
   );
 }
 
-function CoachPreview({ focus, onNavigate }) {
+function CoachPreview({ coach, onNavigate }) {
   return (
     <section className="daily-panel coach-preview">
       <svg aria-hidden="true" className="coach-lines" viewBox="0 0 260 180" fill="none">
@@ -172,14 +173,15 @@ function CoachPreview({ focus, onNavigate }) {
         ))}
       </svg>
       <PanelLink icon={Sparkles} open={() => onNavigate('coach')}>Coach</PanelLink>
-      <strong>{focus.title}</strong>
-      {focus.caption && <p>{focus.caption}</p>}
+      <strong>{coach.title}</strong>
+      {coach.caption && <p>{coach.caption}</p>}
     </section>
   );
 }
 
 export default function TodayPage({ data, plan, daily, onNavigate, nights, nutrition, hevy }) {
-  const { readings, completed, focus } = dailySummary(data, plan, daily, nights);
+  const { readings, completed } = dailySummary(data, plan, daily, nights);
+  const coach = useMemo(() => coachDay({ data, plan, daily, nights, nutrition }), [data, plan, daily, nights, nutrition]);
   const { steps, stepsGoal, sleep, workouts } = readings;
   return (
     <div className="overview">
@@ -199,7 +201,7 @@ export default function TodayPage({ data, plan, daily, onNavigate, nights, nutri
       {(workouts.length > 0 || daily.finished) && <DailyWorkout workouts={workouts} finished={daily.finished}
         prs={(data.prs || []).filter(pr => pr.date === daily.date)} onNavigate={onNavigate} />}
       {completed && !workouts.length && !daily.finished && <p className="day-pending">Time, volume and muscle focus will appear when your workout syncs from Hevy.</p>}
-      <CoachPreview focus={focus} onNavigate={onNavigate} />
+      <CoachPreview coach={coach} onNavigate={onNavigate} />
     </div>
   );
 }
