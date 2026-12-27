@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-27T22:32:00+03:00",
+  "lastUpdated": "2026-12-27T22:33:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -33,13 +33,22 @@
       "proteinG": 12,
       "carbsG": 72,
       "fatG": 30
+    },
+    {
+      "id": "2026-12-27-1",
+      "time": "22:33",
+      "name": "High Protein Pink Pasta + extra chicken 100 g",
+      "kcal": 850,
+      "proteinG": 99,
+      "carbsG": 42,
+      "fatG": 29
     }
   ],
   "macrosToday": {
-    "kcal": 600,
-    "proteinG": 12,
-    "carbsG": 72,
-    "fatG": 30
+    "kcal": 1450,
+    "proteinG": 111,
+    "carbsG": 114,
+    "fatG": 59
   },
   "workouts": [
     {
