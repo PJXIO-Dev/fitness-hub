@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { briefing, checkProgress, dailyState } from './daily.js';
+import { checkProgress, dailyState } from './daily.js';
 import { sleepReport, duration } from './sleep.js';
 import { options, resolvePlan, revision } from './plan.js';
 
@@ -71,18 +71,4 @@ test('A rest day preserves the plan and replaces only the training check', () =>
   assert.equal(checkProgress(data, plan, today).done, 2);
   const rest = { ...today, resting: true };
   assert.equal(checkProgress(data, plan, rest).done, 1);
-  assert.match(briefing(data, plan, true).caption, /Upper/);
-  assert.equal(briefing(data, plan, false).title, 'Press');
-});
-
-test('Coach uses a matching working weight and respects the planned rep ceiling', () => {
-  const plan = { exercises: ['Press', 'Squat: 2 sets of 5-8 reps at 40 kg'] };
-  const sample = { ...data, coach: { todayNote: 'Focus on squats.' } };
-  assert.equal(briefing(sample, plan, false).title, 'Squat');
-  assert.match(briefing(sample, plan, false).detail, /Aim for 7 reps/);
-  const capped = { exercises: ['Squat: 2 sets of 5-6 reps at 40 kg'] };
-  assert.doesNotMatch(briefing(sample, capped, false).detail, /Aim for 7 reps/);
-  const changed = { exercises: ['Squat: 2 sets of 5-8 reps at 50 kg'] };
-  assert.doesNotMatch(briefing(sample, changed, false).detail, /Last time/);
-  assert.equal(briefing(sample, options(sample)[0], false).title, 'Squat');
 });

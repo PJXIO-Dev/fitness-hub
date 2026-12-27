@@ -1,7 +1,6 @@
-import { fmtDay, isNum, nf, parseDay } from './fitness.js';
-import { localDay, mondayOf, parsePlanLine, parsePrescription } from './insights.js';
-import { canRepeat, revision } from './plan.js';
-import { duration, sleepGoal } from './sleep.js';
+import { isNum } from './fitness.js';
+import { localDay } from './insights.js';
+import { revision } from './plan.js';
 import { stageNights } from './stages.js';
 import { nutritionForDay } from './nutrition.js';
 export { nutritionForDay };
@@ -79,111 +78,5 @@ export function dailySummary(data, plan, daily, nights) {
   const progress = checkProgress(data, plan, daily, readings);
   const completed = !!readings.workout || !!daily.finished || progress.tasks.some(t => t.kind === 'training' && t.checked);
   const inProgress = !!progress.training && !completed && daily.checks.includes(progress.training + ':active');
-  const focus = briefing(data, plan, daily.resting && !completed, readings, completed);
-  return { readings, progress, completed, focus, inProgress };
-}
-
-// Fall back to recorded facts for the previous complete Monday–Sunday week.
-export function weeklyRecap(data, date, nights = stageNights(data)) {
-  const monday = mondayOf(parseDay(date));
-  const dates = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date(monday);
-    d.setDate(d.getDate() - 7 + i);
-    return localDay(d);
-  });
-  const days = dates.map(day => dayReadings(data, day, nights));
-  const sessions = (data.workouts || []).filter(w => dates.includes(w.date) && hasWorkoutLog(w));
-  const facts = [];
-  if (sessions.length) {
-    const volume = sessions.every(w => isNum(w.volumeKg))
-      ? ' · ' + nf(sessions.reduce((sum, w) => sum + w.volumeKg, 0)) + ' kg lifted' : '';
-    facts.push(sessions.length + (sessions.length === 1 ? ' workout' : ' workouts') + volume);
-  }
-  for (const key of ['steps', 'sleep']) {
-    const values = days.map(day => day[key]).filter(isNum);
-    if (!values.length) continue;
-    const mean = Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
-    const label = key === 'steps' ? nf(mean) + ' steps per day' : duration(mean) + ' of sleep per night';
-    facts.push(label + ' (' + values.length + ' of 7 recorded)');
-  }
-  if (!facts.length) return '';
-  return fmtDay(dates[0]) + ' – ' + fmtDay(dates[6]) + '\n' + facts.join('\n');
-}
-
-function focusExercise(data, plan) {
-  const lifts = (plan?.exercises || []).map(parsePlanLine);
-  if (plan?.date) return lifts[0];
-  const focus = data.coach?.todayNote?.match(/(?:priority|focus)[^.]*\b/i)?.[0] || '';
-  const words = focus.toLowerCase().match(/[a-z]+/g) || [];
-  const matches = words.map(word => word.replace(/s$/, '')).filter(word =>
-    word.length >= 3 && !['the', 'and', 'for', 'your', 'with', 'over', 'priority', 'focus'].includes(word));
-  return lifts.find(lift => lift.name.toLowerCase().split(/\W+/).some(w => matches.includes(w))) || lifts[0];
-}
-
-export function briefing(data, plan, resting, readings = {}, completed = false) {
-  const goal = duration(sleepGoal(data));
-  if (resting || completed || !plan) {
-    const { sleep, macros, steps, stepsGoal } = readings;
-    const protein = data.targets?.proteinG - macros?.proteinG;
-    const gap = sleepGoal(data) - sleep;
-    if (resting && gap > 0) return {
-      title: 'Make time for sleep',
-      caption: plan?.title ? 'Up next · ' + plan.title : 'Rest day',
-      detail: 'You slept ' + duration(sleep) + '. Your goal tonight is ' + goal + '.',
-      page: 'sleep',
-    };
-    if (protein > 0 && isNum(macros?.proteinG) && !readings.partial?.includes('proteinG')) return {
-      title: nf(protein, 1) + ' g of protein left',
-      caption: resting && plan?.title ? 'Up next · ' + plan.title : 'Nutrition',
-      tip: 'You’ve logged ' + nf(macros.proteinG, 1) + ' g of your ' + nf(data.targets.proteinG) + ' g target.',
-      detail: 'You’ve logged ' + nf(macros.proteinG, 1) + ' g of your ' + nf(data.targets.proteinG) + ' g target. Check your remaining macros before your next meal.',
-      page: 'nutrition',
-    };
-    if (isNum(steps) && stepsGoal > steps) return {
-      title: nf(stepsGoal - steps) + ' steps to go',
-      caption: resting && plan?.title ? 'Up next · ' + plan.title : 'Movement',
-      detail: 'You’ve walked ' + nf(steps) + ' steps today. A short walk would bring you closer to ' + nf(stepsGoal) + '.',
-      page: 'steps',
-    };
-    if (resting || completed) return {
-      title: resting ? 'Rest day' : 'Training complete',
-      detail: 'Plan for ' + goal + ' of sleep tonight.',
-      caption: resting && plan?.title ? 'Up next · ' + plan.title : 'Recovery',
-      page: 'sleep',
-    };
-  }
-  const lift = focusExercise(data, plan);
-  if (!lift) {
-    return {
-      title: plan?.title || 'Plan your next session',
-      caption: 'Training',
-      detail: plan ? 'Review your plan before training.' : canRepeat(data)
-        ? 'Choose a session from your training log to repeat.' : 'Log a workout in Hevy to start getting exercise suggestions.',
-      page: plan ? 'next' : canRepeat(data) ? 'choose' : 'training',
-    };
-  }
-  const { sets, reps, kg } = parsePrescription(lift.prescription);
-  const target = [sets && sets + ' sets', reps && reps + ' reps', isNum(kg) && nf(kg, 1) + ' kg'].filter(Boolean);
-  if (plan.date) return {
-    title: lift.name,
-    caption: 'Repeat · ' + fmtDay(plan.date),
-    tip: plan.suggested ? 'Try a familiar routine using your logged sets as a guide.' : undefined,
-    detail: plan.suggested
-      ? 'No new plan yet. This routine appears at least twice in your last four weeks of training.'
-      : 'Use your logged sets as a reference and record any changes in Hevy.',
-  };
-  const previous = [...(data.workouts || [])].sort((a, b) => b.date.localeCompare(a.date))
-    .flatMap(w => w.exercises || []).find(e => e.name === lift.name);
-  const history = previous?.sets?.filter(s => isNum(kg) && s.weightKg === kg && isNum(s.reps)) || [];
-  let tip = 'Record each working set in Hevy.';
-  let context = '';
-  if (history.length && reps) {
-    const best = Math.max(...history.map(s => s.reps));
-    const [minimum, ceiling = minimum] = reps.split('–').map(Number);
-    context = 'Last time your best set at ' + nf(kg, 1) + ' kg was ' + best + ' reps. ';
-    tip = best >= minimum && best < ceiling
-      ? 'Aim for ' + (best + 1) + ' reps at ' + nf(kg, 1) + ' kg on one set today.'
-      : 'Keep your sets within the planned rep range.';
-  }
-  return { title: lift.name, caption: target.join(' · ') || lift.prescription || plan.title, tip, detail: context + tip };
+  return { readings, progress, completed, inProgress };
 }
