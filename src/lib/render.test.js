@@ -80,7 +80,7 @@ test('the published feed can render every dashboard tab', async t => {
       const { default: Nutrition } = await server.ssrLoadModule('/src/pages/NutritionPage.jsx');
       const html = renderToStaticMarkup(React.createElement(Nutrition, { data: sample, daily }));
       assert.match(html, /Lunch/);
-      assert.match(html, /Previous day/);
+      assert.match(html, /Previous week/);
       assert.match(html, /Logged days \(1\)/);
       assert.doesNotMatch(html, /Calories by macro/);
       const withBook = renderToStaticMarkup(React.createElement(Nutrition, {

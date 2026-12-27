@@ -32,6 +32,7 @@
   border-radius: 22px;
   padding: 12px 18px;
   gap: 24px;
+  overflow-x: clip;
 }
 .date-controls { gap: 2px; }
 .date-controls button {
@@ -69,7 +70,14 @@
   display: grid;
   grid-template-columns: repeat(7,minmax(0,1fr));
   gap: 5px;
+  touch-action: pan-y;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .food-days.from-left, .food-days.from-right { animation: week-slide .26s cubic-bezier(.2,.7,.3,1); }
+  .food-days.from-left { --from: -24px; } /* stays clear of the date beside it */
+  .food-days.from-right { --from: 24px; }
+}
+@keyframes week-slide { from { transform: translateX(var(--from)); opacity: 0; } }
 .food-days button {
   display: flex;
   flex-direction: column;
@@ -168,6 +176,8 @@
   .food-calendar { display: block; padding: 4px 8px 9px; }
   .calendar-picker { font-size: 14px; }
   .food-days { gap: 2px; }
+  .food-days.from-left { --from: -55%; }
+  .food-days.from-right { --from: 55%; }
   .food-days button { min-height: 56px; font-size: 11px; }
   .food-days button b { font-size: 15px; }
   .food-week dl { margin-top: 12px; }

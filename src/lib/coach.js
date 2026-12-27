@@ -253,10 +253,10 @@ function weightAdvice(weight, foodMet) {
     goal: goal ? 'Goal ' + goal.tile : 'Last ' + kgText(latest.value), ok: known && !!goal && !off && !stale };
   const aim = goal ? ', and your goal is to ' + goal.text + '.' : '.';
   // Weigh-ins may exist that never reached the site, so say what is missing here.
-  if (stale) return { status, fixes: [{ rank: 4, page: 'body', title: 'No weigh-in here since ' + fmtDay(latest.date),
+  if (stale) return { status, fixes: [{ rank: 4, page: 'weight', title: 'No weigh-in here since ' + fmtDay(latest.date),
     text: (known ? 'Until then you were ' + rateText(rate) + aim + ' ' : '') + 'A newer weight shows whether you eat enough.' }] };
   // Moving the calorie goal only makes sense once it is known to be met.
-  if (off && foodMet) return { status, fixes: [{ rank: 2, page: 'body',
+  if (off && foodMet) return { status, fixes: [{ rank: 2, page: 'weight',
     title: (off === 'raise' ? 'Raise' : 'Lower') + ' your calorie goal by 150', text: 'You are ' + rateText(rate) + aim }] };
   return { status, wins: status.ok ? ['Weight on track: ' + rateText(rate)] : [] };
 }

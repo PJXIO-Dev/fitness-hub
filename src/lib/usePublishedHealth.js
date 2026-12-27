@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { healthDays } from './health.js';
+import { healthDays, healthWeights } from './health.js';
 import { LOGBOOK_REPO } from './logbookSync.js';
 import { arrived } from './syncNotice.js';
 
@@ -7,14 +7,14 @@ import { arrived } from './syncNotice.js';
 const savedUrl = 'https://api.github.com/repos/' + LOGBOOK_REPO + '/contents/public/health.json?ref=main';
 const waits = [0, 5, 15, 25, 30]; // seconds before each look at it
 
-const read = (payload) => ({ days: healthDays(payload), updated: payload?.updated ?? null, failed: false });
+const read = (payload) => ({ days: healthDays(payload), weights: healthWeights(payload), updated: payload?.updated ?? null, failed: false });
 // Never step back to the older copy while the site catches up.
 const newer = (next) => (previous) =>
   Date.parse(previous.updated) > Date.parse(next.updated) ? { ...previous, failed: false } : { ...previous, ...next };
 
 /** `syncedAt` is when the shortcut last opened the site; its file is then read straight from GitHub. */
 export default function usePublishedHealth(reloadKey, date, syncedAt) {
-  const [state, setState] = useState({ days: {}, updated: null, failed: false, check: null });
+  const [state, setState] = useState({ days: {}, weights: {}, updated: null, failed: false, check: null });
   useEffect(() => {
     const controller = new AbortController();
     fetch(`${import.meta.env.BASE_URL}health.json`, { cache: 'no-store', signal: controller.signal })

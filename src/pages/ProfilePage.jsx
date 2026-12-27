@@ -7,8 +7,9 @@ import './profile.css';
 
 export default function ProfilePage({ data, onNavigate }) {
   const { profile, today = {}, trends } = data;
+  const weighed = trends?.weight?.at(-1);
   const readings = [
-    ['Weight', today.weightKg, 'kg'],
+    ['Weight', today.weightKg, 'kg', weighed && weighed.value === today.weightKg ? weighed.date : today.date],
     ['Body fat', today.bodyFatPct, '%'],
     ['Resting HR', today.restingHr, 'bpm'],
     ['HRV', today.hrv, 'ms'],
@@ -43,10 +44,10 @@ export default function ProfilePage({ data, onNavigate }) {
       <div className="side-stack">
         {readings.length > 0 && (
           <Card className="profile-readings">
-            <h2>Body &amp; recovery <small>{fmtDay(today.date)}</small></h2>
+            <h2>Body &amp; recovery</h2>
             <dl>
-              {readings.map(([label, value, unit]) => (
-                <div key={label}><dt>{label}</dt><dd>{nf(value, 1)} <small>{unit}</small></dd></div>
+              {readings.map(([label, value, unit, date = today.date]) => (
+                <div key={label}><dt>{label} · {fmtDay(date)}</dt><dd>{nf(value, 1)} <small>{unit}</small></dd></div>
               ))}
             </dl>
           </Card>

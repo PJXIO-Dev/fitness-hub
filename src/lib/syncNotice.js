@@ -4,7 +4,7 @@ import { duration } from './sleep.js';
 // The shortcut stamps health.json when it starts and opens the site when it ends, minutes later on a slow run.
 const runMs = 15 * 60e3;
 
-/** True when the saved steps and sleep come from the run that opened the site at `at`. */
+/** True when the saved file comes from the run that opened the site at `at`. */
 export const arrived = (updated, at) => Date.parse(updated) >= at - runMs;
 
 /** What the shortcut's sleep intervals changed in this browser. */
@@ -27,6 +27,8 @@ export function syncNotice({ at, sleep }, health, today) {
   const steps = health.days[today]?.steps;
   if (arrived(health.updated, at)) {
     items.push({ name: 'Steps', tone: 'ok', text: isNum(steps) ? nf(steps) : 'None yet today' });
+    const [date, kg] = Object.entries(health.weights || {}).at(-1) || [];
+    if (date) items.push({ name: 'Weight', tone: 'ok', text: nf(kg, 1) + ' kg' + (date === today ? '' : ' · ' + fmtDay(date)) });
   } else if (health.check === 'missing') {
     items.push({ name: 'Steps', tone: 'failed',
       text: 'Not updated' + (health.updated ? ' · last ' + fmtUpdated(health.updated) : '') });
