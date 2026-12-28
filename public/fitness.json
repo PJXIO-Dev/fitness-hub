@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T10:45:00+03:00",
+  "lastUpdated": "2026-12-28T10:47:04+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -42,6 +42,79 @@
     "fatG": 15
   },
   "workouts": [
+    {
+      "id": "ddc5addb-e400-4429-b167-009736a5f4ab",
+      "date": "2026-12-28",
+      "title": "Shoulders - Tri & ABS M2",
+      "durationMin": 51.9,
+      "exercises": [
+        {
+          "name": "Single Arm Lateral Raise (Cable)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 5.5
+            },
+            {
+              "reps": 12,
+              "weightKg": 5.5
+            },
+            {
+              "reps": 6,
+              "weightKg": 6.25
+            }
+          ]
+        },
+        {
+          "name": "Lateral Raise (Dumbbell)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 12
+            },
+            {
+              "reps": 8,
+              "weightKg": 16
+            },
+            {
+              "reps": 8,
+              "weightKg": 16
+            }
+          ]
+        },
+        {
+          "name": "Shoulder Press (Dumbbell)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 20
+            },
+            {
+              "reps": 8,
+              "weightKg": 30
+            },
+            {
+              "reps": 8,
+              "weightKg": 30
+            }
+          ]
+        },
+        {
+          "name": "Triceps Rope Pushdown",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 17.5
+            },
+            {
+              "reps": 8,
+              "weightKg": 25
+            }
+          ]
+        }
+      ],
+      "volumeKg": 1700
+    },
     {
       "id": "916670ab-bc80-4e01-bbb2-3fbfd9933e52",
       "date": "2026-12-26",
@@ -1667,9 +1740,9 @@
     },
     {
       "exercise": "Single Arm Lateral Raise (Cable)",
-      "weightKg": 5.5,
-      "reps": 12,
-      "date": "2026-12-17"
+      "weightKg": 6.25,
+      "reps": 6,
+      "date": "2026-12-28"
     },
     {
       "exercise": "Leg Extension (Machine)",
@@ -1730,6 +1803,12 @@
       "weightKg": 50,
       "reps": 6,
       "date": "2026-12-26"
+    },
+    {
+      "exercise": "Shoulder Press (Dumbbell)",
+      "weightKg": 30,
+      "reps": 8,
+      "date": "2026-12-28"
     }
   ],
   "trends": {
@@ -2415,11 +2494,15 @@
       {
         "week": "2026-12-21",
         "volumeKg": 16132
+      },
+      {
+        "week": "2026-12-28",
+        "volumeKg": 1700
       }
     ]
   },
   "coach": {
-    "todayNote": "Last session: Back & triceps M3 on 2026-12-26, 102.8 min, 7,067 kg volume, with PRs on Iso-Lateral Row (Machine) (100 kg x 8), Pullover (Machine) (50 kg x 6). Daily targets: 2,800 kcal and 140 g protein.",
+    "todayNote": "Last session: Shoulders - Tri & ABS M2 on 2026-12-28, 51.9 min, 1,700 kg volume, with PRs on Single Arm Lateral Raise (Cable) (6.25 kg x 6), Shoulder Press (Dumbbell) (30 kg x 8). Daily targets: 2,800 kcal and 140 g protein.",
     "weeklyReview": "**🏋️ Weekly Review · Dec 21–27 · Mon 28 Dec, 7:52 AM Riyadh**\n\n**Verdict:** Training and steps were solid, and you trained around the calf well. Nutrition tracking is the blind spot, and the 2-week weight trend is under target.\n\n**Scorecard**\n\nTraining: 4/4 sessions ✅ · 16,132 kg volume (35,816 last week, but that week had an 18.3 t leg day; no legs this week because of the calf) · plus 103 min of football on Tue\n\nNutrition: only partly logged ⚠️ · chat logs on 5/7 days average about 925 kcal · 65 g P, which clearly isn't the full picture · I can't see the meals you add yourself\n\nSteps: 11,397/day average ✅ · 6/7 days at 10k+\n\nSleep: 6h09 a night on average ⚠️ · 5 of 7 nights around 6h or less · shortest 4h50 (Mon night) · best 8h19 (Fri night)\n\nWeight: weekly average 68.65 kg · +0.34 vs last week ✅ · but only +0.07/wk over 2 weeks (68.51 → 68.65) ⬇️\n\nMissing: resting HR and HRV (none since Dec 19) · no new InBody (last was Oct 2: 66.7 kg, 15.9%)\n\n**Wins**\n\nIso-Lateral Row PR 100 kg × 8 · Decline Bench 70 × 12 PR (8 reps last week) · Incline DB 50 × 7 (6 → 7 reps) · Chest Fly 72.5 × 6 PR · arm PRs on preacher curl, rope pushdown and kickback\n\nBench is moving up week to week · on rows, Iso-Lateral is up but V-grip cable row is flat (65 × 6, was 65 × 7)\n\n**Fix**\n\n1. Log everything here, or tell me where your manual entries are, so I can actually score your 2,800 kcal / 140 g protein\n\n2. Sleep: aim for 7h+. Lights out 30 min earlier on training nights\n\n**2-week check:** gain is under 0.25 kg/wk. If you're really hitting 2,800 most days, I'd go to **2,950 kcal (+150)**. If you're not, hit 2,800 consistently first. Your call; I haven't changed the targets.\n\n**Next week's focus**\n\n4 upper-body sessions · keep adding reps on bench and rows · 7h sleep · 2,800 kcal logged every day\n\n🩺 Left calf (strained Dec 22): ease back in slowly with no pain. If there's swelling, bruising, pain when walking, or it isn't clearly better by the end of this week, get it checked by a doctor or physio.\n\n[Fitness Hub](https://pjxio-dev.github.io/fitness-hub/)",
     "nextWorkout": {
       "title": "Quads - Calvs & ABS M2",
