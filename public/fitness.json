@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T07:53:52+03:00",
+  "lastUpdated": "2026-12-28T10:45:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -26,29 +26,20 @@
   },
   "meals": [
     {
-      "id": "2026-12-27-0",
-      "time": "22:32",
-      "name": "Zaatar manakish, 2 small (est.)",
-      "kcal": 600,
-      "proteinG": 12,
-      "carbsG": 72,
-      "fatG": 30
-    },
-    {
-      "id": "2026-12-27-1",
-      "time": "22:33",
-      "name": "High Protein Pink Pasta + extra chicken 100 g",
-      "kcal": 850,
-      "proteinG": 99,
-      "carbsG": 42,
-      "fatG": 29
+      "id": "2026-12-28-1045",
+      "time": "10:45",
+      "name": "Falafel fatayer, 1 (est.)",
+      "kcal": 350,
+      "proteinG": 10,
+      "carbsG": 45,
+      "fatG": 15
     }
   ],
   "macrosToday": {
-    "kcal": 1450,
-    "proteinG": 111,
-    "carbsG": 114,
-    "fatG": 59
+    "kcal": 350,
+    "proteinG": 10,
+    "carbsG": 45,
+    "fatG": 15
   },
   "workouts": [
     {
