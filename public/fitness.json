@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T10:47:04+03:00",
+  "lastUpdated": "2026-12-28T19:12:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -33,13 +33,22 @@
       "proteinG": 10,
       "carbsG": 45,
       "fatG": 15
+    },
+    {
+      "id": "2026-12-28-1912",
+      "time": "19:12",
+      "name": "Molokhia bowl + 2 spoons rice + ~100 g meat + lettuce & rocket (est.)",
+      "kcal": 570,
+      "proteinG": 35,
+      "carbsG": 40,
+      "fatG": 28
     }
   ],
   "macrosToday": {
-    "kcal": 350,
-    "proteinG": 10,
-    "carbsG": 45,
-    "fatG": 15
+    "kcal": 920,
+    "proteinG": 45,
+    "carbsG": 85,
+    "fatG": 43
   },
   "workouts": [
     {
@@ -2507,13 +2516,13 @@
     "nextWorkout": {
       "title": "Quads - Calvs & ABS M2",
       "exercises": [
-        "Standing Calf Raise (Machine): 3 working sets of 8 reps at 135 kg",
-        "Calf Press (Machine): 3 working sets of 6 reps at 140 kg",
-        "Leg Extension (Machine): 3 working sets of 11 reps at 95 kg",
-        "Leg Press (Machine): 3 working sets of 6 reps at 160 kg",
-        "Hack Squat (Machine): 2 working sets of 8 reps at 40 kg",
-        "Hip Abduction (Machine): 3 working sets of 8 reps at 67 kg",
-        "Hip Adduction (Machine): 3 working sets of 8-10 reps at 87.5 kg"
+        "Standing Calf Raise (Machine): light controlled sets, about 70-80% of 135 kg",
+        "Calf Press (Machine): light controlled sets, about 70-80% of 140 kg",
+        "Leg Extension (Machine): 3 working sets of 11 reps at about 70-80% of 95 kg",
+        "Leg Press (Machine): 3 working sets of 6 reps at about 70-80% of 160 kg",
+        "Hack Squat (Machine): 2 working sets of 8 reps at about 70-80% of 40 kg",
+        "Hip Abduction (Machine): 3 working sets of 8 reps at about 70-80% of 67 kg",
+        "Hip Adduction (Machine): 3 working sets of 8-10 reps at about 70-80% of 87.5 kg"
       ]
     },
     "flags": [
