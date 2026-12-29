@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T19:12:00+03:00",
+  "lastUpdated": "2026-12-29T04:47:09+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -1679,145 +1679,241 @@
       "exercise": "Leg Press (Machine)",
       "weightKg": 160,
       "reps": 12,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "previous": {
+        "weightKg": 150,
+        "reps": 13
+      }
     },
     {
       "exercise": "Hip Thrust (Smith Machine)",
       "weightKg": 90,
       "reps": 11,
-      "date": "2026-09-23"
+      "date": "2026-09-23",
+      "previous": {
+        "weightKg": 80,
+        "reps": 12
+      }
     },
     {
       "exercise": "Deadlift (Trap bar)",
       "weightKg": 90,
       "reps": 9,
-      "date": "2026-10-25"
+      "date": "2026-10-25",
+      "previous": {
+        "weightKg": 90,
+        "reps": 6
+      }
     },
     {
       "exercise": "Deadlift (Barbell)",
       "weightKg": 70,
       "reps": 9,
-      "date": "2026-07-18"
+      "date": "2026-07-18",
+      "previous": {
+        "weightKg": 60,
+        "reps": 8
+      }
     },
     {
       "exercise": "Lat Pulldown (Cable)",
       "weightKg": 61,
       "reps": 10,
-      "date": "2026-10-22"
+      "date": "2026-10-22",
+      "previous": {
+        "weightKg": 61,
+        "reps": 8
+      }
     },
     {
       "exercise": "Incline Bench Press (Dumbbell)",
       "weightKg": 50,
       "reps": 10,
-      "date": "2026-09-29"
+      "date": "2026-09-29",
+      "previous": {
+        "weightKg": 50,
+        "reps": 8
+      }
     },
     {
       "exercise": "Bench Press (Dumbbell)",
       "weightKg": 50,
       "reps": 9,
-      "date": "2026-04-10"
+      "date": "2026-04-10",
+      "previous": {
+        "weightKg": 50,
+        "reps": 8
+      }
     },
     {
       "exercise": "Bent Over Row (Barbell)",
       "weightKg": 45,
       "reps": 12,
-      "date": "2025-12-21"
+      "date": "2025-12-21",
+      "previous": {
+        "weightKg": 40,
+        "reps": 10
+      }
     },
     {
       "exercise": "Calf Press (Machine)",
       "weightKg": 140,
       "reps": 6,
-      "date": "2026-12-19"
+      "date": "2026-12-19",
+      "previous": {
+        "weightKg": 140,
+        "reps": 5
+      }
     },
     {
       "exercise": "Back pulldown close grip (Cable)",
       "weightKg": 61,
       "reps": 8,
-      "date": "2026-12-20"
+      "date": "2026-12-20",
+      "previous": {
+        "weightKg": 54,
+        "reps": 10
+      }
     },
     {
       "exercise": "Upright Row (Barbell)",
       "weightKg": 30,
       "reps": 8,
-      "date": "2026-12-21"
+      "date": "2026-12-21",
+      "previous": {
+        "weightKg": 25,
+        "reps": 12
+      }
     },
     {
       "exercise": "Triceps Rope Pushdown",
       "weightKg": 25,
       "reps": 10,
-      "date": "2026-12-23"
+      "date": "2026-12-23",
+      "previous": {
+        "weightKg": 25,
+        "reps": 8
+      }
     },
     {
       "exercise": "Single Arm Lateral Raise (Cable)",
       "weightKg": 6.25,
       "reps": 6,
-      "date": "2026-12-28"
+      "date": "2026-12-28",
+      "previous": {
+        "weightKg": 5.5,
+        "reps": 12
+      }
     },
     {
       "exercise": "Leg Extension (Machine)",
       "weightKg": 95,
       "reps": 12,
-      "date": "2026-12-12"
+      "date": "2026-12-12",
+      "previous": {
+        "weightKg": 95,
+        "reps": 6
+      }
     },
     {
       "exercise": "Standing Calf Raise (Machine)",
       "weightKg": 135,
       "reps": 12,
-      "date": "2026-12-12"
+      "date": "2026-12-12",
+      "previous": {
+        "weightKg": 135,
+        "reps": 10
+      }
     },
     {
       "exercise": "Preacher Curl (Machine)",
       "weightKg": 40,
       "reps": 10,
-      "date": "2026-12-23"
+      "date": "2026-12-23",
+      "previous": {
+        "weightKg": 32,
+        "reps": 12
+      }
     },
     {
       "exercise": "Triceps Pushdown",
       "weightKg": 28,
       "reps": 10,
-      "date": "2026-12-06"
+      "date": "2026-12-06",
+      "previous": {
+        "weightKg": 27.2,
+        "reps": 8
+      }
     },
     {
       "exercise": "Behind the Back Curl (Cable)",
       "weightKg": 9.5,
       "reps": 10,
-      "date": "2026-12-23"
+      "date": "2026-12-23",
+      "previous": {
+        "weightKg": 9.1,
+        "reps": 6
+      }
     },
     {
       "exercise": "Triceps Kickback (Cable)",
       "weightKg": 7.5,
       "reps": 8,
-      "date": "2026-12-23"
+      "date": "2026-12-23",
+      "previous": {
+        "weightKg": 6.8,
+        "reps": 8
+      }
     },
     {
       "exercise": "Decline Bench Press (Machine)",
       "weightKg": 70,
       "reps": 12,
-      "date": "2026-12-24"
+      "date": "2026-12-24",
+      "previous": {
+        "weightKg": 70,
+        "reps": 8
+      }
     },
     {
       "exercise": "Chest Fly (Machine)",
       "weightKg": 72.5,
       "reps": 6,
-      "date": "2026-12-24"
+      "date": "2026-12-24",
+      "previous": {
+        "weightKg": 65,
+        "reps": 10
+      }
     },
     {
       "exercise": "Iso-Lateral Row (Machine)",
       "weightKg": 100,
       "reps": 8,
-      "date": "2026-12-26"
+      "date": "2026-12-26",
+      "previous": {
+        "weightKg": 80,
+        "reps": 9
+      }
     },
     {
       "exercise": "Pullover (Machine)",
       "weightKg": 50,
       "reps": 6,
-      "date": "2026-12-26"
+      "date": "2026-12-26",
+      "previous": {
+        "weightKg": 45,
+        "reps": 12
+      }
     },
     {
       "exercise": "Shoulder Press (Dumbbell)",
       "weightKg": 30,
       "reps": 8,
-      "date": "2026-12-28"
+      "date": "2026-12-28",
+      "previous": {
+        "weightKg": 15,
+        "reps": 12
+      }
     }
   ],
   "trends": {
