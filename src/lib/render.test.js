@@ -66,11 +66,16 @@ test('the published feed can render every dashboard tab', async t => {
       }));
       const data = { workouts: [...workouts, { date: '2026-03-11', volumeKg: 600, durationMin: 45 }],
         prs: [{ exercise: 'New lift', date: daily.date, weightKg: 45, reps: 10 },
+          { exercise: 'Heavier lift', date: daily.date, weightKg: 6.25, reps: 6, previous: { weightKg: 5.5, reps: 12 } },
+          { exercise: 'Longer lift', date: daily.date, weightKg: 45, reps: 11, previous: { weightKg: 45, reps: 10 } },
+          { exercise: 'First lift', date: daily.date, weightKg: 45, reps: 10, previous: null },
           { exercise: 'Older lift', date: '2026-03-11', weightKg: 50, reps: 10 }] };
       const html = renderToStaticMarkup(React.createElement(Today, { data, daily }));
       for (const label of ['Row · Squat', '900', '1h 10m', 'Muscle focus', 'New lift']) {
         assert.ok(html.includes(label), label);
       }
+      const gains = [...html.matchAll(/pr-gain">([^<]*)/g)].map((m) => m[1]).sort();
+      assert.deepEqual(gains, ['0.75 kg more than before', '1 more rep than before', 'First record']);
       assert.doesNotMatch(html, /Start workout|Rest day|Undo rest|Older lift|2 sets/);
       assert.match(html, /daily-readings.*daily-nutrition.*day-workout/s);
     });

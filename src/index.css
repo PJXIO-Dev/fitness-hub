@@ -1288,6 +1288,13 @@ button:focus-visible,
   color: var(--muted);
   letter-spacing: 0;
 }
+.pr-card .pr-gain {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--carbs);
+}
 .pr-card .pr-date {
   margin-top: 6px;
   font-size: 11px;
@@ -1641,9 +1648,6 @@ button:focus-visible,
   .has-room .consistency-week small .long { display: inline; }
   .has-room .consistency-week small .short { display: none; }
 
-  .pr-card .pr-name {
-    padding-inline-end: 22px;
-  }
   .pr-card .pr-value {
     font-size: 21px;
   }

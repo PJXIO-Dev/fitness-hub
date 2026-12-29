@@ -72,7 +72,7 @@ export function toWorkout(w, timeZone) {
 
 /**
  * Best working set per exercise: heaviest weight, then most reps. A tie keeps the first date.
- * `improved` is false for a best set in the exercise's first session, which beat nothing.
+ * `previous` is the best it beat, or null when it dates from the exercise's first session.
  */
 export function bestSets(oldestFirst) {
   const best = new Map();
@@ -90,7 +90,8 @@ export function bestSets(oldestFirst) {
     for (const [exercise, top] of session) {
       const old = best.get(exercise);
       if (!old || top.weightKg > old.weightKg || (top.weightKg === old.weightKg && top.reps > old.reps)) {
-        best.set(exercise, { exercise, ...top, date: w.date, improved: !!old });
+        const previous = old ? { weightKg: old.weightKg, reps: old.reps } : null;
+        best.set(exercise, { exercise, ...top, date: w.date, previous });
       }
     }
   }
@@ -100,10 +101,9 @@ export function bestSets(oldestFirst) {
 /** Listed records are refreshed; an exercise joins the list when a published workout beats its old best. */
 export function mergePrs(listed = [], best, since) {
   const names = new Set(listed.map((p) => p.exercise));
-  const strip = ({ improved, ...pr }) => pr;
   return [
-    ...listed.map((p) => (best.has(p.exercise) ? strip(best.get(p.exercise)) : p)),
-    ...[...best.values()].filter((p) => !names.has(p.exercise) && p.improved && p.date >= since).map(strip),
+    ...listed.map((p) => best.get(p.exercise) ?? p),
+    ...[...best.values()].filter((p) => !names.has(p.exercise) && p.previous && p.date >= since),
   ];
 }
 

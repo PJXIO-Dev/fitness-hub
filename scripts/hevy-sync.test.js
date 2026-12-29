@@ -34,7 +34,7 @@ test('A new workout updates workouts, PRs, weekly volume and the coach plan, and
   assert.equal(next.workouts[0].volumeKg, 50 * 8 + 55 * 5, 'warm-ups do not count');
   assert.equal(next.workouts[0].durationMin, 75.4);
   assert.deepEqual(next.workouts[0].exercises[0].sets[0], { type: 'warmup', reps: 12, weightKg: 20 });
-  assert.deepEqual(next.prs, [{ exercise: 'Bench', weightKg: 55, reps: 5, date: '2026-12-21' }]);
+  assert.deepEqual(next.prs, [{ exercise: 'Bench', weightKg: 55, reps: 5, date: '2026-12-21', previous: { weightKg: 50, reps: 7 } }]);
   assert.deepEqual(next.trends.weeklyVolume.at(-1), { week: '2026-12-21', volumeKg: 675 });
   assert.equal(next.coach.nextWorkout.title, 'Legs');
   assert.match(next.coach.todayNote, /Push on 2026-12-21, 75\.4 min, 675 kg volume, with PRs on Bench \(55 kg x 5\)/);
@@ -69,6 +69,8 @@ test('Records need a beaten best, ignore warm-ups and bodyweight sets, and keep 
     w('2026-12-09', 'Fly', { weightKg: 10, reps: 6 }),
   ]);
   assert.equal(best.get('Curl').date, '2026-12-01');
+  assert.equal(best.get('Curl').previous, null, 'a first session beats nothing');
+  assert.deepEqual(best.get('Fly').previous, { weightKg: 10, reps: 5 });
   assert.equal(best.has('Plank'), false);
   const manual = { exercise: 'Old lift', weightKg: 1, reps: 1, date: '2025-01-01' };
   assert.deepEqual(mergePrs([manual], best, '2026-12-01').map((p) => p.exercise), ['Old lift', 'Fly']);
