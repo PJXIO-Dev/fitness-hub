@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T04:47:09+03:00",
+  "lastUpdated": "2026-12-29T14:16:40+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -51,6 +51,96 @@
     "fatG": 43
   },
   "workouts": [
+    {
+      "id": "8334e98c-d0b3-4f7a-898b-3c9834e0a50a",
+      "date": "2026-12-29",
+      "title": "Quads - Calvs & ABS M2",
+      "durationMin": 70.3,
+      "exercises": [
+        {
+          "name": "Standing Calf Raise (Machine)",
+          "sets": [
+            {
+              "type": "warmup",
+              "reps": 10,
+              "weightKg": 55
+            }
+          ]
+        },
+        {
+          "name": "Calf Press (Machine)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 80
+            },
+            {
+              "reps": 12,
+              "weightKg": 120
+            }
+          ]
+        },
+        {
+          "name": "Leg Extension (Machine)",
+          "sets": [
+            {
+              "type": "warmup",
+              "reps": 20,
+              "weightKg": 20
+            },
+            {
+              "reps": 12,
+              "weightKg": 75
+            },
+            {
+              "reps": 12,
+              "weightKg": 75
+            }
+          ]
+        },
+        {
+          "name": "Leg Press (Machine)",
+          "sets": [
+            {
+              "type": "warmup",
+              "reps": 10,
+              "weightKg": 80
+            },
+            {
+              "reps": 12,
+              "weightKg": 120
+            }
+          ]
+        },
+        {
+          "name": "Hip Abduction (Machine)",
+          "sets": [
+            {
+              "reps": 12,
+              "weightKg": 60
+            },
+            {
+              "reps": 8,
+              "weightKg": 60
+            }
+          ]
+        },
+        {
+          "name": "Hip Adduction (Machine)",
+          "sets": [
+            {
+              "reps": 10,
+              "weightKg": 75
+            },
+            {
+              "reps": 10,
+              "weightKg": 75
+            }
+          ]
+        }
+      ],
+      "volumeKg": 8340
+    },
     {
       "id": "ddc5addb-e400-4429-b167-009736a5f4ab",
       "date": "2026-12-28",
@@ -2602,23 +2692,22 @@
       },
       {
         "week": "2026-12-28",
-        "volumeKg": 1700
+        "volumeKg": 10040
       }
     ]
   },
   "coach": {
-    "todayNote": "Last session: Shoulders - Tri & ABS M2 on 2026-12-28, 51.9 min, 1,700 kg volume, with PRs on Single Arm Lateral Raise (Cable) (6.25 kg x 6), Shoulder Press (Dumbbell) (30 kg x 8). Daily targets: 2,800 kcal and 140 g protein.",
+    "todayNote": "Last session: Quads - Calvs & ABS M2 on 2026-12-29, 70.3 min, 8,340 kg volume. Daily targets: 2,800 kcal and 140 g protein.",
     "weeklyReview": "**🏋️ Weekly Review · Dec 21–27 · Mon 28 Dec, 7:52 AM Riyadh**\n\n**Verdict:** Training and steps were solid, and you trained around the calf well. Nutrition tracking is the blind spot, and the 2-week weight trend is under target.\n\n**Scorecard**\n\nTraining: 4/4 sessions ✅ · 16,132 kg volume (35,816 last week, but that week had an 18.3 t leg day; no legs this week because of the calf) · plus 103 min of football on Tue\n\nNutrition: only partly logged ⚠️ · chat logs on 5/7 days average about 925 kcal · 65 g P, which clearly isn't the full picture · I can't see the meals you add yourself\n\nSteps: 11,397/day average ✅ · 6/7 days at 10k+\n\nSleep: 6h09 a night on average ⚠️ · 5 of 7 nights around 6h or less · shortest 4h50 (Mon night) · best 8h19 (Fri night)\n\nWeight: weekly average 68.65 kg · +0.34 vs last week ✅ · but only +0.07/wk over 2 weeks (68.51 → 68.65) ⬇️\n\nMissing: resting HR and HRV (none since Dec 19) · no new InBody (last was Oct 2: 66.7 kg, 15.9%)\n\n**Wins**\n\nIso-Lateral Row PR 100 kg × 8 · Decline Bench 70 × 12 PR (8 reps last week) · Incline DB 50 × 7 (6 → 7 reps) · Chest Fly 72.5 × 6 PR · arm PRs on preacher curl, rope pushdown and kickback\n\nBench is moving up week to week · on rows, Iso-Lateral is up but V-grip cable row is flat (65 × 6, was 65 × 7)\n\n**Fix**\n\n1. Log everything here, or tell me where your manual entries are, so I can actually score your 2,800 kcal / 140 g protein\n\n2. Sleep: aim for 7h+. Lights out 30 min earlier on training nights\n\n**2-week check:** gain is under 0.25 kg/wk. If you're really hitting 2,800 most days, I'd go to **2,950 kcal (+150)**. If you're not, hit 2,800 consistently first. Your call; I haven't changed the targets.\n\n**Next week's focus**\n\n4 upper-body sessions · keep adding reps on bench and rows · 7h sleep · 2,800 kcal logged every day\n\n🩺 Left calf (strained Dec 22): ease back in slowly with no pain. If there's swelling, bruising, pain when walking, or it isn't clearly better by the end of this week, get it checked by a doctor or physio.\n\n[Fitness Hub](https://pjxio-dev.github.io/fitness-hub/)",
     "nextWorkout": {
-      "title": "Quads - Calvs & ABS M2",
+      "title": "Back & Hamstring M2",
       "exercises": [
-        "Standing Calf Raise (Machine): light controlled sets, about 70-80% of 135 kg",
-        "Calf Press (Machine): light controlled sets, about 70-80% of 140 kg",
-        "Leg Extension (Machine): 3 working sets of 11 reps at about 70-80% of 95 kg",
-        "Leg Press (Machine): 3 working sets of 6 reps at about 70-80% of 160 kg",
-        "Hack Squat (Machine): 2 working sets of 8 reps at about 70-80% of 40 kg",
-        "Hip Abduction (Machine): 3 working sets of 8 reps at about 70-80% of 67 kg",
-        "Hip Adduction (Machine): 3 working sets of 8-10 reps at about 70-80% of 87.5 kg"
+        "Lat Pulldown (Cable): 2 working sets of 8-10 reps at 61 kg",
+        "Bent Over Row (Barbell): 2 working sets of 5-8 reps at 40 kg",
+        "Seated Cable Row - Bar Grip: 2 working sets of 8-10 reps at 55 kg",
+        "Back pulldown close grip (Cable): 2 working sets of 6-8 reps at 61 kg",
+        "Straight Arm Lat Pulldown (Cable): 3 working sets of 6-10 reps at 26 kg",
+        "Lying Leg Curl (Machine): 2 working sets of 8-10 reps at 50 kg"
       ]
     },
     "flags": [
