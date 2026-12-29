@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Update fitness.json
+      - name: Update fitness.json and repair health.json
         id: sync
         env:
           HEVY_API_KEY: ${{ secrets.HEVY_API_KEY }}
@@ -41,9 +41,10 @@ jobs:
           for attempt in 1 2 3; do
             git fetch --quiet origin main
             git reset --quiet --hard origin/main
+            node scripts/repair-health.js
             node scripts/sync-hevy.js
-            if git diff --quiet -- public/fitness.json; then exit 0; fi
-            git commit --quiet -m 'Workout sync' -- public/fitness.json
+            if git diff --quiet -- public/fitness.json public/health.json; then exit 0; fi
+            git commit --quiet -m 'Workout sync' -- public/fitness.json public/health.json
             if git push --quiet origin HEAD:main; then
               echo 'pushed=true' >> "$GITHUB_OUTPUT"
               exit 0

@@ -5,6 +5,9 @@ const validSteps = (n) => isNum(n) && n >= 0 && n <= 200000;
 const validMinutes = (n) => isNum(n) && n > 0 && n <= 1440;
 const stageKeys = ['core', 'deep', 'rem', 'awake', 'unspecified'];
 
+// Before the night's sleep is in Health, the shortcut writes values like "asleepMinutes":, which is not valid JSON.
+export const withoutEmptyValues = (text) => text.replace(/,"\w+":(?=[,}])/g, '');
+
 // A missing or malformed health.json becomes an empty map instead of breaking the dashboard.
 export function healthDays(payload) {
   const list = Array.isArray(payload?.days) ? payload.days : Array.isArray(payload) ? payload : [];
