@@ -2,7 +2,7 @@ import React from 'react';
 import { BicepsFlexed, Trophy } from 'lucide-react';
 import { Card, SectionTitle } from './Card.jsx';
 import MuscleMap from './MuscleMap.jsx';
-import { fmtDay, isNum, nf } from '../lib/fitness.js';
+import { fmtDay, nf } from '../lib/fitness.js';
 import { muscleSets } from '../lib/insights.js';
 
 export function MuscleFocus({ workouts, sets = muscleSets(workouts) }) {
@@ -15,9 +15,17 @@ export function MuscleFocus({ workouts, sets = muscleSets(workouts) }) {
   );
 }
 
+/** How far a record beat the one before it. Records the sync has no history for say nothing. */
+function gain({ weightKg, reps, previous }) {
+  if (!previous) return previous === null ? 'First record' : null;
+  const kg = weightKg - previous.weightKg;
+  if (kg > 0) return `${nf(kg, 2)} kg more than before`;
+  const more = reps - previous.reps;
+  return `${nf(more)} more ${more === 1 ? 'rep' : 'reps'} than before`;
+}
+
 export function PersonalRecords({ prs = [] }) {
   if (!prs.length) return null;
-  const topPr = Math.max(1, ...prs.map((p) => (isNum(p.weightKg) ? p.weightKg : 0)));
   return (
     <Card>
       <SectionTitle icon={Trophy} tone="gold">
@@ -33,12 +41,10 @@ export function PersonalRecords({ prs = [] }) {
               </span>
               <div className="pr-name">{p.exercise}</div>
               <div className="pr-value font-display">
-                {nf(p.weightKg, 1)}
+                {nf(p.weightKg, 2)}
                 <small>kg × {p.reps}</small>
               </div>
-              <div className="volume-bar" aria-hidden="true">
-                <i style={{ width: `${Math.min(100, (p.weightKg / topPr) * 100)}%`, background: 'var(--carbs)' }} />
-              </div>
+              {gain(p) && <div className="pr-gain">{gain(p)}</div>}
               <div className="pr-date">{fmtDay(p.date, { month: 'short', day: 'numeric', year: 'numeric' })}</div>
             </div>
           ))}

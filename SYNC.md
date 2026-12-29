@@ -20,7 +20,7 @@
 - Dates use the `Asia/Riyadh` time zone, set in the workflow.
 - Today and Workout history show when the last check ran, read from GitHub's public run list (`src/lib/hevyStatus.js`). Times there are always `Asia/Riyadh`. After an hour without a check they stop saying there is no workout today, and after 3 hours they warn.
 - Volume is weight x reps over every set that is not a warm-up.
-- Hevy's API has no PRs. A PR is the heaviest working set, then the most reps; a tie keeps the first date. Listed exercises are refreshed, and an exercise joins the list when a published workout beats its earlier best.
+- Hevy's API has no PRs. A PR is the heaviest working set, then the most reps; a tie keeps the first date. Listed exercises are refreshed, and an exercise joins the list when a published workout beats its earlier best. Each PR keeps the best it beat as `previous`, or `null` for a first session, and the record cards show the difference.
 - It stops without writing if Hevy returns nothing or if more than 2 published workouts are missing.
 
 The rules below are what the script implements. `coach` only changes when there is a newer workout.
