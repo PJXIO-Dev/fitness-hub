@@ -29,6 +29,7 @@
 - `weights` is optional: one `YYYY-MM-DD HH:mm|value|unit` text per weigh-in, in any order. The unit is `kg`, `lb` or `st`. Lines the site can't read are skipped.
 - Send one entry per day in `days`. Dates the file does not mention keep their `fitness.json` values.
 - A run after midnight has no sleep for the new date yet. Read the file first and keep the existing `asleepMinutes` for that date instead of dropping it.
+- **Fitness Hub Sync** leaves the sleep values of such a day empty (`"asleepMinutes":,`), which is not valid JSON. The site skips them, and the Hevy sync that follows every health push removes them from the file with `scripts/repair-health.js`.
 
 ## How the dashboard uses it
 

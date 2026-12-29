@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { healthDays, healthWeights } from './health.js';
+import { healthDays, healthWeights, withoutEmptyValues } from './health.js';
 import { LOGBOOK_REPO } from './logbookSync.js';
 import { arrived } from './syncNotice.js';
 
@@ -7,6 +7,7 @@ import { arrived } from './syncNotice.js';
 const savedUrl = 'https://api.github.com/repos/' + LOGBOOK_REPO + '/contents/public/health.json?ref=main';
 const waits = [0, 5, 15, 25, 30]; // seconds before each look at it
 
+const parse = async (response) => JSON.parse(withoutEmptyValues(await response.text()));
 const read = (payload) => ({ days: healthDays(payload), weights: healthWeights(payload), updated: payload?.updated ?? null, failed: false });
 // Never step back to the older copy while the site catches up.
 const newer = (next) => (previous) =>
@@ -27,7 +28,7 @@ export default function usePublishedHealth(reloadKey, date, syncedAt) {
           return;
         }
         if (!r.ok) throw new Error('Health feed unavailable');
-        const payload = await r.json();
+        const payload = await parse(r);
         if (!controller.signal.aborted) setState(newer(read(payload)));
       })
       .catch(() => {
@@ -46,7 +47,7 @@ export default function usePublishedHealth(reloadKey, date, syncedAt) {
       try {
         const r = await fetch(savedUrl, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store', signal });
         if (!r.ok) throw new Error('GitHub responded ' + r.status);
-        const next = read(await r.json());
+        const next = read(await parse(r));
         if (signal.aborted) return;
         reached = true;
         const done = arrived(next.updated, syncedAt);

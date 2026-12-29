@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { healthDays, healthNights, healthWeights, withPublishedHealth } from './health.js';
+import { healthDays, healthNights, healthWeights, withPublishedHealth, withoutEmptyValues } from './health.js';
 
 const feed = {
   today: { date: '2026-12-17', steps: 100, sleepHours: 5 },
@@ -51,6 +51,16 @@ test('a longer night synced by the shortcut replaces the feed total, a shorter o
 test('health feed leaves the dashboard untouched when it is empty', () => {
   assert.equal(withPublishedHealth(feed, {}), feed);
   assert.equal(withPublishedHealth(null, { '2026-12-17': { steps: 1 } }), null);
+});
+
+test('a sync before the night has sleep keeps its steps and every other day', () => {
+  const early = '{"updated":"2026-12-29T04:44:47+03:00","days":[{"date":"2026-12-29","steps":0,"asleepMinutes":,"core":,"deep":,"rem":,"awake":},' +
+    '{"date":"2026-12-28","steps":12343,"asleepMinutes":346}],"weights":["2026-12-28 07:12|67.9|kg"]}';
+  const fixed = withoutEmptyValues(early);
+  const payload = JSON.parse(fixed);
+  assert.deepEqual(healthDays(payload), { '2026-12-28': { steps: 12343, asleepMinutes: 346 }, '2026-12-29': { steps: 0 } });
+  assert.deepEqual(healthWeights(payload), { '2026-12-28': 67.9 });
+  assert.equal(withoutEmptyValues(fixed), fixed, 'a valid file stays as it is');
 });
 
 test('weigh-ins are read however the phone writes numbers, and the first one of a day counts', () => {
