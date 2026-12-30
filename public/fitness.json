@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T09:25:00+03:00",
+  "lastUpdated": "2026-12-30T19:18:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -42,13 +42,22 @@
       "proteinG": 0,
       "carbsG": 6,
       "fatG": 0
+    },
+    {
+      "id": "2026-12-30-1918",
+      "time": "19:18",
+      "name": "Under500 Pink Pasta",
+      "kcal": 490,
+      "proteinG": 37,
+      "carbsG": 40,
+      "fatG": 20
     }
   ],
   "macrosToday": {
-    "kcal": 841,
-    "proteinG": 27,
-    "carbsG": 86,
-    "fatG": 42
+    "kcal": 1331,
+    "proteinG": 64,
+    "carbsG": 126,
+    "fatG": 62
   },
   "workouts": [
     {
