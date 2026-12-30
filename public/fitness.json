@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T09:12:00+03:00",
+  "lastUpdated": "2026-12-30T09:25:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -33,12 +33,21 @@
       "proteinG": 27,
       "carbsG": 80,
       "fatG": 42
+    },
+    {
+      "id": "2026-12-30-0925",
+      "time": "09:25",
+      "name": "Honey, 1 teaspoon (~7 g)",
+      "kcal": 21,
+      "proteinG": 0,
+      "carbsG": 6,
+      "fatG": 0
     }
   ],
   "macrosToday": {
-    "kcal": 820,
+    "kcal": 841,
     "proteinG": 27,
-    "carbsG": 80,
+    "carbsG": 86,
     "fatG": 42
   },
   "workouts": [
