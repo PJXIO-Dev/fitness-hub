@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T18:58:00+03:00",
+  "lastUpdated": "2026-12-30T09:12:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -26,20 +26,20 @@
   },
   "meals": [
     {
-      "id": "2026-12-29-1858",
-      "time": "18:58",
-      "name": "Shredded chicken (~150 g) with white rice (~200 g cooked) (est.)",
-      "kcal": 550,
-      "proteinG": 45,
-      "carbsG": 57,
-      "fatG": 14
+      "id": "2026-12-30-0912",
+      "time": "09:12",
+      "name": "Cheese manoushe with sauce, 2",
+      "kcal": 820,
+      "proteinG": 27,
+      "carbsG": 80,
+      "fatG": 42
     }
   ],
   "macrosToday": {
-    "kcal": 550,
-    "proteinG": 45,
-    "carbsG": 57,
-    "fatG": 14
+    "kcal": 820,
+    "proteinG": 27,
+    "carbsG": 80,
+    "fatG": 42
   },
   "workouts": [
     {
