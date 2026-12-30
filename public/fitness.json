@@ -7,7 +7,7 @@
     "targetWeightKg": null
   },
   "today": {
-    "date": "2026-12-27",
+    "date": "2026-12-30",
     "steps": null,
     "stepsGoal": 10000,
     "activeKcal": null,
@@ -51,6 +51,24 @@
       "proteinG": 37,
       "carbsG": 40,
       "fatG": 20
+    },
+    {
+      "id": "2026-12-27-0",
+      "time": "22:32",
+      "name": "Zaatar manakish, 2 small (est.)",
+      "kcal": 600,
+      "proteinG": 12,
+      "carbsG": 72,
+      "fatG": 30
+    },
+    {
+      "id": "2026-12-27-1",
+      "time": "22:33",
+      "name": "Under500 Pink Pasta + Chicken 100 g",
+      "kcal": 654,
+      "proteinG": 62,
+      "carbsG": 42,
+      "fatG": 25
     }
   ],
   "macrosToday": {
