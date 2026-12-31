@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T09:44:00+03:00",
+  "lastUpdated": "2026-12-31T13:35:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Lean bulk",
@@ -33,6 +33,15 @@
       "proteinG": 54,
       "carbsG": 60,
       "fatG": 27
+    },
+    {
+      "id": "2026-12-31-1335",
+      "time": "13:35",
+      "name": "Chef's The Real Cheese Burger",
+      "kcal": 770,
+      "proteinG": 40,
+      "carbsG": 50,
+      "fatG": 45
     },
     {
       "id": "2026-12-30-0912",
@@ -81,10 +90,10 @@
     }
   ],
   "macrosToday": {
-    "kcal": 726,
-    "proteinG": 54,
-    "carbsG": 60,
-    "fatG": 27
+    "kcal": 1496,
+    "proteinG": 94,
+    "carbsG": 110,
+    "fatG": 72
   },
   "workouts": [
     {
