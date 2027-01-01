@@ -315,6 +315,10 @@ body:has(.food-book[open]) { overflow: hidden; }
 .food-sheet > small { text-align: center; }
 .food-sync { display: grid; gap: 6px; justify-items: center; }
 .food-sync > small { text-align: center; }
+.food-sync > p { text-align: center; font-size: 12px; font-weight: 650; }
+.food-sync > p[role=alert] { color: var(--heart); }
+.food-sync-status { color: var(--muted); font-size: 13px; font-weight: 650; }
+.food-sync-status.is-error { color: var(--heart); }
 .food-sync-toggle { min-height: 34px; color: var(--accent); font-size: 12px; font-weight: 750; }
 .food-sync-panel {
   display: grid;
