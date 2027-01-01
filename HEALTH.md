@@ -54,7 +54,7 @@ Send `{"message": "Health sync", "content": "<base64 of the file>", "sha": "<blo
 
 ## The shortcut
 
-**Fitness Hub Sync** reads steps, sleep and weight, writes this file and then opens the site with the night's sleep stages. The weight steps are under the comment **F2**: they read the last 60 days of weigh-ins, 40 at most, and add them to the JSON as `weights`. With no weigh-in in those 60 days the file is sent without `weights`.
+**Fitness Hub Sync** reads steps, sleep and weight, writes this file and then opens the site with the night's sleep stages. The weight steps are under the comment **F2**: they read the last 60 days of weigh-ins, 40 at most, and add them to the JSON as `weights`. With no weigh-in in those 60 days the file is sent without `weights`. That also happened once although Health had weigh-ins, so `scripts/repair-health.js` puts the last ones back from the Git history, for 60 days.
 
 - Everything in `health.json` is public, weight included.
 - The iPhone asks for the GitHub token when the shortcut is added. The shortcut file never contains one.
@@ -72,7 +72,8 @@ node scripts/build-sync-shortcut.js <sync.json> <folder>
 The other direction: the **Fitness Hub Nutrition** shortcut adds logged meals to Apple Health as Dietary Energy, Protein, Carbohydrates and Total Fat, at the time of the meal. It only reads the site, so it needs no token.
 
 - Every deployment writes `nutrition.json` with `scripts/write-nutrition-feed.js`. `fitness.json` keeps one day of meals, so earlier days come from its older versions in Git; the newest version of a day wins. That is why `deploy.yml` checks out the full history.
-- The file covers 7 days, today included. A phone that does not run the shortcut for longer misses the older meals.
+- The same script adds the last four weeks of chat meals to the published `fitness.json` as `nutritionHistory`, so every browser knows them.
+- `nutrition.json` covers 7 days, today included. A phone that does not run the shortcut for longer misses the older meals.
 - It includes meals from `logbook.json` and leaves out hidden ones. Meals added on the site reach it only when the site's GitHub sync is connected.
 - The shortcut keeps `fitness-hub-health-log.txt` in iCloud Drive > Shortcuts, one line per meal and nutrient it added. Deleting that file adds the last 7 days again.
 - A meal's id is its date, time and order within that minute, such as `2026-12-20 10:08 #2`. Changing a published meal's time makes it a new meal.

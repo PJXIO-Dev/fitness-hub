@@ -10,6 +10,7 @@ import usePublishedSleep from './lib/usePublishedSleep.js';
 import { withPublishedSleep } from './lib/sleep.js';
 import usePublishedHealth from './lib/usePublishedHealth.js';
 import { healthNights, withPublishedHealth } from './lib/health.js';
+import { loadCoachNotes } from './lib/coachNotes.js';
 import { mergeShortcutSleep, parseShortcutSleep } from './lib/shortcutSleep.js';
 import { sleepResult } from './lib/syncNotice.js';
 import { ask } from './lib/confirm.js';
@@ -166,9 +167,9 @@ export default function App() {
   useEffect(() => {
     const controller = new AbortController();
     setStatus('loading');
-    loadFitness(controller.signal)
-      .then((d) => {
-        setData(d);
+    Promise.all([loadFitness(controller.signal), loadCoachNotes(controller.signal)])
+      .then(([d, coachNotes]) => {
+        setData((previous) => ({ ...d, coachNotes: coachNotes ?? previous?.coachNotes }));
         setStatus('ready');
       })
       .catch((err) => {

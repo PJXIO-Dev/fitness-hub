@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readNotes } from './coachNotes.js';
 import { coachDay, foodWeek, liftTarget, mealIdeas, readiness, sessionReview, weekReport, weightTrend } from './coach.js';
 import { muscleOf } from './insights.js';
 import { offsetDay } from './nutrition.js';
@@ -146,6 +147,49 @@ test('the day’s message follows training, rest and a finished workout', () => 
   assert.deepEqual([done.mode, done.title], ['done', 'Good session']);
   assert.match(done.text, /1 up\. 2,800 kcal and 140 g of protein left today\./);
   assert.equal(coachDay({ data: {}, daily }).mode, 'none');
+});
+
+const note = (metric, from, goal, extra) => ({ title: 'Do ' + metric, why: 'Because.', metric, from, goal, ...extra });
+const withNotes = (data, end, notes, rest) => ({ ...data, coachNotes: readNotes({ weeks: [{ end, verdict: 'Good.', notes }], ...rest }) });
+
+test('the coach agent’s notes lead the week, show progress and replace the same advice', () => {
+  const sleep = Array.from({ length: 10 }, (_, i) => ({ date: ago(i), value: i < 3 ? 7 : 5 }));
+  const base = { ...bulk, trends: { sleep }, workouts: [log(1, lift('Bench Press', [50, 8, 'warmup'], [50, 8], [50, 8]))] };
+  const notes = [note('sleepMin', 300, 420), note('kcal', 2300, 2800), note('sets', 0, 6, { muscle: 'chest' })];
+  const data = withNotes(base, ago(3), notes);
+  const entries = { [ago(1)]: day(2500, 150), [date]: day(600, 20) };
+  const rest = { date, resting: true, checks: [] };
+  const { week, report, title, caption } = coachDay({ data, daily: rest, nutrition: { entries } });
+  assert.deepEqual([week.from, week.to], [ago(2), offsetDay(date, 4)]);
+  assert.deepEqual(week.notes.map(n => [n.progress, n.met]), [
+    ['Now 7h a night · goal 7h', true], ['Now 2,500 kcal a day · goal 2,800', false], ['2 of 6 sets so far', false]]);
+  assert.equal(title, 'Do kcal', 'a reached goal makes room for the next one');
+  assert.equal(caption, 'Best use of a rest day');
+  assert.equal(report.status.find(s => s.label === 'Sleep').goal, 'This week 7h');
+  assert.ok(!report.fixes.some(f => /Sleep/.test(f.title)));
+  assert.ok(coachDay({ data: withNotes(base, ago(15), notes), daily: rest }).report.fixes.some(f => /Sleep/.test(f.title)), 'old notes are gone');
+  assert.equal(coachDay({ data: withNotes(base, date, notes), daily: rest }).week, null, 'notes start the day after their week');
+  assert.equal(coachDay({ data: withNotes(base, ago(1), [note('kcal', 2300, 2800)]), daily: rest }).week.notes[0].progress,
+    'Last week 2,300 kcal a day · goal 2,800');
+});
+
+test('the coach agent can hold back a muscle and mark focus lifts', () => {
+  const data = withNotes({ workouts: [log(2, lift('Calf Press', [80, 8]), lift('Bench Press', [50, 8]))] }, ago(1), [], {
+    focus: ['Bench Press'], careful: [{ muscle: 'calves', reason: 'Calf strain.', until: date }] });
+  const plan = { exercises: ['Calf Press: 3 sets', 'Bench Press: 3 sets'] };
+  const daily = { date, resting: false, checks: [] };
+  const [calf, bench] = coachDay({ data, plan, daily }).targets;
+  assert.deepEqual([calf.aim, calf.kind, calf.note, calf.focus], ['80 kg × 8', 'careful', 'Calf strain.', false]);
+  assert.deepEqual([bench.aim, bench.kind, bench.focus], ['50 kg × 9', 'reps', true]);
+  assert.equal(coachDay({ data, plan, daily: { ...daily, date: offsetDay(date, 1) } }).targets[0].kind, 'reps', 'it ends by itself');
+});
+
+test('a broken notes file leaves the coach working', () => {
+  for (const raw of [null, [], 'x', { weeks: 'x', focus: [1], careful: [{}], facts: [null] }, { weeks: [null, { end: 'x' }, { end: ago(1), notes: [{ title: 'No metric' }, { ...note('constructor', 1, 2) }] }] }]) {
+    const coachNotes = readNotes(raw);
+    assert.equal(coachDay({ data: { coachNotes }, daily: { date, resting: true, checks: [] } }).week, null);
+    assert.deepEqual([coachNotes.focus, coachNotes.careful, coachNotes.facts], [[], [], []]);
+  }
 });
 
 test('exercises count toward the muscle they train', () => {

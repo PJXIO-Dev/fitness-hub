@@ -1,0 +1,68 @@
+{
+  "weeks": [
+    {
+      "end": "2026-12-31",
+      "verdict": "Great steps, four records and legs are back. Food and sleep are what hold your weight gain back.",
+      "notes": [
+        {
+          "title": "Eat about 230 kcal more a day",
+          "why": "You average 2,570 of 2,800 kcal, and your weight goes up too slowly: 0.12 kg a week instead of 0.25 to 0.35. Protein is already high at 190 g, so add carbs such as rice, bread or dates.",
+          "metric": "kcal",
+          "from": 2570,
+          "goal": 2800
+        },
+        {
+          "title": "Go to bed 40 minutes earlier",
+          "why": "You average 6h 22m, and only one night reached 7 hours. Short sleep slows your recovery between workouts.",
+          "metric": "sleepMin",
+          "from": 382,
+          "goal": 420
+        },
+        {
+          "title": "Start the week with chest",
+          "why": "You had no chest day last week, after 10 sets the week before that. Chest - Biceps & Shrug M2 is your next workout.",
+          "metric": "sets",
+          "muscle": "chest",
+          "from": 0,
+          "goal": 10
+        }
+      ],
+      "food": [
+        {
+          "do": "Add a rice meal on Thursday and Friday",
+          "why": "They were your lowest days: 1,851 and 2,245 kcal. Beef teriyaki with rice adds 691 kcal and 83 g of carbs."
+        },
+        {
+          "do": "Eat 4 dates every day",
+          "why": "About 93 kcal and 24 g of carbs. You had them on only one day last week. With the rice meals, this closes your gap."
+        },
+        {
+          "do": "Don’t add more protein",
+          "why": "You eat 190 g a day, and your goal is 140. Carbs are what is short: 293 of 390 g."
+        }
+      ]
+    }
+  ],
+  "focus": [
+    "Incline Bench Press (Dumbbell)",
+    "Seated Cable Row - V Grip (Cable)"
+  ],
+  "careful": [
+    {
+      "muscle": "calves",
+      "reason": "Coming back from the calf strain. Keep last time’s weight, and stop if it hurts.",
+      "until": "2027-01-15"
+    }
+  ],
+  "next": {
+    "title": "Chest - Biceps & Shrug M2",
+    "since": "2027-01-01"
+  },
+  "facts": [
+    {
+      "text": "Left calf strained on Dec 22. The physio cleared it before leg day on Dec 29.",
+      "since": "2026-12-22"
+    }
+  ],
+  "learned": []
+}

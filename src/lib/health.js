@@ -46,6 +46,14 @@ export function healthWeights(payload) {
   return Object.fromEntries(Object.keys(first).sort().map((date) => [date, first[date].kg]));
 }
 
+// Now and then the phone sends a sync without any weight. The last weigh-ins it sent still count, for 60 days.
+// `older` are earlier versions of the file, newest first.
+export function withLastWeights(payload, older, oldest) {
+  if (!Array.isArray(payload?.days) || payload.weights?.length) return payload;
+  const weights = older.find((file) => file?.weights?.length)?.weights.filter((line) => String(line).slice(0, 10) >= oldest);
+  return weights?.length ? { ...payload, weights } : payload;
+}
+
 // Nights with stage detail, in the shape stageNights() already reads.
 export function healthNights(days) {
   const nights = {};

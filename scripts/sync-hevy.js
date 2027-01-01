@@ -10,7 +10,9 @@ try {
   if (!apiKey) throw new Error('HEVY_API_KEY is not set.');
   const data = JSON.parse(await readFile(file, 'utf8'));
   const raw = await fetchWorkouts(apiKey);
-  const next = applyHevy(data, raw, { timeZone });
+  // The coach agent can choose the next workout for the week. The sync works without its file.
+  const pick = await readFile(new URL('../public/coach.json', import.meta.url), 'utf8').then((text) => JSON.parse(text)?.next).catch(() => null);
+  const next = applyHevy(data, raw, { timeZone, pick });
   if (next === data) {
     console.log(`Already up to date with ${raw.length} Hevy workouts.`);
   } else {

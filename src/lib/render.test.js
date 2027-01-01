@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
+import { readNotes } from './coachNotes.js';
 import { dailyState } from './daily.js';
 import { resolvePlan } from './plan.js';
 
@@ -12,6 +13,8 @@ import { resolvePlan } from './plan.js';
 test('the published feed can render every dashboard tab', async t => {
   const data = JSON.parse(await readFile(new URL('../../public/fitness.json', import.meta.url), 'utf8'));
   assert.ok(data && typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length);
+  // The site leaves unreadable notes out, so they must not stop a deployment either.
+  data.coachNotes = readNotes(await readFile(new URL('../../public/coach.json', import.meta.url), 'utf8').then(JSON.parse).catch(() => null));
   const server = await createServer({
     configFile: false, appType: 'custom',
     server: { middlewareMode: true, hmr: false, watch: null },
@@ -30,6 +33,22 @@ test('the published feed can render every dashboard tab', async t => {
         assert.ok(content.includes('<h1'), 'Page should render a heading');
       });
     }
+    await t.test('Coach shows the notes of the week and a readable report', async () => {
+      const daily = dailyState(null, new Date(2026, 2, 13));
+      const sample = {
+        coach: { weeklyReview: '**Weekly Review**\n\n**Verdict:** All good.\n\n**Fix**\n\n1. Sleep: go to bed earlier. It helps.\n\n[Fitness Hub](https://example.com)' },
+        coachNotes: readNotes({
+          weeks: [{ end: '2026-03-12', verdict: 'Good week.', notes: [{ title: 'Walk more', why: 'You sit a lot.', metric: 'steps', from: 7000, goal: 9000 }], food: [{ do: 'Add a banana', why: '27 g of carbs.' }] },
+            { end: '2026-03-05', notes: [{ title: 'Train', why: 'x', metric: 'workouts', goal: 3, result: 'met' }] }],
+          facts: [{ text: 'Trains at night.', since: '2026-03-01' }],
+        }),
+      };
+      const { default: Coach } = await server.ssrLoadModule('/src/pages/CoachPage.jsx');
+      const html = renderToStaticMarkup(React.createElement(Coach, { data: sample, daily }));
+      for (const text of ['Good week.', 'Walk more', 'Last week 7,000 a day · goal 9,000', 'you reached 1 of 1 goal', 'Mar 13 to Mar 19',
+        'What to eat this week', 'Add a banana', 'Trains at night.', '<h3>Verdict</h3><p>All good.</p>', '<h3>Fix</h3>', '<h3>1. Sleep</h3><p>Go to bed earlier. It helps.</p>']) assert.ok(html.replaceAll('<!-- -->', '').includes(text), text);
+      assert.doesNotMatch(html, /\*\*|example\.com/);
+    });
     await t.test('Today starts the workout and Profile opens the history report', async () => {
       const daily = dailyState(null, new Date(2026, 2, 12));
       const sample = {

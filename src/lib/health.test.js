@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { healthDays, healthNights, healthWeights, withPublishedHealth, withoutEmptyValues } from './health.js';
+import { healthDays, healthNights, healthWeights, withPublishedHealth, withLastWeights, withoutEmptyValues } from './health.js';
 
 const feed = {
   today: { date: '2026-12-17', steps: 100, sleepHours: 5 },
@@ -72,6 +72,16 @@ test('weigh-ins are read however the phone writes numbers, and the first one of 
     { '2026-12-24': 67.99, '2026-12-25': 67.6, '2026-12-26': 67.85, '2026-12-27': 67.9 });
   assert.deepEqual(Object.keys(healthWeights({ weights })).at(-1), '2026-12-27');
   for (const payload of [null, {}, { weights: 'nope' }]) assert.deepEqual(healthWeights(payload), {});
+});
+
+test('a sync without weight gets the last weigh-ins back, for 60 days', () => {
+  const days = [{ date: '2026-12-31', steps: 1 }];
+  const line = '2026-12-28 06:27|69.65|kg';
+  const older = [{ days }, null, { days, weights: [line, '2026-10-01 07:00|66|kg'] }, { days, weights: ['2026-12-01 07:00|68|kg'] }];
+  assert.deepEqual(withLastWeights({ days }, older, '2026-11-01').weights, [line]);
+  for (const payload of [{ days, weights: ['2026-12-31 07:00|69|kg'] }, null, {}]) assert.equal(withLastWeights(payload, older, '2026-11-01'), payload);
+  const plain = { days };
+  assert.equal(withLastWeights(plain, older, '2027-01-01'), plain);
 });
 
 test('weigh-ins join the older ones and become the current weight', () => {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { nutritionFeed } from './nutrition-feed.js';
+import { mealHistory, nutritionFeed } from './nutrition-feed.js';
 
 const options = { today: '2026-12-23', offset: '+03:00', now: '2026-12-23T20:00:00.000Z' };
 const meal = (id, time, name, kcal = 100, rest = {}) => ({ id, time, name, kcal, proteinG: 10, carbsG: 20, fatG: 5, ...rest });
@@ -30,6 +30,14 @@ test('the newest version of a day wins, also when its meals were removed', () =>
 
 test('meals left over from yesterday stay on their own day', () => {
   assert.equal(feed([day('2026-12-23', meal('2026-12-22-0', '22:19', 'Bread'))])[0].date, '2026-12-22T22:19:00+03:00');
+});
+
+test('the meal history keeps each day’s own targets and leaves out days without meals', () => {
+  const rice = meal('2026-12-22-0', '12:00', 'Rice');
+  const history = mealHistory([
+    day('2026-12-23'), { ...day('2026-12-22', rice), targets: { kcal: 2450 } }, day('2026-12-01', meal('2026-12-01-0', '12:00', 'Old')),
+  ], '2026-12-10');
+  assert.deepEqual(history, [{ date: '2026-12-22', meals: [rice], targets: { kcal: 2450 } }]);
 });
 
 test('removing an earlier meal does not change the id of a later one', () => {

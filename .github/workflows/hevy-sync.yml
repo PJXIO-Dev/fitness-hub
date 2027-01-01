@@ -26,6 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0 # repair-health.js looks for the last weigh-ins in the history
       - uses: actions/setup-node@v4
         with:
           node-version: 20
