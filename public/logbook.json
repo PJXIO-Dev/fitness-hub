@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T17:54:10.143Z",
+  "updated": "2027-01-01T17:54:26.917Z",
   "saved": [
     {
       "name": "Salus Beef Teriyaki with Broccoli & Rice",
@@ -1579,6 +1579,25 @@
           "proteinG": 65,
           "carbsG": 73,
           "fatG": 26
+        },
+        "count": 1,
+        "local": true,
+        "date": "2027-01-01"
+      },
+      {
+        "name": "Chicken Pink Pasta",
+        "time": "20:54",
+        "kcal": 589,
+        "proteinG": 60,
+        "carbsG": 66,
+        "fatG": 11,
+        "id": "bbd9ea87-c56c-474a-a3a2-6246041b4a5e",
+        "portion": {
+          "name": "Chicken Pink Pasta",
+          "kcal": 589,
+          "proteinG": 60,
+          "carbsG": 66,
+          "fatG": 11
         },
         "count": 1,
         "local": true,
