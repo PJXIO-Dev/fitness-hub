@@ -80,6 +80,16 @@ function habits(entries, dates, end) {
   };
 }
 
+/** The latest body scan against the one before: how much of the change is fat, and how much is not. */
+function bodyScan(rows, end) {
+  const [last, before] = (Array.isArray(rows) ? rows : []).filter((r) => r?.date <= end && isNum(r.weightKg) && isNum(r.bodyFatMassKg))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  if (!last) return null;
+  const lean = (scan) => scan.weightKg - scan.bodyFatMassKg;
+  return { ...last, withoutFatKg: round(lean(last), 1), ...(before && { since: before.date, change: {
+    weightKg: round(last.weightKg - before.weightKg, 1), fatKg: round(last.bodyFatMassKg - before.bodyFatMassKg, 1), withoutFatKg: round(lean(last) - lean(before), 1) } }) };
+}
+
 /** All facts of the seven days up to `end`, next to the seven days before. */
 export function weekBrief(files, end) {
   const source = joined(files, end);
@@ -151,7 +161,7 @@ export function weekBrief(files, end) {
     steps: { average: round(week('steps')), weekBefore: round(before('steps')), days: readings.map((day) => ({ date: day.date, steps: day.steps ?? null })) },
     weight: { averageKg: weighed(start, end), averageKgWeekBefore: weighed(offsetDay(start, -7), offsetDay(start, -1)),
       kgPerWeekOverFourWeeks: round(trend?.rate, 2), weighIns: weights.filter((d) => d.date >= offsetDay(end, -13)).map((d) => `${d.date} ${d.value} kg`) },
-    lastBodyScan: files.bodycomp?.at?.(-1) ?? null,
+    lastBodyScan: bodyScan(files.bodycomp, end),
     siteCoachSays: { fixes: site.fixes.filter((f) => ['training', 'muscles'].includes(f.page)).map((f) => `${f.title}. ${f.text}`) },
     lastWeeksNotes: last ? judged(last, source).notes : [],
     earlierNotes: notes.weeks.filter((w) => w !== last && w.end < start)

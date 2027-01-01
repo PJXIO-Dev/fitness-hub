@@ -50,6 +50,14 @@ test('steps of a day that was synced too early do not count', () => {
   assert.ok(gaps.some((g) => /last health sync was on 2026-12-31 at 16:00/.test(g)));
 });
 
+test('a body scan shows how much of the change is fat', () => {
+  const bodycomp = [{ date: dec(26), weightKg: 68.9, bodyFatMassKg: 12.9 }, { date: '2026-10-02', weightKg: 66.7, bodyFatMassKg: 10.6 }, { date: '2027-01-05', weightKg: 60, bodyFatMassKg: 5 }];
+  const { lastBodyScan } = weekBrief(files({ bodycomp }), end);
+  assert.deepEqual([lastBodyScan.date, lastBodyScan.since, lastBodyScan.withoutFatKg], [dec(26), '2026-10-02', 56]);
+  assert.deepEqual(lastBodyScan.change, { weightKg: 2.2, fatKg: 2.3, withoutFatKg: -0.1 });
+  assert.equal(weekBrief(files(), end).lastBodyScan, null);
+});
+
 test('finish fills in the numbers and judges the week before', () => {
   const before = { end: dec(24), verdict: 'Ok.', notes: [note('sets', 6, { muscle: 'chest', from: 3 }), note('sleepMin', 420, { from: 300 }), note('workouts', 1, { from: 0 })] };
   const { notes, problems } = finishNotes(files({ notes: { weeks: [week(note('sleepMin', 420, { from: 1, value: 9 })), before], next: { title: 'Chest' } } }), end);

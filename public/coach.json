@@ -2,14 +2,14 @@
   "weeks": [
     {
       "end": "2026-12-31",
-      "verdict": "Great steps, four records and legs are back. Food and sleep are what hold your weight gain back.",
+      "verdict": "Great steps, four records, and legs are back. Your December scan changes the plan: hold your weight, and put the effort into training and sleep.",
       "notes": [
         {
-          "title": "Eat about 230 kcal more a day",
-          "why": "You average 2,570 of 2,800 kcal, and your weight goes up too slowly: 0.12 kg a week instead of 0.25 to 0.35. Protein is already high at 190 g, so add carbs such as rice, bread or dates.",
-          "metric": "kcal",
-          "from": 2570,
-          "goal": 2800
+          "title": "Have 4 protein drinks this week, not 9",
+          "why": "Since October you gained 2.2 kg, and your scan looks like most of it is fat. So hold your weight at 2,500 kcal a day. Five fewer drinks save about 187 kcal a day, and you still get about 165 g of protein.",
+          "metric": "proteinG",
+          "from": 190,
+          "goal": 165
         },
         {
           "title": "Go to bed 40 minutes earlier",
@@ -29,16 +29,16 @@
       ],
       "food": [
         {
-          "do": "Add a rice meal on Thursday and Friday",
-          "why": "They were your lowest days: 1,851 and 2,245 kcal. Beef teriyaki with rice adds 691 kcal and 83 g of carbs."
-        },
-        {
           "do": "Eat 4 dates every day",
-          "why": "About 93 kcal and 24 g of carbs. You had them on only one day last week. With the rice meals, this closes your gap."
+          "why": "93 kcal and 24 g of carbs, for energy in training. You had them on only one day last week."
         },
         {
-          "do": "Don’t add more protein",
-          "why": "You eat 190 g a day, and your goal is 140. Carbs are what is short: 293 of 390 g."
+          "do": "Have your banana on Friday and Saturday too",
+          "why": "105 kcal and 27 g of carbs. Those were the two days without one last week."
+        },
+        {
+          "do": "Keep your meals as they are",
+          "why": "With fewer protein drinks, the dates and the bananas, you land at about 2,500 kcal a day. That is your new goal."
         }
       ]
     }
@@ -62,6 +62,14 @@
     {
       "text": "Left calf strained on Dec 22. The physio cleared it before leg day on Dec 29.",
       "since": "2026-12-22"
+    },
+    {
+      "text": "The plan is to hold weight at 2,500 kcal a day. If most lifts stall for two weeks, add 150 kcal. If weight rises more than 0.2 kg a week for two weeks, remove 150 kcal.",
+      "since": "2027-01-01"
+    },
+    {
+      "text": "Next InBody scan around Feb 6, after waking up and before eating. If fat is steady or lower and lifts are up, gain slowly with 2,650 kcal a day.",
+      "since": "2027-01-01"
     }
   ],
   "learned": []

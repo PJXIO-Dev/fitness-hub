@@ -46,12 +46,9 @@ export function Delta({ value, unit = '', goodWhen = 'up', digits = 0 }) {
   if (rounded === 0) return <span className="text-xs font-medium text-muted">no change</span>;
   const up = rounded > 0;
   const good = goodWhen === 'up' ? up : !up;
+  const tone = !goodWhen ? 'text-muted' : good ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400';
   return (
-    <span
-      className={`text-xs font-semibold tabular-nums ${
-        good ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'
-      }`}
-    >
+    <span className={`text-xs font-semibold tabular-nums ${tone}`}>
       {up ? '▲' : '▼'} {Math.abs(rounded).toLocaleString('en-US')}
       {unit}
     </span>

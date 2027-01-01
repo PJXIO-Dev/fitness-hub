@@ -128,5 +128,13 @@
     "bmi": 22.0,
     "visceralFat": 4,
     "source": "InBody270"
+  },
+  {
+    "date": "2026-12-26",
+    "weightKg": 68.9,
+    "bodyFatMassKg": 12.9,
+    "bodyFatPct": 18.7,
+    "bmi": 22.8,
+    "source": "InBody"
   }
 ]

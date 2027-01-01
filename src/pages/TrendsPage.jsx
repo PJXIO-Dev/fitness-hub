@@ -80,7 +80,7 @@ export default function TrendsPage({ data, section = 'Activity' }) {
               color="var(--move)"
               unit="kg"
               digits={1}
-              goodWhen={/bulk|gain/i.test(profile?.goal) ? 'up' : 'down'}
+              goodWhen={/hold|maintain/i.test(profile?.goal) ? null : /bulk|gain/i.test(profile?.goal) ? 'up' : 'down'}
               goal={isNum(profile?.targetWeightKg) ? profile.targetWeightKg : undefined}
               goalLabel="target"
             />
