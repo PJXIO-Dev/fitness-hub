@@ -18,7 +18,7 @@ For the agent that writes the Friday report. The report says how the week went. 
 
 - **Every number comes from the brief.** Do not count meals, sleep or sets yourself, and do not reuse numbers from an older report.
 - Say what is missing, from `gaps`. Never call food "incomplete" when `food.daysCounted` is 5 or more.
-- `maybeLoggedTwice` lists meals that may be in both the chat and the site. If it is the same food, say so and ask the person. Do not change the averages.
+- `maybeLoggedTwice` lists meals that may be in both the chat and the site. If it is the same food, say so and ask the person. Do not change the averages. When `facts` says meal times are not exact, ask only about meals with the same name.
 - Judge weight by `weight.kgPerWeekOverFourWeeks`. One heavy or light morning is not a trend.
 - With no reading for something, give no advice on it. Ask for the reading instead.
 
@@ -66,7 +66,7 @@ Two to four every week, also when calories are on target. They answer one questi
 - `do` is one clear change with a food and an amount or a day, 80 characters at most. "Eat 4 dates every day", not "Eat more carbs". `why` is the reason with its numbers, 160 characters at most.
 - Start from `food.leftToGoal`: what is short, and what is already enough. Say so when protein needs no more.
 - Use foods from `food.usualFoods`, with the numbers given there. Suggest something new only when nothing there fits, and never a food that `facts` rules out.
-- Look for patterns: the lowest days in `food.days`, and the quiet parts of the day in `food.kcalByTime`.
+- Look for patterns: the lowest days in `food.days`, and the quiet parts of the day in `food.kcalByTime`. Leave the times out, in the report too, when `facts` says they are not exact.
 - Together the hints should close the gap, not overshoot it. Add up their calories over the week before you write them: a 691 kcal meal on two days is about 197 kcal a day. Leave out what the person already eats on most days.
 - Check `food.hintsLastWeek` against `daysThisWeek`. Say what was done. Keep a hint that was followed and helped, and replace one that was not.
 - With fewer than three days in `food.daysCounted`, make the first hint about logging.

@@ -54,17 +54,17 @@ Send `{"message": "Health sync", "content": "<base64 of the file>", "sha": "<blo
 
 ## The shortcut
 
-**Fitness Hub Sync** reads steps, sleep and weight, writes this file and then opens the site with the night's sleep stages. The weight steps are under the comment **F2**: they read the last 60 days of weigh-ins, 40 at most, and add them to the JSON as `weights`. With no weigh-in in those 60 days the file is sent without `weights`. That also happened once although Health had weigh-ins, so `scripts/repair-health.js` puts the last ones back from the Git history, for 60 days.
+**Fitness Hub Sync** reads steps, sleep and weight, writes this file and then opens the site with the night's sleep stages. Under the comment **F1** it also sends yesterday's steps again, because those walked after yesterday's last sync were missing. A Health search in Shortcuts adds the Watch and the iPhone together, so each is asked for on its own, per hour: the Watch counts first, and the iPhone only in hours without Watch steps. That can be a little below the Health app, never double, and the number only ever goes up. Searching by device needs its exact name, so build the shortcut again after renaming or replacing one. The weight steps are under the comment **F2**: they read the last 60 days of weigh-ins, 40 at most, and add them to the JSON as `weights`. With no weigh-in in those 60 days the file is sent without `weights`. That also happened once although Health had weigh-ins, so `scripts/repair-health.js` puts the last ones back from the Git history, for 60 days.
 
 - Everything in `health.json` is public, weight included.
 - The iPhone asks for the GitHub token when the shortcut is added. The shortcut file never contains one.
 - Shortcuts stops with "No Samples Found" when Health has no weight at all or Shortcuts may not read it. Nothing is saved then, steps and sleep included, so allow Weight on the first run.
 - Adding a new version does not update automations, even with **Replace**. Rename the old shortcut first, add the new one, choose it in each automation, then delete the old one.
 
-Build the signed shortcut on a Mac, then open it on the iPhone. `sync.json` is the unsigned shortcut without the weight steps, kept outside this repository, with `PASTE_GH_TOKEN_HERE` as its token:
+Build the signed shortcut on a Mac, then open it on the iPhone. `sync.json` is the unsigned shortcut without F1 and F2, kept outside this repository, with `PASTE_GH_TOKEN_HERE` as its token. Write both names as Health shows them under Steps > Data Sources & Access:
 
 ```
-node scripts/build-sync-shortcut.js <sync.json> <folder>
+node scripts/build-sync-shortcut.js <sync.json> <folder> "<Watch name>" "<iPhone name>"
 ```
 
 # Nutrition to Apple Health
