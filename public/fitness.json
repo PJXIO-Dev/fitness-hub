@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T12:17:03+03:00",
+  "lastUpdated": "2027-01-01T20:55:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Hold weight",
@@ -7,7 +7,7 @@
     "targetWeightKg": null
   },
   "today": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "steps": null,
     "stepsGoal": 10000,
     "activeKcal": null,
@@ -25,6 +25,24 @@
     "fatG": 70
   },
   "meals": [
+    {
+      "id": "2027-01-01-2055-1",
+      "time": "20:55",
+      "name": "Nutella sandwich (est.)",
+      "kcal": 250,
+      "proteinG": 6,
+      "carbsG": 38,
+      "fatG": 8
+    },
+    {
+      "id": "2027-01-01-2055-2",
+      "time": "20:55",
+      "name": "Almarai full fat milk 180 ml",
+      "kcal": 113,
+      "proteinG": 5.8,
+      "carbsG": 8.5,
+      "fatG": 6.1
+    },
     {
       "id": "2026-12-31-0944",
       "time": "09:44",
@@ -90,10 +108,10 @@
     }
   ],
   "macrosToday": {
-    "kcal": 1496,
-    "proteinG": 94,
-    "carbsG": 110,
-    "fatG": 72
+    "kcal": 363,
+    "proteinG": 11.8,
+    "carbsG": 46.5,
+    "fatG": 14.1
   },
   "workouts": [
     {
