@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T20:55:00+03:00",
+  "lastUpdated": "2027-01-01T22:59:00+03:00",
   "profile": {
     "name": "Alex Morgan",
     "goal": "Hold weight",
@@ -42,6 +42,15 @@
       "proteinG": 5.8,
       "carbsG": 8.5,
       "fatG": 6.1
+    },
+    {
+      "id": "2027-01-01-2259",
+      "time": "22:59",
+      "name": "Nama chicken seryeh (chicken + some bread) (est.)",
+      "kcal": 450,
+      "proteinG": 55,
+      "carbsG": 30,
+      "fatG": 12
     },
     {
       "id": "2026-12-31-0944",
@@ -108,10 +117,10 @@
     }
   ],
   "macrosToday": {
-    "kcal": 363,
-    "proteinG": 11.8,
-    "carbsG": 46.5,
-    "fatG": 14.1
+    "kcal": 813,
+    "proteinG": 66.8,
+    "carbsG": 76.5,
+    "fatG": 26.1
   },
   "workouts": [
     {
