@@ -1,6 +1,69 @@
 {
-  "updated": "2026-12-17T16:02:04.264Z",
+  "updated": "2027-01-01T08:22:25.457Z",
   "saved": [
+    {
+      "name": "Salus Beef Teriyaki with Broccoli & Rice",
+      "kcal": 691,
+      "proteinG": 56,
+      "carbsG": 83,
+      "fatG": 13
+    },
+    {
+      "name": "Eggs, 3 large (est.)",
+      "kcal": 216,
+      "proteinG": 19,
+      "carbsG": 1,
+      "fatG": 14
+    },
+    {
+      "name": "Shish tawook, grilled veg, rice, garlic sauce (est.)",
+      "kcal": 950,
+      "proteinG": 79,
+      "carbsG": 86,
+      "fatG": 33
+    },
+    {
+      "name": "Chicken Scallop with Pasta & Cream Sauce",
+      "kcal": 797,
+      "proteinG": 65,
+      "carbsG": 73,
+      "fatG": 26
+    },
+    {
+      "name": "Salus, beef sliders",
+      "kcal": 599,
+      "proteinG": 42,
+      "carbsG": 49,
+      "fatG": 26
+    },
+    {
+      "name": "Pizza with dynamite sauce",
+      "kcal": 342,
+      "proteinG": 28,
+      "carbsG": 44,
+      "fatG": 6
+    },
+    {
+      "name": "Botan tuna, 1 can drained",
+      "kcal": 238,
+      "proteinG": 36.4,
+      "carbsG": 0,
+      "fatG": 9.8
+    },
+    {
+      "name": "Chicken Pink Pasta",
+      "kcal": 589,
+      "proteinG": 60,
+      "carbsG": 66,
+      "fatG": 11
+    },
+    {
+      "name": "Almarai Muscle Milk Chocolate 400 ml",
+      "kcal": 272,
+      "proteinG": 40,
+      "carbsG": 24.4,
+      "fatG": 1.2
+    },
     {
       "name": "Al Safi Fresh Full Fat Milk 180 ml",
       "kcal": 112,
@@ -140,15 +203,1367 @@
       "proteinG": 18.4,
       "carbsG": 61.2,
       "fatG": 11.6
-    },
-    {
-      "name": "Arabic brown bread, half a loaf (estimate)",
-      "kcal": 95,
-      "proteinG": 3.5,
-      "carbsG": 19,
-      "fatG": 0.8
     }
   ],
-  "days": {},
+  "days": {
+    "2026-12-17": [
+      {
+        "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+        "kcal": 88,
+        "proteinG": 5,
+        "carbsG": 8,
+        "fatG": 4,
+        "portion": {
+          "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+          "kcal": 88,
+          "proteinG": 5,
+          "carbsG": 8,
+          "fatG": 4
+        },
+        "count": 1,
+        "time": "23:05",
+        "date": "2026-12-17",
+        "local": true,
+        "id": "379f535a-9b18-488b-8385-6c93ec96984e"
+      },
+      {
+        "name": "Nada Protein Coffee Milk 320 ml",
+        "kcal": 250,
+        "proteinG": 30.4,
+        "carbsG": 32,
+        "fatG": 0.2,
+        "portion": {
+          "name": "Nada Protein Coffee Milk 320 ml",
+          "kcal": 250,
+          "proteinG": 30.4,
+          "carbsG": 32,
+          "fatG": 0.2
+        },
+        "count": 1,
+        "time": "23:05",
+        "date": "2026-12-17",
+        "local": true,
+        "id": "8cd1d1d0-b7f6-4c5f-8452-78e947029a57"
+      },
+      {
+        "name": "Almarai Muscle Milk Chocolate 400 ml",
+        "kcal": 272,
+        "proteinG": 40,
+        "carbsG": 24.4,
+        "fatG": 1.2,
+        "portion": {
+          "name": "Almarai Muscle Milk Chocolate 400 ml",
+          "kcal": 272,
+          "proteinG": 40,
+          "carbsG": 24.4,
+          "fatG": 1.2
+        },
+        "count": 1,
+        "time": "23:06",
+        "date": "2026-12-17",
+        "local": true,
+        "id": "9d5e4a7a-af8b-4d3c-addb-bae23412771d"
+      },
+      {
+        "name": "Dates, 4 pieces (estimate)",
+        "kcal": 46.65,
+        "proteinG": 0.4,
+        "carbsG": 12,
+        "fatG": 0.05,
+        "portion": {
+          "name": "Dates, 4 pieces (estimate)",
+          "kcal": 93.3,
+          "proteinG": 0.8,
+          "carbsG": 24,
+          "fatG": 0.1
+        },
+        "count": 0.5,
+        "time": "23:06",
+        "date": "2026-12-17",
+        "local": true,
+        "id": "843d6bc7-3cc7-4fb3-b4f0-7fa7a028b940"
+      }
+    ],
+    "2026-12-18": [
+      {
+        "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+        "kcal": 88,
+        "proteinG": 5,
+        "carbsG": 8,
+        "fatG": 4,
+        "portion": {
+          "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+          "kcal": 88,
+          "proteinG": 5,
+          "carbsG": 8,
+          "fatG": 4
+        },
+        "count": 1,
+        "time": "13:53",
+        "date": "2026-12-18",
+        "local": true,
+        "id": "8e19631d-a9c9-44c9-9966-d9a653e9a7e8"
+      },
+      {
+        "name": "Dates, 4 pieces (estimate)",
+        "kcal": 46.65,
+        "proteinG": 0.4,
+        "carbsG": 12,
+        "fatG": 0.05,
+        "portion": {
+          "name": "Dates, 4 pieces (estimate)",
+          "kcal": 93.3,
+          "proteinG": 0.8,
+          "carbsG": 24,
+          "fatG": 0.1
+        },
+        "count": 0.5,
+        "time": "13:53",
+        "date": "2026-12-18",
+        "local": true,
+        "id": "78c19e8e-55cb-42ca-ad88-f47d340efbe1"
+      },
+      {
+        "name": "Almarai Muscle Milk Chocolate 400 ml",
+        "kcal": 272,
+        "proteinG": 40,
+        "carbsG": 24.4,
+        "fatG": 1.2,
+        "portion": {
+          "name": "Almarai Muscle Milk Chocolate 400 ml",
+          "kcal": 272,
+          "proteinG": 40,
+          "carbsG": 24.4,
+          "fatG": 1.2
+        },
+        "count": 1,
+        "time": "18:38",
+        "date": "2026-12-18",
+        "local": true,
+        "id": "afc94934-d7d3-4003-9b43-47cb10640684"
+      },
+      {
+        "name": "EFX Karbolyn Fuel, 1 scoop",
+        "kcal": 100,
+        "proteinG": 0,
+        "carbsG": 25,
+        "fatG": 0,
+        "portion": {
+          "name": "EFX Karbolyn Fuel, 1 scoop",
+          "kcal": 200,
+          "proteinG": 0,
+          "carbsG": 50,
+          "fatG": 0
+        },
+        "count": 0.5,
+        "time": "18:44",
+        "date": "2026-12-18",
+        "local": true,
+        "id": "497094ef-d325-460d-983d-f11b9d83ec1c"
+      },
+      {
+        "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+        "kcal": 88,
+        "proteinG": 5,
+        "carbsG": 8,
+        "fatG": 4,
+        "portion": {
+          "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+          "kcal": 88,
+          "proteinG": 5,
+          "carbsG": 8,
+          "fatG": 4
+        },
+        "count": 1,
+        "time": "20:16",
+        "date": "2026-12-18",
+        "local": true,
+        "id": "2747b2e6-8b88-4d8c-9d6f-682a60dde066"
+      },
+      {
+        "name": "Al Safi Fresh Full Fat Milk 180 ml",
+        "kcal": 112,
+        "proteinG": 5.4,
+        "carbsG": 8.3,
+        "fatG": 6.3,
+        "portion": {
+          "name": "Al Safi Fresh Full Fat Milk 180 ml",
+          "kcal": 112,
+          "proteinG": 5.4,
+          "carbsG": 8.3,
+          "fatG": 6.3
+        },
+        "count": 1,
+        "time": "20:17",
+        "date": "2026-12-18",
+        "local": true,
+        "id": "b5ea5c0d-904b-4202-a3f2-de41b2263c68"
+      }
+    ],
+    "2026-12-19": [
+      {
+        "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+        "kcal": 176,
+        "proteinG": 10,
+        "carbsG": 16,
+        "fatG": 8,
+        "portion": {
+          "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+          "kcal": 88,
+          "proteinG": 5,
+          "carbsG": 8,
+          "fatG": 4
+        },
+        "count": 2,
+        "time": "20:39",
+        "date": "2026-12-19",
+        "local": true,
+        "id": "8365fab6-0ad7-4273-97ca-7f59fe7a6e4b"
+      }
+    ],
+    "2026-12-20": [
+      {
+        "name": "Chicken mac",
+        "kcal": 539,
+        "proteinG": 23,
+        "carbsG": 55,
+        "fatG": 25,
+        "portion": {
+          "name": "Chicken mac",
+          "kcal": 539,
+          "proteinG": 23,
+          "carbsG": 55,
+          "fatG": 25
+        },
+        "count": 1,
+        "time": "17:31",
+        "date": "2026-12-20",
+        "local": true,
+        "id": "cd4fc530-9e77-41cb-bd8d-d31cabe0d23b"
+      },
+      {
+        "name": "Chicken mac",
+        "kcal": 539,
+        "proteinG": 23,
+        "carbsG": 55,
+        "fatG": 25,
+        "portion": {
+          "name": "Chicken mac",
+          "kcal": 539,
+          "proteinG": 23,
+          "carbsG": 55,
+          "fatG": 25
+        },
+        "count": 1,
+        "time": "17:33",
+        "date": "2026-12-20",
+        "local": true,
+        "id": "83ee729e-93d3-49ad-af6a-d2a478ae93d8"
+      },
+      {
+        "name": "EFX Karbolyn Fuel, 1.5 scoops",
+        "kcal": 300,
+        "proteinG": 0,
+        "carbsG": 75,
+        "fatG": 0,
+        "portion": {
+          "name": "EFX Karbolyn Fuel, 1.5 scoops",
+          "kcal": 300,
+          "proteinG": 0,
+          "carbsG": 75,
+          "fatG": 0
+        },
+        "count": 1,
+        "time": "17:33",
+        "date": "2026-12-20",
+        "local": true,
+        "id": "ab27d535-a9c4-4239-949b-fe1c043f00d5"
+      },
+      {
+        "name": "Nada Protein Coffee Milk 320 ml",
+        "kcal": 250,
+        "proteinG": 30.4,
+        "carbsG": 32,
+        "fatG": 0.2,
+        "portion": {
+          "name": "Nada Protein Coffee Milk 320 ml",
+          "kcal": 250,
+          "proteinG": 30.4,
+          "carbsG": 32,
+          "fatG": 0.2
+        },
+        "count": 1,
+        "time": "17:34",
+        "date": "2026-12-20",
+        "local": true,
+        "id": "d9e9b534-b4f3-4c48-b202-522c0e7b7d32"
+      }
+    ],
+    "2026-12-22": [
+      {
+        "name": "Almarai Muscle Milk Chocolate 400 ml",
+        "kcal": 272,
+        "proteinG": 40,
+        "carbsG": 24.4,
+        "fatG": 1.2,
+        "portion": {
+          "name": "Almarai Muscle Milk Chocolate 400 ml",
+          "kcal": 272,
+          "proteinG": 40,
+          "carbsG": 24.4,
+          "fatG": 1.2
+        },
+        "count": 1,
+        "time": "22:14",
+        "date": "2026-12-22",
+        "local": true,
+        "id": "0a3012a7-d37c-40a3-b996-ece9f20ddda1"
+      },
+      {
+        "name": "Salus Chicken 65 with Rice",
+        "kcal": 541,
+        "proteinG": 52,
+        "carbsG": 64,
+        "fatG": 7,
+        "portion": {
+          "name": "Salus Chicken 65 with Rice",
+          "kcal": 541,
+          "proteinG": 52,
+          "carbsG": 64,
+          "fatG": 7
+        },
+        "count": 1,
+        "time": "22:14",
+        "date": "2026-12-22",
+        "local": true,
+        "id": "e2cbb157-e99d-48cb-ae84-8e9322d9de81"
+      },
+      {
+        "name": "Nada Protein Coffee Milk 320 ml",
+        "kcal": 250,
+        "proteinG": 30.4,
+        "carbsG": 32,
+        "fatG": 0.2,
+        "portion": {
+          "name": "Nada Protein Coffee Milk 320 ml",
+          "kcal": 250,
+          "proteinG": 30.4,
+          "carbsG": 32,
+          "fatG": 0.2
+        },
+        "count": 1,
+        "time": "22:14",
+        "date": "2026-12-22",
+        "local": true,
+        "id": "16018e74-44ad-42e8-b639-ef6822579cae"
+      },
+      {
+        "name": "EFX Karbolyn Fuel, 1 scoop",
+        "kcal": 200,
+        "proteinG": 0,
+        "carbsG": 50,
+        "fatG": 0,
+        "portion": {
+          "name": "EFX Karbolyn Fuel, 1 scoop",
+          "kcal": 200,
+          "proteinG": 0,
+          "carbsG": 50,
+          "fatG": 0
+        },
+        "count": 1,
+        "time": "22:14",
+        "date": "2026-12-22",
+        "local": true,
+        "id": "a4367cad-7497-4a13-a2f2-b15933ca76eb"
+      },
+      {
+        "name": "Salus Molokhiya with Chicken & Rice",
+        "kcal": 581,
+        "proteinG": 52,
+        "carbsG": 62,
+        "fatG": 13,
+        "portion": {
+          "name": "Salus Molokhiya with Chicken & Rice",
+          "kcal": 581,
+          "proteinG": 52,
+          "carbsG": 62,
+          "fatG": 13
+        },
+        "count": 1,
+        "time": "22:14",
+        "date": "2026-12-22",
+        "local": true,
+        "id": "21a6a718-ae13-430f-a8e8-c36b3156f6e2"
+      },
+      {
+        "name": "Salus, beef sliders",
+        "kcal": 599,
+        "proteinG": 42,
+        "carbsG": 49,
+        "fatG": 26,
+        "portion": {
+          "name": "Salus, beef sliders",
+          "kcal": 599,
+          "proteinG": 42,
+          "carbsG": 49,
+          "fatG": 26
+        },
+        "count": 1,
+        "time": "22:16",
+        "date": "2026-12-22",
+        "local": true,
+        "id": "732b2b33-5525-47f0-a792-9a113009a83d"
+      },
+      {
+        "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+        "kcal": 88,
+        "proteinG": 5,
+        "carbsG": 8,
+        "fatG": 4,
+        "portion": {
+          "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+          "kcal": 88,
+          "proteinG": 5,
+          "carbsG": 8,
+          "fatG": 4
+        },
+        "count": 1,
+        "time": "22:17",
+        "date": "2026-12-22",
+        "local": true,
+        "id": "203b97dd-4972-49b2-9ba6-0cd7103921f1"
+      }
+    ],
+    "2026-12-23": [
+      {
+        "name": "EFX Karbolyn Fuel, 1.5 scoops",
+        "kcal": 300,
+        "proteinG": 0,
+        "carbsG": 75,
+        "fatG": 0,
+        "portion": {
+          "name": "EFX Karbolyn Fuel, 1.5 scoops",
+          "kcal": 300,
+          "proteinG": 0,
+          "carbsG": 75,
+          "fatG": 0
+        },
+        "count": 1,
+        "time": "18:42",
+        "date": "2026-12-23",
+        "local": true,
+        "id": "df767e08-1129-48b4-8e45-5eaa52c78329"
+      },
+      {
+        "name": "Nada Protein Coffee Milk 320 ml",
+        "kcal": 250,
+        "proteinG": 30.4,
+        "carbsG": 32,
+        "fatG": 0.2,
+        "portion": {
+          "name": "Nada Protein Coffee Milk 320 ml",
+          "kcal": 250,
+          "proteinG": 30.4,
+          "carbsG": 32,
+          "fatG": 0.2
+        },
+        "count": 1,
+        "time": "18:43",
+        "date": "2026-12-23",
+        "local": true,
+        "id": "00d04f55-2bb5-4eee-8d86-ddedb2453768"
+      },
+      {
+        "name": "Salus Chicken Fingers with Honey Mustard Sauce",
+        "kcal": 575,
+        "proteinG": 55,
+        "carbsG": 45,
+        "fatG": 20,
+        "portion": {
+          "name": "Salus Chicken Fingers with Honey Mustard Sauce",
+          "kcal": 575,
+          "proteinG": 55,
+          "carbsG": 45,
+          "fatG": 20
+        },
+        "count": 1,
+        "time": "18:43",
+        "date": "2026-12-23",
+        "local": true,
+        "id": "82c8a0c5-4dd2-4c56-be75-aa7821a36a30"
+      },
+      {
+        "name": "Banana, 1 medium",
+        "kcal": 105,
+        "proteinG": 1.3,
+        "carbsG": 26.9,
+        "fatG": 0.4,
+        "portion": {
+          "name": "Banana, 1 medium",
+          "kcal": 105,
+          "proteinG": 1.3,
+          "carbsG": 26.9,
+          "fatG": 0.4
+        },
+        "count": 1,
+        "time": "18:44",
+        "date": "2026-12-23",
+        "local": true,
+        "id": "d1730a69-a567-43de-82c3-aa89411c9869"
+      },
+      {
+        "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+        "kcal": 88,
+        "proteinG": 5,
+        "carbsG": 8,
+        "fatG": 4,
+        "portion": {
+          "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+          "kcal": 88,
+          "proteinG": 5,
+          "carbsG": 8,
+          "fatG": 4
+        },
+        "count": 1,
+        "time": "18:45",
+        "date": "2026-12-23",
+        "local": true,
+        "id": "4f76ea1d-3fc0-45ff-87f7-9f7820d6685c"
+      }
+    ],
+    "2026-12-24": [
+      {
+        "name": "Al Safi Fresh Full Fat Milk 180 ml",
+        "kcal": 112,
+        "proteinG": 5.4,
+        "carbsG": 8.3,
+        "fatG": 6.3,
+        "portion": {
+          "name": "Al Safi Fresh Full Fat Milk 180 ml",
+          "kcal": 112,
+          "proteinG": 5.4,
+          "carbsG": 8.3,
+          "fatG": 6.3
+        },
+        "count": 1,
+        "time": "21:40",
+        "date": "2026-12-24",
+        "local": true,
+        "id": "6f40dce6-1110-4641-a6f1-84b1ef7c5c95"
+      },
+      {
+        "name": "Almarai Muscle Milk Chocolate 400 ml",
+        "kcal": 272,
+        "proteinG": 40,
+        "carbsG": 24.4,
+        "fatG": 1.2,
+        "portion": {
+          "name": "Almarai Muscle Milk Chocolate 400 ml",
+          "kcal": 272,
+          "proteinG": 40,
+          "carbsG": 24.4,
+          "fatG": 1.2
+        },
+        "count": 1,
+        "time": "21:40",
+        "date": "2026-12-24",
+        "local": true,
+        "id": "f2bc626e-bdb9-42b7-94f7-20d3cbb344cd"
+      },
+      {
+        "name": "Nada Protein Coffee Milk 320 ml",
+        "kcal": 250,
+        "proteinG": 30.4,
+        "carbsG": 32,
+        "fatG": 0.2,
+        "portion": {
+          "name": "Nada Protein Coffee Milk 320 ml",
+          "kcal": 250,
+          "proteinG": 30.4,
+          "carbsG": 32,
+          "fatG": 0.2
+        },
+        "count": 1,
+        "time": "21:40",
+        "date": "2026-12-24",
+        "local": true,
+        "id": "e44b8294-8270-4695-a76d-abd6ae857655"
+      },
+      {
+        "name": "EFX Karbolyn Fuel, 1.5 scoops",
+        "kcal": 300,
+        "proteinG": 0,
+        "carbsG": 75,
+        "fatG": 0,
+        "portion": {
+          "name": "EFX Karbolyn Fuel, 1.5 scoops",
+          "kcal": 300,
+          "proteinG": 0,
+          "carbsG": 75,
+          "fatG": 0
+        },
+        "count": 1,
+        "time": "21:44",
+        "date": "2026-12-24",
+        "local": true,
+        "id": "9eadc9c7-b893-4de2-b567-8c60743ba9df"
+      }
+    ],
+    "2026-12-25": [
+      {
+        "name": "Almarai Muscle Milk Chocolate 400 ml",
+        "kcal": 272,
+        "proteinG": 40,
+        "carbsG": 24.4,
+        "fatG": 1.2,
+        "portion": {
+          "name": "Almarai Muscle Milk Chocolate 400 ml",
+          "kcal": 272,
+          "proteinG": 40,
+          "carbsG": 24.4,
+          "fatG": 1.2
+        },
+        "count": 1,
+        "time": "19:28",
+        "date": "2026-12-25",
+        "local": true,
+        "id": "2dc889a6-f729-4782-b80d-22f83d7b623b"
+      },
+      {
+        "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+        "kcal": 176,
+        "proteinG": 10,
+        "carbsG": 16,
+        "fatG": 8,
+        "portion": {
+          "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+          "kcal": 88,
+          "proteinG": 5,
+          "carbsG": 8,
+          "fatG": 4
+        },
+        "count": 2,
+        "time": "19:28",
+        "date": "2026-12-25",
+        "local": true,
+        "id": "36ff56d4-05c6-4ff4-8477-73830ff656af"
+      },
+      {
+        "name": "Chicken Pink Pasta",
+        "kcal": 589,
+        "proteinG": 60,
+        "carbsG": 66,
+        "fatG": 11,
+        "portion": {
+          "name": "Chicken Pink Pasta",
+          "kcal": 589,
+          "proteinG": 60,
+          "carbsG": 66,
+          "fatG": 11
+        },
+        "count": 1,
+        "time": "19:29",
+        "date": "2026-12-25",
+        "local": true,
+        "id": "f28f8c59-7a0a-4a01-a8ce-63069d1e428a"
+      },
+      {
+        "name": "Pizza with dynamite sauce",
+        "kcal": 342,
+        "proteinG": 28,
+        "carbsG": 44,
+        "fatG": 6,
+        "portion": {
+          "name": "Pizza with dynamite sauce",
+          "kcal": 342,
+          "proteinG": 28,
+          "carbsG": 44,
+          "fatG": 6
+        },
+        "count": 1,
+        "time": "23:27",
+        "date": "2026-12-25",
+        "local": true,
+        "id": "69feaef3-4963-4df7-b2d2-0eec602ad627"
+      },
+      {
+        "name": "EFX Karbolyn Fuel, 1 scoop",
+        "kcal": 200,
+        "proteinG": 0,
+        "carbsG": 50,
+        "fatG": 0,
+        "portion": {
+          "name": "EFX Karbolyn Fuel, 1 scoop",
+          "kcal": 200,
+          "proteinG": 0,
+          "carbsG": 50,
+          "fatG": 0
+        },
+        "count": 1,
+        "time": "23:27",
+        "date": "2026-12-25",
+        "local": true,
+        "id": "ed56dff5-5d71-4d17-8fd0-d585c0734d27"
+      },
+      {
+        "name": "Botan tuna, 1 can drained",
+        "kcal": 238,
+        "proteinG": 36.4,
+        "carbsG": 0,
+        "fatG": 9.8,
+        "portion": {
+          "name": "Botan tuna, 1 can drained",
+          "kcal": 238,
+          "proteinG": 36.4,
+          "carbsG": 0,
+          "fatG": 9.8
+        },
+        "count": 1,
+        "time": "23:27",
+        "date": "2026-12-25",
+        "local": true,
+        "id": "1bcc4828-7710-463e-93e2-25b8b9616a4e"
+      }
+    ],
+    "2026-12-26": [
+      {
+        "name": "Shish tawook, grilled veg, rice, garlic sauce (est.)",
+        "kcal": 950,
+        "proteinG": 79,
+        "carbsG": 86,
+        "fatG": 33,
+        "portion": {
+          "name": "Shish tawook, grilled veg, rice, garlic sauce (est.)",
+          "kcal": 950,
+          "proteinG": 79,
+          "carbsG": 86,
+          "fatG": 33
+        },
+        "count": 1,
+        "time": "15:52",
+        "date": "2026-12-26",
+        "local": true,
+        "id": "c1dbac21-e1b7-4d0d-9e7b-aa900a022fc1"
+      },
+      {
+        "name": "EFX Karbolyn Fuel, 1 scoop",
+        "kcal": 200,
+        "proteinG": 0,
+        "carbsG": 50,
+        "fatG": 0,
+        "portion": {
+          "name": "EFX Karbolyn Fuel, 1 scoop",
+          "kcal": 200,
+          "proteinG": 0,
+          "carbsG": 50,
+          "fatG": 0
+        },
+        "count": 1,
+        "time": "15:52",
+        "date": "2026-12-26",
+        "local": true,
+        "id": "713916dc-a74c-488f-ba83-9da63246cc09"
+      },
+      {
+        "name": "Eggs, 3 large (est.)",
+        "kcal": 216,
+        "proteinG": 19,
+        "carbsG": 1,
+        "fatG": 14,
+        "portion": {
+          "name": "Eggs, 3 large (est.)",
+          "kcal": 216,
+          "proteinG": 19,
+          "carbsG": 1,
+          "fatG": 14
+        },
+        "count": 1,
+        "time": "15:53",
+        "date": "2026-12-26",
+        "local": true,
+        "id": "79e61f90-d427-4845-a451-172ef242cc40"
+      },
+      {
+        "name": "Arabic brown bread, 1 loaf",
+        "kcal": 190,
+        "proteinG": 7,
+        "carbsG": 38,
+        "fatG": 1.5,
+        "portion": {
+          "name": "Arabic brown bread, 1 loaf",
+          "kcal": 190,
+          "proteinG": 7,
+          "carbsG": 38,
+          "fatG": 1.5
+        },
+        "count": 1,
+        "time": "15:53",
+        "date": "2026-12-26",
+        "local": true,
+        "id": "04972b63-8e9b-4ff0-879d-44895c9925fe"
+      },
+      {
+        "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+        "kcal": 176,
+        "proteinG": 10,
+        "carbsG": 16,
+        "fatG": 8,
+        "portion": {
+          "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+          "kcal": 88,
+          "proteinG": 5,
+          "carbsG": 8,
+          "fatG": 4
+        },
+        "count": 2,
+        "time": "22:42",
+        "date": "2026-12-26",
+        "local": true,
+        "id": "6e84f5ad-0715-40f2-b0dd-893203f8da2e"
+      },
+      {
+        "name": "Almarai Muscle Milk Chocolate 400 ml",
+        "kcal": 272,
+        "proteinG": 40,
+        "carbsG": 24.4,
+        "fatG": 1.2,
+        "portion": {
+          "name": "Almarai Muscle Milk Chocolate 400 ml",
+          "kcal": 272,
+          "proteinG": 40,
+          "carbsG": 24.4,
+          "fatG": 1.2
+        },
+        "count": 1,
+        "time": "22:43",
+        "date": "2026-12-26",
+        "local": true,
+        "id": "0efadd8c-3b08-47fc-919d-b4da1d797b69"
+      },
+      {
+        "name": "Nada Protein Coffee Milk 320 ml",
+        "kcal": 250,
+        "proteinG": 30.4,
+        "carbsG": 32,
+        "fatG": 0.2,
+        "portion": {
+          "name": "Nada Protein Coffee Milk 320 ml",
+          "kcal": 250,
+          "proteinG": 30.4,
+          "carbsG": 32,
+          "fatG": 0.2
+        },
+        "count": 1,
+        "time": "22:43",
+        "date": "2026-12-26",
+        "local": true,
+        "id": "d637d2a3-0656-4ae5-abc8-08c6dd3201dc"
+      },
+      {
+        "name": "Pizza with dynamite sauce",
+        "kcal": 342,
+        "proteinG": 28,
+        "carbsG": 44,
+        "fatG": 6,
+        "portion": {
+          "name": "Pizza with dynamite sauce",
+          "kcal": 342,
+          "proteinG": 28,
+          "carbsG": 44,
+          "fatG": 6
+        },
+        "count": 1,
+        "time": "22:43",
+        "date": "2026-12-26",
+        "local": true,
+        "id": "755dd5d3-2873-4e43-af50-b82b52756376"
+      }
+    ],
+    "2026-12-27": [
+      {
+        "name": "Banana, 1 medium",
+        "kcal": 105,
+        "proteinG": 1.3,
+        "carbsG": 26.9,
+        "fatG": 0.4,
+        "portion": {
+          "name": "Banana, 1 medium",
+          "kcal": 105,
+          "proteinG": 1.3,
+          "carbsG": 26.9,
+          "fatG": 0.4
+        },
+        "count": 1,
+        "time": "10:10",
+        "date": "2026-12-27",
+        "local": true,
+        "id": "897ce329-1dff-4089-bafc-831f85c3d7e5"
+      },
+      {
+        "name": "EFX Karbolyn Fuel, 1 scoop",
+        "kcal": 200,
+        "proteinG": 0,
+        "carbsG": 50,
+        "fatG": 0,
+        "portion": {
+          "name": "EFX Karbolyn Fuel, 1 scoop",
+          "kcal": 200,
+          "proteinG": 0,
+          "carbsG": 50,
+          "fatG": 0
+        },
+        "count": 1,
+        "time": "10:10",
+        "date": "2026-12-27",
+        "local": true,
+        "id": "150cab93-b664-4fe9-a4e4-4fa54d6fa4e7"
+      },
+      {
+        "name": "Salus Beef Teriyaki with Broccoli & Rice",
+        "kcal": 691,
+        "proteinG": 56,
+        "carbsG": 83,
+        "fatG": 13,
+        "portion": {
+          "name": "Salus Beef Teriyaki with Broccoli & Rice",
+          "kcal": 691,
+          "proteinG": 56,
+          "carbsG": 83,
+          "fatG": 13
+        },
+        "count": 1,
+        "time": "10:11",
+        "date": "2026-12-27",
+        "local": true,
+        "id": "9a978913-4ed1-44eb-a1db-26b38f26ea64"
+      },
+      {
+        "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+        "kcal": 176,
+        "proteinG": 10,
+        "carbsG": 16,
+        "fatG": 8,
+        "portion": {
+          "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+          "kcal": 88,
+          "proteinG": 5,
+          "carbsG": 8,
+          "fatG": 4
+        },
+        "count": 2,
+        "time": "22:31",
+        "date": "2026-12-27",
+        "local": true,
+        "id": "ee76b1cc-a11c-497e-86e8-d06058578470"
+      },
+      {
+        "name": "Dates, 4 pieces (estimate)",
+        "kcal": 93.3,
+        "proteinG": 0.8,
+        "carbsG": 24,
+        "fatG": 0.1,
+        "portion": {
+          "name": "Dates, 4 pieces (estimate)",
+          "kcal": 93.3,
+          "proteinG": 0.8,
+          "carbsG": 24,
+          "fatG": 0.1
+        },
+        "count": 1,
+        "time": "22:31",
+        "date": "2026-12-27",
+        "local": true,
+        "id": "ca6ef4e1-0c04-415b-acf4-5c43cfc5168a"
+      },
+      {
+        "name": "Almarai Muscle Milk Chocolate 400 ml",
+        "kcal": 272,
+        "proteinG": 40,
+        "carbsG": 24.4,
+        "fatG": 1.2,
+        "portion": {
+          "name": "Almarai Muscle Milk Chocolate 400 ml",
+          "kcal": 272,
+          "proteinG": 40,
+          "carbsG": 24.4,
+          "fatG": 1.2
+        },
+        "count": 1,
+        "time": "22:32",
+        "date": "2026-12-27",
+        "local": true,
+        "id": "da20e3c5-70c8-454f-9ae1-51bd22b8d275"
+      }
+    ],
+    "2026-12-28": [
+      {
+        "name": "Salus Fish Sayadiyah with Tahini Sauce",
+        "kcal": 568,
+        "proteinG": 45,
+        "carbsG": 41,
+        "fatG": 25,
+        "portion": {
+          "name": "Salus Fish Sayadiyah with Tahini Sauce",
+          "kcal": 568,
+          "proteinG": 45,
+          "carbsG": 41,
+          "fatG": 25
+        },
+        "count": 1,
+        "time": "10:45",
+        "date": "2026-12-28",
+        "local": true,
+        "id": "357cb009-2136-49c6-90a9-777925813570"
+      },
+      {
+        "name": "EFX Karbolyn Fuel, 1.5 scoops",
+        "kcal": 300,
+        "proteinG": 0,
+        "carbsG": 75,
+        "fatG": 0,
+        "portion": {
+          "name": "EFX Karbolyn Fuel, 1.5 scoops",
+          "kcal": 300,
+          "proteinG": 0,
+          "carbsG": 75,
+          "fatG": 0
+        },
+        "count": 1,
+        "time": "10:45",
+        "date": "2026-12-28",
+        "local": true,
+        "id": "47b2c55f-2635-42d7-b268-8ed303fdba5a"
+      },
+      {
+        "name": "Salus Chicken Katsu with Rice",
+        "kcal": 592,
+        "proteinG": 55,
+        "carbsG": 79,
+        "fatG": 8,
+        "portion": {
+          "name": "Salus Chicken Katsu with Rice",
+          "kcal": 592,
+          "proteinG": 55,
+          "carbsG": 79,
+          "fatG": 8
+        },
+        "count": 1,
+        "time": "19:11",
+        "date": "2026-12-28",
+        "local": true,
+        "id": "8912fd1b-05ba-4893-ab7b-b3f7f93175cf"
+      },
+      {
+        "name": "Nada Protein Coffee Milk 320 ml",
+        "kcal": 250,
+        "proteinG": 30.4,
+        "carbsG": 32,
+        "fatG": 0.2,
+        "portion": {
+          "name": "Nada Protein Coffee Milk 320 ml",
+          "kcal": 250,
+          "proteinG": 30.4,
+          "carbsG": 32,
+          "fatG": 0.2
+        },
+        "count": 1,
+        "time": "19:11",
+        "date": "2026-12-28",
+        "local": true,
+        "id": "6f61d4a8-2a24-4b51-9254-ec1aa06826f8"
+      },
+      {
+        "name": "Banana, 1 medium",
+        "kcal": 105,
+        "proteinG": 1.3,
+        "carbsG": 26.9,
+        "fatG": 0.4,
+        "portion": {
+          "name": "Banana, 1 medium",
+          "kcal": 105,
+          "proteinG": 1.3,
+          "carbsG": 26.9,
+          "fatG": 0.4
+        },
+        "count": 1,
+        "time": "09:11",
+        "date": "2026-12-28",
+        "local": true,
+        "id": "1e05c9d3-9172-4dc9-9f4d-3ecae73d2cec"
+      }
+    ],
+    "2026-12-29": [
+      {
+        "name": "Nada Protein Coffee Milk 320 ml",
+        "kcal": 250,
+        "proteinG": 30.4,
+        "carbsG": 32,
+        "fatG": 0.2,
+        "portion": {
+          "name": "Nada Protein Coffee Milk 320 ml",
+          "kcal": 250,
+          "proteinG": 30.4,
+          "carbsG": 32,
+          "fatG": 0.2
+        },
+        "count": 1,
+        "time": "14:34",
+        "date": "2026-12-29",
+        "local": true,
+        "id": "e1c6e845-79dd-4175-96dd-621440da0761"
+      },
+      {
+        "name": "Salus Molokhiya with Chicken & Rice",
+        "kcal": 581,
+        "proteinG": 52,
+        "carbsG": 62,
+        "fatG": 13,
+        "portion": {
+          "name": "Salus Molokhiya with Chicken & Rice",
+          "kcal": 581,
+          "proteinG": 52,
+          "carbsG": 62,
+          "fatG": 13
+        },
+        "count": 1,
+        "time": "14:34",
+        "date": "2026-12-29",
+        "local": true,
+        "id": "4953c091-38e7-4e4d-8887-22340eb615f9"
+      },
+      {
+        "name": "Salus, beef sliders",
+        "kcal": 599,
+        "proteinG": 42,
+        "carbsG": 49,
+        "fatG": 26,
+        "portion": {
+          "name": "Salus, beef sliders",
+          "kcal": 599,
+          "proteinG": 42,
+          "carbsG": 49,
+          "fatG": 26
+        },
+        "count": 1,
+        "time": "14:34",
+        "date": "2026-12-29",
+        "local": true,
+        "id": "f44cf46a-5030-4a66-81ba-a340b72857de"
+      },
+      {
+        "name": "EFX Karbolyn Fuel, 1.5 scoops",
+        "kcal": 300,
+        "proteinG": 0,
+        "carbsG": 75,
+        "fatG": 0,
+        "portion": {
+          "name": "EFX Karbolyn Fuel, 1.5 scoops",
+          "kcal": 300,
+          "proteinG": 0,
+          "carbsG": 75,
+          "fatG": 0
+        },
+        "count": 1,
+        "time": "14:34",
+        "date": "2026-12-29",
+        "local": true,
+        "id": "6c2fddc7-a105-4662-9b96-228b6dc9494a"
+      },
+      {
+        "name": "Almarai Muscle Milk Chocolate 400 ml",
+        "kcal": 272,
+        "proteinG": 40,
+        "carbsG": 24.4,
+        "fatG": 1.2,
+        "portion": {
+          "name": "Almarai Muscle Milk Chocolate 400 ml",
+          "kcal": 272,
+          "proteinG": 40,
+          "carbsG": 24.4,
+          "fatG": 1.2
+        },
+        "count": 1,
+        "time": "22:27",
+        "date": "2026-12-29",
+        "local": true,
+        "id": "76498233-40ce-4110-ac6d-34c68ddf490a"
+      },
+      {
+        "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+        "kcal": 88,
+        "proteinG": 5,
+        "carbsG": 8,
+        "fatG": 4,
+        "portion": {
+          "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+          "kcal": 88,
+          "proteinG": 5,
+          "carbsG": 8,
+          "fatG": 4
+        },
+        "count": 1,
+        "time": "22:27",
+        "date": "2026-12-29",
+        "local": true,
+        "id": "7bad8902-e4d2-4739-80e2-6821e3530d00"
+      },
+      {
+        "name": "Banana, 1 medium",
+        "kcal": 105,
+        "proteinG": 1.3,
+        "carbsG": 26.9,
+        "fatG": 0.4,
+        "portion": {
+          "name": "Banana, 1 medium",
+          "kcal": 105,
+          "proteinG": 1.3,
+          "carbsG": 26.9,
+          "fatG": 0.4
+        },
+        "count": 1,
+        "time": "09:11",
+        "date": "2026-12-29",
+        "local": true,
+        "id": "51759bd7-f8f5-4698-8d62-c2b0e8754db7"
+      }
+    ],
+    "2026-12-30": [
+      {
+        "name": "Banana, 1 medium",
+        "kcal": 105,
+        "proteinG": 1.3,
+        "carbsG": 26.9,
+        "fatG": 0.4,
+        "portion": {
+          "name": "Banana, 1 medium",
+          "kcal": 105,
+          "proteinG": 1.3,
+          "carbsG": 26.9,
+          "fatG": 0.4
+        },
+        "count": 1,
+        "time": "09:22",
+        "date": "2026-12-30",
+        "local": true,
+        "id": "cfc4b960-39c4-4d46-8d43-88a191c43f7e"
+      },
+      {
+        "name": "EFX Karbolyn Fuel, 1 scoop",
+        "kcal": 200,
+        "proteinG": 0,
+        "carbsG": 50,
+        "fatG": 0,
+        "portion": {
+          "name": "EFX Karbolyn Fuel, 1 scoop",
+          "kcal": 200,
+          "proteinG": 0,
+          "carbsG": 50,
+          "fatG": 0
+        },
+        "count": 1,
+        "time": "09:22",
+        "date": "2026-12-30",
+        "local": true,
+        "id": "80c4bbd9-7310-4b20-82e5-bdc94015917b"
+      },
+      {
+        "name": "Salus Chicken 65 with Rice",
+        "kcal": 541,
+        "proteinG": 52,
+        "carbsG": 64,
+        "fatG": 7,
+        "portion": {
+          "name": "Salus Chicken 65 with Rice",
+          "kcal": 541,
+          "proteinG": 52,
+          "carbsG": 64,
+          "fatG": 7
+        },
+        "count": 1,
+        "time": "09:22",
+        "date": "2026-12-30",
+        "local": true,
+        "id": "67c5dbe2-a989-44e8-89db-8c7c11dfe55e"
+      },
+      {
+        "name": "Salus Chicken Fingers with Honey Mustard Sauce",
+        "kcal": 575,
+        "proteinG": 55,
+        "carbsG": 45,
+        "fatG": 20,
+        "portion": {
+          "name": "Salus Chicken Fingers with Honey Mustard Sauce",
+          "kcal": 575,
+          "proteinG": 55,
+          "carbsG": 45,
+          "fatG": 20
+        },
+        "count": 1,
+        "time": "09:24",
+        "date": "2026-12-30",
+        "local": true,
+        "id": "06ec43dc-53f2-4539-a827-f1cf39a4336e"
+      },
+      {
+        "name": "Almarai Muscle Milk Chocolate 400 ml",
+        "kcal": 272,
+        "proteinG": 40,
+        "carbsG": 24.4,
+        "fatG": 1.2,
+        "portion": {
+          "name": "Almarai Muscle Milk Chocolate 400 ml",
+          "kcal": 272,
+          "proteinG": 40,
+          "carbsG": 24.4,
+          "fatG": 1.2
+        },
+        "count": 1,
+        "time": "09:24",
+        "date": "2026-12-30",
+        "local": true,
+        "id": "58d696ab-f456-4ada-a78b-8e58cbf59362"
+      }
+    ],
+    "2026-12-31": [
+      {
+        "name": "Banana, 1 medium",
+        "kcal": 105,
+        "proteinG": 1.3,
+        "carbsG": 26.9,
+        "fatG": 0.4,
+        "portion": {
+          "name": "Banana, 1 medium",
+          "kcal": 105,
+          "proteinG": 1.3,
+          "carbsG": 26.9,
+          "fatG": 0.4
+        },
+        "count": 1,
+        "time": "00:36",
+        "date": "2026-12-31",
+        "local": true,
+        "id": "8007eb41-97cf-4966-b0db-9f313e71415f"
+      },
+      {
+        "name": "Nada Protein Coffee Milk 320 ml",
+        "kcal": 250,
+        "proteinG": 30.4,
+        "carbsG": 32,
+        "fatG": 0.2,
+        "portion": {
+          "name": "Nada Protein Coffee Milk 320 ml",
+          "kcal": 250,
+          "proteinG": 30.4,
+          "carbsG": 32,
+          "fatG": 0.2
+        },
+        "count": 1,
+        "time": "00:36",
+        "date": "2026-12-31",
+        "local": true,
+        "id": "ece5cf82-6e88-44a1-b3f4-030c7a1e2da2"
+      }
+    ]
+  },
   "hidden": {}
 }
