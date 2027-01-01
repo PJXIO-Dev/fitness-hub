@@ -264,6 +264,18 @@ export default function NutritionPage({ data, daily, nutrition }) {
         </div>
       </header>
       {notice && <p className="food-toast" role="status">{notice}</p>}
+      {nutrition?.book?.sync && (
+        <p className={'wide-card food-sync-status' + (nutrition.book.sync.status === 'error' ? ' is-error' : '')}
+          role={nutrition.book.sync.status === 'error' ? 'alert' : 'status'}>
+          {nutrition.book.sync.status === 'error'
+            ? (nutrition.book.sync.configured ? 'GitHub connected · meals did not reach the repository. ' : 'GitHub sync failed. ')
+              + (nutrition.book.sync.message || 'Sync failed.')
+            : nutrition.book.sync.configured
+              ? nutrition.book.sync.status === 'syncing' ? 'GitHub connected · syncing meals…'
+                : 'GitHub connected · manual meals are stored in public/logbook.json'
+              : 'GitHub not connected · manual meals stay in this browser until you open Logbook and store them on GitHub.'}
+        </p>
+      )}
       {nutrition?.book?.persisted === false && <p className="wide-card" role="alert">Browser storage unavailable. Your manual entries and saved foods are available only for this visit.</p>}
       <DateBar selected={selected} today={today} dates={week.dates} entries={entries} select={select} />
       <div className="food-column">

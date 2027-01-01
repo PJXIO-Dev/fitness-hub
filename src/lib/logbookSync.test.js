@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  decodeBase64, encodeBase64, fetchPublishedLogbook, logbookFile, normalizeLogbook, publishedLogbookUrl, pullLogbook, pushLogbook,
+  decodeBase64, encodeBase64, fetchPublishedLogbook, logbookFile, mergeLogbooks, normalizeLogbook, publishedLogbookUrl, pullLogbook, pushLogbook, riyadhDay,
 } from './logbookSync.js';
 
 const jsonResponse = (status, body) => ({
@@ -109,4 +109,95 @@ test('GitHub errors report rejected tokens and conflicts', async () => {
   await assert.rejects(() => pushLogbook('token', book, pull409), /changed on GitHub/);
   const pull403 = async () => jsonResponse(403, { message: 'Resource not accessible' });
   await assert.rejects(() => pullLogbook('token', pull403), /refused the token/);
+});
+
+test('Meal dates use the Asia/Riyadh calendar day', () => {
+  assert.equal(riyadhDay(new Date('2026-12-29T21:30:00Z')), '2026-12-30');
+  assert.equal(riyadhDay(new Date('2026-12-29T20:30:00Z')), '2026-12-29');
+});
+
+test('Merging keeps remote-only keys and meals while applying local days', () => {
+  const merged = mergeLogbooks({
+    updated: '2026-12-17T16:02:04.264Z',
+    note: 'keep me',
+    saved: [{ name: 'Rice', kcal: 200 }],
+    days: { '2026-12-28': [{ id: 'old', name: 'Soup', time: '19:00', kcal: 300, proteinG: 20, carbsG: 30, fatG: 8 }] },
+    hidden: {},
+  }, {
+    updated: '2026-12-29T18:00:00.000Z',
+    saved: [{ name: 'Rice', kcal: 200 }],
+    days: { '2026-12-29': [{ id: 'm1', name: 'Chicken', time: '13:00', kcal: 540, proteinG: 45, carbsG: 40, fatG: 18 }] },
+    hidden: {},
+  });
+  assert.equal(merged.note, 'keep me');
+  assert.equal(merged.days['2026-12-28'][0].name, 'Soup');
+  assert.deepEqual(merged.days['2026-12-29'][0], {
+    name: 'Chicken', time: '13:00', kcal: 540, proteinG: 45, carbsG: 40, fatG: 18, id: 'm1',
+  });
+});
+
+test('Pushing writes daily meals and retries after a SHA conflict', async () => {
+  let sha = 'sha-1';
+  let remote = {
+    updated: '2026-12-17T16:02:04.264Z',
+    saved: [{ name: 'Rice', kcal: 200 }],
+    days: {},
+    hidden: {},
+    extra: true,
+  };
+  const puts = [];
+  const fakeFetch = async (url, options = {}) => {
+    if (!options.method || options.method === 'GET') {
+      return jsonResponse(200, { sha, content: encodeBase64(JSON.stringify(remote)) });
+    }
+    const body = JSON.parse(options.body);
+    puts.push(body);
+    if (body.sha !== sha) return jsonResponse(409, { message: 'sha does not match' });
+    remote = JSON.parse(decodeBase64(body.content));
+    sha = 'sha-' + (puts.length + 1);
+    return jsonResponse(200, { content: { sha } });
+  };
+  const book = {
+    updated: '2026-12-29T18:00:00.000Z',
+    saved: [{ name: 'Rice', kcal: 200 }],
+    days: {
+      '2026-12-29': [{
+        id: 'm1', name: 'Chicken and rice', time: '13:10', kcal: 540,
+        proteinG: 45, carbsG: 40, fatG: 18, local: true,
+      }],
+    },
+    hidden: {},
+  };
+  sha = 'sha-stale';
+  const first = pushLogbook('token-123', book, async (url, options = {}) => {
+    if (options.method === 'PUT' && puts.length === 0) {
+      puts.push(JSON.parse(options.body));
+      sha = 'sha-2';
+      remote = { ...remote, days: { '2026-12-28': [{ id: 'keep', name: 'Soup', kcal: 300, time: '19:00' }] } };
+      return jsonResponse(409, { message: 'sha does not match' });
+    }
+    return fakeFetch(url, options);
+  });
+  await first;
+  assert.equal(puts.length, 2);
+  assert.equal(remote.extra, true);
+  assert.equal(remote.days['2026-12-28'][0].name, 'Soup');
+  assert.equal(remote.days['2026-12-29'][0].name, 'Chicken and rice');
+  assert.equal(remote.days['2026-12-29'][0].kcal, 540);
+  assert.equal(remote.days['2026-12-29'][0].proteinG, 45);
+  assert.equal(remote.days['2026-12-29'][0].carbsG, 40);
+  assert.equal(remote.days['2026-12-29'][0].fatG, 18);
+  assert.equal(remote.days['2026-12-29'][0].time, '13:10');
+});
+
+test('A deleted local meal is not restored from the remote day', () => {
+  const merged = mergeLogbooks({
+    days: { '2026-12-29': [{ id: 'm1', name: 'Chicken', kcal: 540, time: '13:00' }] },
+    saved: [], hidden: {},
+  }, {
+    days: {},
+    saved: [], hidden: {},
+    removed: { '2026-12-29': ['m1'] },
+  }, { preferLocalHidden: true });
+  assert.deepEqual(merged.days, {});
 });

@@ -174,9 +174,11 @@ const FoodBook = forwardRef(function FoodBook({ book, entries, date, notify }, r
           <div className="food-sync">
             <small>{sync?.configured
               ? sync.status === 'syncing' ? 'Syncing with GitHub…'
-                : sync.status === 'error' ? 'Local changes · GitHub sync failed'
-                : 'Stored on GitHub' + (sync.at ? ' · ' + fmtUpdated(sync.at) : '')
-              : 'Saved in this browser · ' + fmtDay(date)}</small>
+                : sync.status === 'error' ? 'GitHub connected · last write failed'
+                : 'GitHub connected · stored in public/logbook.json' + (sync.at ? ' · ' + fmtUpdated(sync.at) : '')
+              : 'Not connected · meals stay in this browser · ' + fmtDay(date)}</small>
+            {sync?.status === 'error' && sync.message && !syncOpen && <p role="alert">{sync.message}</p>}
+            {!sync?.configured && sync?.status !== 'error' && sync?.message && <p role="status">{sync.message}</p>}
             <button type="button" className="food-sync-toggle" aria-expanded={syncOpen}
               onClick={() => { setSyncOpen(!syncOpen); setSyncError(''); }}>
               {sync?.configured ? 'Sync settings' : 'Store on GitHub'}
@@ -188,7 +190,7 @@ const FoodBook = forwardRef(function FoodBook({ book, entries, date, notify }, r
                   <button type="button" className="food-secondary" onClick={() => book.syncNow()}>Sync now</button>
                   <button type="button" className="food-secondary" onClick={() => { book.disconnect(); setSyncOpen(false); }}>Disconnect</button>
                 </div>
-                <small>Stored in public/logbook.json in {LOGBOOK_REPO}.</small>
+                <small>Writes days, saved foods and hidden meals to public/logbook.json in {LOGBOOK_REPO}. The token stays in this browser.</small>
               </div>
             ) : (
               <form className="food-sync-panel" onSubmit={connect}>
@@ -196,8 +198,9 @@ const FoodBook = forwardRef(function FoodBook({ book, entries, date, notify }, r
                   <input name="token" type="password" autoComplete="off" spellCheck="false"
                     placeholder="github_pat_…" required disabled={connecting} />
                 </label>
-                <small>Fine-grained token for {LOGBOOK_REPO} with Contents read and write. It stays in this browser.</small>
-                {syncError && <p role="alert">{syncError}</p>}
+                <small>Fine-grained token for {LOGBOOK_REPO} with Contents read and write. It stays in this browser. Connecting uploads every meal already logged here.</small>
+                {(syncError || (sync.status === 'error' && sync.message)) &&
+                  <p role="alert">{syncError || sync.message}</p>}
                 <button type="submit" className="food-primary" disabled={connecting}>
                   {connecting ? 'Connecting…' : 'Connect and store logbook'}
                 </button>
