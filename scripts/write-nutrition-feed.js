@@ -1,23 +1,23 @@
-// Usage: node scripts/write-nutrition-feed.js [output file, dist/nutrition.json by default]
-import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
-import { normalizeLogbook } from '../src/lib/logbookSync.js';
-import { nutritionFeed } from './nutrition-feed.js';
+// Usage: node scripts/write-nutrition-feed.js [folder of the built site, dist by default]
+// Writes nutrition.json, and adds the last four weeks of meals to the site's copy of fitness.json.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { normalizeLogbook, riyadhDay } from '../src/lib/logbookSync.js';
+import { offsetDay } from '../src/lib/nutrition.js';
+import { olderVersions } from './history.js';
+import { mealHistory, nutritionFeed } from './nutrition-feed.js';
 
 // Asia/Riyadh has no daylight saving, so its offset never changes.
 const offset = '+03:00';
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-const parse = (text) => { try { return JSON.parse(text); } catch { return null; } };
+const folder = (process.argv[2] || 'dist') + '/';
+const today = riyadhDay();
+const read = (name) => JSON.parse(readFileSync(folder + name, 'utf8'));
+const versions = olderVersions('fitness.json', 35);
 
-// A shallow checkout would silently leave out earlier days.
-if (git('rev-parse', '--is-shallow-repository').trim() === 'true') {
-  throw new Error('nutrition.json needs the full git history (fetch-depth: 0).');
-}
-const versions = git('log', '--since=10.days', '--format=%H', '--', 'public/fitness.json').split('\n').filter(Boolean)
-  .map((commit) => parse(git('show', commit + ':public/fitness.json'))).filter(Boolean);
-const now = new Date();
-const feed = nutritionFeed(versions, normalizeLogbook(parse(git('show', 'HEAD:public/logbook.json'))), {
-  today: new Date(now.getTime() + 3 * 3600000).toISOString().slice(0, 10), offset, now: now.toISOString(),
-});
-writeFileSync(process.argv[2] || 'dist/nutrition.json', JSON.stringify(feed, null, 2) + '\n');
+const feed = nutritionFeed(versions, normalizeLogbook(read('logbook.json')), { today, offset, now: new Date().toISOString() });
+writeFileSync(folder + 'nutrition.json', JSON.stringify(feed, null, 2) + '\n');
 console.log(`nutrition.json: ${feed.meals.length} meals.`); // No names, the log is public.
+
+// Without this, only the browser that was open on a day knows its meals, and the coach judges by what it knows.
+const nutritionHistory = mealHistory(versions, offsetDay(today, -27));
+writeFileSync(folder + 'fitness.json', JSON.stringify({ ...read('fitness.json'), nutritionHistory }));
+console.log(`fitness.json: ${nutritionHistory.length} days of meals.`);

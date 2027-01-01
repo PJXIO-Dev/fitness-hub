@@ -1,9 +1,10 @@
 // Advice worked out in the browser from logged sets, meals, sleep and weigh-ins.
 // Every line rests on numbers the person recorded; with too few readings it says so or stays quiet.
+import { METRICS, activeWeek, careFor, progressText, reached } from './coachNotes.js';
 import { dailySummary, dayReadings } from './daily.js';
 import { fmtDay, isNum, nf, parseDay } from './fitness.js';
 import { recentFoods } from './foodBook.js';
-import { MUSCLES, parsePlanLine, workoutGroups } from './insights.js';
+import { MUSCLES, muscleOf, parsePlanLine, workoutGroups } from './insights.js';
 import { loggedDay, nutritionEntries, offsetDay } from './nutrition.js';
 import { duration, sleepGoal } from './sleep.js';
 
@@ -93,8 +94,12 @@ export function liftTarget(data, name, date, hold = false) {
       : faded ? 'Reps fell from ' + best + ' to ' + reps.at(-1) + '. Rest 2 to 3 minutes between sets.' : '' };
 }
 
-export const planTargets = (data, plan, date, hold) =>
-  (plan?.exercises || []).map(line => liftTarget(data, parsePlanLine(line).name, date, hold));
+export const planTargets = (data, plan, date, hold) => (plan?.exercises || []).map(line => {
+  const { name } = parsePlanLine(line);
+  const care = careFor(data.coachNotes, name, muscleOf(name), date);
+  const target = liftTarget(data, name, date, hold || !!care);
+  return { ...target, ...(care && { kind: 'careful', note: care.reason }), focus: !!data.coachNotes?.focus.includes(name) };
+});
 
 /** Each exercise of a workout against the last time it was done. A change under one rep is no change. */
 export function sessionReview(data, workout) {
@@ -184,8 +189,8 @@ export function weightTrend(data, date) {
 }
 
 /** Averages of the last seven finished days. A day under half the calorie goal was probably not fully logged. */
-export function foodWeek(entries, targets, date) {
-  const days = daysBefore(date, 7).map(day => entries?.[day]).filter(loggedDay);
+export function foodWeek(entries, targets, date, dates = daysBefore(date, 7)) {
+  const days = dates.map(day => entries?.[day]).filter(loggedDay);
   const known = key => d => isNum(d.macros[key]) && !d.partial?.includes(key);
   const full = days.filter(d => known('kcal')(d) && d.macros.kcal >= (targets?.kcal || 0) / 2);
   const average = key => {
@@ -193,6 +198,34 @@ export function foodWeek(entries, targets, date) {
     return values.length ? mean(values) : null;
   };
   return { days: full.length, partial: days.length - full.length, kcal: average('kcal'), proteinG: average('proteinG') };
+}
+
+/** The number behind a note between two dates. Food and steps leave today out, because they are still growing. */
+export function measure({ metric, muscle }, { data, entries, nights }, from, to, today) {
+  const dates = Array.from({ length: daysBetween(from, to) + 1 }, (_, i) => offsetDay(from, i));
+  const finished = dates.filter(day => day !== today);
+  const average = values => (values.length ? mean(values) : null);
+  const workouts = (data.workouts || []).filter(w => dates.includes(w.date));
+  switch (metric) {
+    case 'kcal': case 'proteinG': return foodWeek(entries, data.targets, to, finished)[metric];
+    case 'sleepMin': return average(dates.map(day => dayReadings(data, day, nights).sleep).filter(n => n > 0));
+    case 'steps': return average(finished.map(day => dayReadings(data, day, nights).steps).filter(isNum));
+    case 'workouts': return workouts.length;
+    case 'weighIns': return (data.trends?.weight || []).filter(d => isNum(d.value) && dates.includes(d.date)).length;
+    case 'sets': return workouts.flatMap(w => workoutGroups(withoutWarmups(w))).filter(g => g.id === muscle)
+      .reduce((sum, g) => sum + g.sets, 0);
+  }
+}
+
+/** This week's notes from the coach agent, each with where the person stands now. */
+export function weekNotes(data, entries, nights, date) {
+  const week = activeWeek(data.coachNotes, date);
+  if (!week?.notes.length) return null;
+  const from = [offsetDay(week.end, 1), offsetDay(date, -6)].sort().at(-1);
+  return { ...week, from: offsetDay(week.end, 1), to: offsetDay(week.end, 7), notes: week.notes.map(note => {
+    const value = measure(note, { data, entries, nights }, from, date, date);
+    return { ...note, page: METRICS[note.metric].page, met: reached(note, value), progress: progressText(note, value) };
+  }) };
 }
 
 /** What is left to eat today, and the foods from the person's own logbook that fill it best. */
@@ -221,7 +254,7 @@ const rateText = rate => (Math.abs(rate) < 0.05 ? 'staying the same' : (rate > 0
 function foodAdvice(food, weight, targets) {
   if (!targets.kcal) return {};
   const enough = food.days >= 3;
-  const status = { label: 'Calories', value: enough ? nf(food.kcal) : '–', goal: 'Goal ' + nf(targets.kcal) };
+  const status = { metric: 'kcal', amount: food.kcal, label: 'Calories', value: enough ? nf(food.kcal) : '–', goal: 'Goal ' + nf(targets.kcal) };
   if (!enough) return { status, fixes: [{ rank: 5, page: 'nutrition', title: 'Log full days of eating',
     text: (food.days || 'None') + ' of the last 7 days ' + (food.days === 1 ? 'has' : 'have') +
       ' complete meals in this browser. With 3, I can judge your calories.' }] };
@@ -232,12 +265,12 @@ function foodAdvice(food, weight, targets) {
   const skipped = food.partial ? ' I left out ' + food.partial + (food.partial === 1 ? ' day that looks' : ' days that look') + ' half logged.' : '';
   status.ok = Math.abs(gap) <= targets.kcal * OFF_TARGET;
   if (status.ok) wins.push('Calories on target: ' + nf(food.kcal) + ' a day');
-  else fixes.push({ rank: 1, page: 'nutrition',
+  else fixes.push({ rank: 1, metric: 'kcal', page: 'nutrition',
     title: 'Eat about ' + nf(roundTo(Math.abs(gap), 50)) + ' kcal ' + (gap > 0 ? 'more' : 'less') + ' a day',
     text: average + (gap > 0 && weight?.goal?.low > 0 && weight.rate < weight.goal.low ? ' That fits your slow weight gain.' : '') + skipped });
   if (targets.proteinG && food.proteinG != null) {
     if (food.proteinG >= targets.proteinG * 0.9) wins.push('Protein on target: ' + nf(food.proteinG) + ' g a day');
-    else fixes.push({ rank: 2, page: 'nutrition', title: 'Add ' + nf(targets.proteinG - food.proteinG) + ' g of protein a day',
+    else fixes.push({ rank: 2, metric: 'proteinG', page: 'nutrition', title: 'Add ' + nf(targets.proteinG - food.proteinG) + ' g of protein a day',
       text: 'You average ' + nf(food.proteinG) + ' of ' + nf(targets.proteinG) + ' g.' });
   }
   return { status, fixes, wins };
@@ -265,10 +298,10 @@ function sleepAdvice(nights, goal) {
   if (!nights.length) return {};
   const average = Math.round(mean(nights));
   const gap = goal - average;
-  const status = { label: 'Sleep', value: duration(average), goal: 'Goal ' + duration(goal), ok: gap <= 30 };
+  const status = { metric: 'sleepMin', amount: average, label: 'Sleep', value: duration(average), goal: 'Goal ' + duration(goal), ok: gap <= 30 };
   if (nights.length < 3) return { status };
   if (gap <= 30) return { status, wins: ['Sleep on target: ' + duration(average) + ' a night'] };
-  return { status, fixes: [{ rank: gap >= 60 ? 1.5 : 3, page: 'sleep', title: 'Sleep ' + duration(gap) + ' more a night',
+  return { status, fixes: [{ rank: gap >= 60 ? 1.5 : 3, metric: 'sleepMin', page: 'sleep', title: 'Sleep ' + duration(gap) + ' more a night',
     text: 'You average ' + duration(average) + ' and reached ' + duration(goal) + ' on ' + nights.filter(n => n >= goal).length +
       ' of ' + nights.length + ' nights. Short sleep slows your recovery between workouts.' }] };
 }
@@ -303,7 +336,7 @@ function muscleAdvice(month, date) {
     .map(m => ({ label: m.label, sets: Math.round((totals[m.id] || 0) * 7 / span) }))
     .filter(m => m.sets < WEEKLY_SETS - 2).sort((a, b) => a.sets - b.sets).slice(0, 2);
   if (!weak.length) return { wins: ['Every main muscle gets enough weekly sets'] };
-  return { fixes: [{ rank: 6, page: 'muscles', title: 'Train ' + list(weak.map(m => m.label.toLowerCase())) + ' more',
+  return { fixes: [{ rank: 6, metric: 'sets', page: 'muscles', title: 'Train ' + list(weak.map(m => m.label.toLowerCase())) + ' more',
     text: list(weak.map((m, i) => (i ? m.label.toLowerCase() : m.label) + (i ? '' : ' get') + ' about ' + m.sets + (i ? '' : ' working sets a week'))) +
       '. Aim for ' + WEEKLY_SETS + ' or more.' }] };
 }
@@ -313,12 +346,15 @@ function stepsAdvice(steps, goal) {
   const average = Math.round(mean(steps));
   if (average >= goal * 0.95) return { wins: ['Steps on target: ' + nf(average) + ' a day'] };
   if (average >= goal * 0.75) return {};
-  return { fixes: [{ rank: 7, page: 'steps', title: 'Walk ' + nf(roundTo(goal - average, 100)) + ' more steps a day',
+  return { fixes: [{ rank: 7, metric: 'steps', page: 'steps', title: 'Walk ' + nf(roundTo(goal - average, 100)) + ' more steps a day',
     text: 'You average ' + nf(average) + ', and your goal is ' + nf(goal) + '.' }] };
 }
 
-/** The last seven days against the goals: status tiles, what holds progress back first, and what goes well. */
-export function weekReport(data, entries, date, nights) {
+/**
+ * The last seven days against the goals: status tiles, what holds progress back first, and what goes well.
+ * The coach agent's `notes` set the goal for this week, and replace the advice here on the same subject.
+ */
+export function weekReport(data, entries, date, nights, notes = []) {
   const targets = data.targets || {};
   const food = foodWeek(entries, targets, date);
   const weight = weightTrend(data, date);
@@ -332,16 +368,20 @@ export function weekReport(data, entries, date, nights) {
     foodPart,
     sleepAdvice(readings.slice(0, 7).map(d => d.sleep).filter(n => n > 0), sleepGoal(data)),
     weightAdvice(weight, foodPart.status?.ok === true),
-    month.length ? { status: { label: 'Workouts', value: nf(sessions), goal: 'Last 7 days', ok: sessions >= 3 } } : {},
+    month.length ? { status: { metric: 'workouts', amount: sessions, label: 'Workouts', value: nf(sessions), goal: 'Last 7 days', ok: sessions >= 3 } } : {},
     liftAdvice(data, month, date),
     muscleAdvice(month, date),
     // Today's count is still growing.
     stepsAdvice(readings.slice(1).map(d => d.steps).filter(isNum), readings[0].stepsGoal),
     records ? { wins: [records + (records === 1 ? ' record' : ' records') + ' in the last 14 days'] } : {},
   ];
+  const noted = metric => notes.find(n => n.metric === metric);
   return {
-    status: parts.map(p => p.status).filter(Boolean),
-    fixes: parts.flatMap(p => p.fixes || []).sort((a, b) => a.rank - b.rank),
+    status: parts.map(p => p.status).filter(Boolean).map(status => {
+      const note = noted(status.metric);
+      return note ? { ...status, goal: 'This week ' + METRICS[note.metric].text(note.goal), ok: reached(note, status.amount) } : status;
+    }),
+    fixes: parts.flatMap(p => p.fixes || []).filter(f => !f.metric || !noted(f.metric)).sort((a, b) => a.rank - b.rank),
     wins: parts.flatMap(p => p.wins || []),
   };
 }
@@ -358,12 +398,14 @@ function reviewText({ up, down, same, first }) {
 export function coachDay({ data, plan, daily, nights, nutrition }) {
   const { completed, readings } = dailySummary(data, plan, daily, nights);
   const entries = nutrition?.entries ?? nutritionEntries(data);
-  const report = weekReport(data, entries, daily.date, nights);
+  const week = weekNotes(data, entries, nights, daily.date);
+  const report = weekReport(data, entries, daily.date, nights, week?.notes);
   const eat = mealIdeas(nutrition?.book, entries, readings.macros, data.targets);
   const latest = newestFirst(data, daily.date).find(w => w.exercises?.some(e => workingSets(e.sets).length));
   const review = latest && { ...sessionReview(data, latest), title: latest.title, date: latest.date };
-  const [fix] = report.fixes;
-  const result = { report, eat, review, targets: [], reasons: [] };
+  const open = week?.notes.find(n => !n.met);
+  const fix = open ? { ...open, text: open.why } : report.fixes[0];
+  const result = { week, report, eat, review, targets: [], reasons: [] };
 
   if (completed) {
     const synced = review?.date === daily.date;

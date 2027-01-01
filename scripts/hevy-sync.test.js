@@ -92,6 +92,19 @@ test('Every next-workout line can be read by the Training card', () => {
   for (const line of next.exercises) assert.ok(parsePrescription(parsePlanLine(line).prescription).parsed);
 });
 
+test('The coach can choose the next workout until it is logged or two weeks old', () => {
+  const synced = applyHevy(published(), log, { timeZone, now });
+  const run = (pick, data = synced, raw = log) => applyHevy(data, raw, { timeZone, now, pick });
+  const next = run({ title: 'Pull', since: '2026-12-21' });
+  assert.deepEqual(next.coach.nextWorkout, { title: 'Pull', exercises: ['Row: 2 working sets of 8-10 reps at 40 kg'] });
+  assert.equal(run({ title: 'Pull', since: '2026-12-21' }, next), next, 'a second run changes nothing');
+  const done = run({ title: 'Pull', since: '2026-12-21' }, next, [hevy('e', '2026-12-22', 'Pull', { Row: [set(42, 8)] }), ...log]);
+  assert.equal(done.coach.nextWorkout.title, 'Legs', 'the rotation goes on after it');
+  for (const pick of [null, {}, { title: 'Pull' }, { title: 'Yoga', since: '2026-12-21' }, { title: 'Pull', since: '2026-12-01' }]) {
+    assert.equal(run(pick), synced, JSON.stringify(pick));
+  }
+});
+
 test('Bad Hevy responses change nothing', async () => {
   assert.throws(() => applyHevy(published(), [], { timeZone, now }), /no workouts/);
   assert.throws(() => applyHevy(published(), [log[0]], { timeZone, now }), /3 published workouts are missing/);

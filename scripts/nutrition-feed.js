@@ -27,6 +27,15 @@ export function publishedDays(versions) {
   return days;
 }
 
+/** The same days as rows for `nutritionHistory` in fitness.json, with the totals and targets of their own day. */
+export function mealHistory(versions, since) {
+  return Object.entries(publishedDays(versions)).filter(([date, meals]) => date >= since && meals.length)
+    .sort(([x], [y]) => x.localeCompare(y)).map(([date, meals]) => {
+      const own = versions.find((data) => data?.today?.date === date);
+      return { date, meals, ...(own?.targets && { targets: own.targets }) };
+    });
+}
+
 // The shortcut remembers ids, so an id must stay the same when other meals change.
 // List positions shift when a meal is removed; the time does not.
 function withIds(date, meals) {

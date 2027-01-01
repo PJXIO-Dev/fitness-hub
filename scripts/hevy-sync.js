@@ -117,8 +117,15 @@ function planLine({ name, sets }) {
     (kg ? ` at ${kg} kg` : '');
 }
 
-/** The routine that has waited longest, excluding the one just logged. Expects newest first. */
-export function nextWorkout(workouts) {
+/** The coach's pick from coach.json, until it is logged or two weeks old. */
+function picked(workouts, pick, today) {
+  if (!pick?.title || !/^\d{4}-\d{2}-\d{2}$/.test(pick.since) || today > addDays(pick.since, 14)) return undefined;
+  if (workouts.some((w) => w.title === pick.title && w.date >= pick.since)) return undefined;
+  return workouts.find((w) => w.title === pick.title);
+}
+
+/** The coach's pick, or else the routine that has waited longest, excluding the one just logged. Expects newest first. */
+export function nextWorkout(workouts, pick, today) {
   const routines = new Map();
   for (const w of workouts) {
     const seen = routines.get(w.title);
@@ -126,11 +133,12 @@ export function nextWorkout(workouts) {
     else routines.set(w.title, { last: w, count: 1 });
   }
   routines.delete(workouts[0]?.title);
-  const [next] = [...routines.values()].sort((a, b) =>
+  const [longest] = [...routines.values()].sort((a, b) =>
     a.last.date.localeCompare(b.last.date) || a.count - b.count || a.last.title.localeCompare(b.last.title));
+  const next = picked(workouts, pick, today) ?? longest?.last;
   return next && {
-    title: next.last.title,
-    exercises: next.last.exercises.filter((e) => e.sets.some(isWorking)).map(planLine),
+    title: next.title,
+    exercises: next.exercises.filter((e) => e.sets.some(isWorking)).map(planLine),
   };
 }
 
@@ -156,7 +164,7 @@ function sessionNote(w, prs, targets) {
 }
 
 /** Returns the updated document, or the same object when Hevy has nothing new. */
-export function applyHevy(data, raw, { timeZone, now = new Date() }) {
+export function applyHevy(data, raw, { timeZone, now = new Date(), pick }) {
   if (!raw.length) throw new Error('Hevy returned no workouts. Nothing was changed.');
   const all = [...raw].sort((a, b) => Date.parse(b.start_time) - Date.parse(a.start_time))
     .map((w) => toWorkout(w, timeZone));
@@ -183,8 +191,10 @@ export function applyHevy(data, raw, { timeZone, now = new Date() }) {
     next.coach = {
       ...data.coach,
       todayNote: sessionNote(newest, prs, data.targets),
-      nextWorkout: nextWorkout(workouts) ?? data.coach?.nextWorkout,
+      nextWorkout: nextWorkout(workouts, pick, today) ?? data.coach?.nextWorkout,
     };
+  } else if (picked(workouts, pick, today) && pick.title !== data.coach?.nextWorkout?.title) {
+    next.coach = { ...data.coach, nextWorkout: nextWorkout(workouts, pick, today) };
   }
   if (isDeepStrictEqual(next, data)) return data;
   return { ...next, lastUpdated: stampIn(now, timeZone) };

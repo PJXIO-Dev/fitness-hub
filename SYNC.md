@@ -7,6 +7,8 @@
 | `.github/workflows/hevy-sync.yml` | `workouts`, `prs`, `trends.weeklyVolume`, `coach.nextWorkout`, `coach.todayNote` |
 | Meals and coach sync | everything else |
 
+The weekly report and `public/coach.json` have their own rules in `COACH.md`.
+
 **Do not add or edit workouts, PRs or the next workout by hand.** The Hevy sync rebuilds them from Hevy at every check and overwrites manual changes. To correct a workout, edit it in Hevy.
 
 ## Hevy sync
@@ -23,7 +25,7 @@
 - Hevy's API has no PRs. A PR is the heaviest working set, then the most reps; a tie keeps the first date. Listed exercises are refreshed, and an exercise joins the list when a published workout beats its earlier best. Each PR keeps the best it beat as `previous`, or `null` for a first session, and the record cards show the difference.
 - It stops without writing if Hevy returns nothing or if more than 2 published workouts are missing.
 
-The rules below are what the script implements. `coach` only changes when there is a newer workout.
+The rules below are what the script implements. `coach` only changes when there is a newer workout or the coach chose another next workout.
 
 ## Advance coach.nextWorkout
 
@@ -33,6 +35,8 @@ The rules below are what the script implements. `coach` only changes when there 
 2. For each title, find the most recent date it was logged.
 3. `coach.nextWorkout.title` is the title whose most recent date is the oldest, excluding the title you just logged. Tie-break: fewer logged sessions, then alphabetical order.
 4. Never set `nextWorkout.title` to the title of the newest workout.
+
+The coach can choose instead: `next` in `public/coach.json` names a workout, which then comes first until it is logged or two weeks old. The sync applies it at its next run, also without a new workout.
 
 ## Fill the exercises from the last time you did that routine
 
