@@ -54,17 +54,22 @@ Send `{"message": "Health sync", "content": "<base64 of the file>", "sha": "<blo
 
 ## The shortcut
 
-**Fitness Hub Sync** reads steps, sleep and weight, writes this file and then opens the site with the night's sleep stages. Under the comment **F1** it also sends yesterday's steps again, because those walked after yesterday's last sync were missing. A Health search in Shortcuts adds the Watch and the iPhone together, so each is asked for on its own, per hour: the Watch counts first, and the iPhone only in hours without Watch steps. That can be a little below the Health app, never double, and the number only ever goes up. Searching by device needs its exact name, so build the shortcut again after renaming or replacing one. The weight steps are under the comment **F2**: they read the last 60 days of weigh-ins, 40 at most, and add them to the JSON as `weights`. With no weigh-in in those 60 days the file is sent without `weights`. That also happened once although Health had weigh-ins, so `scripts/repair-health.js` puts the last ones back from the Git history, for 60 days.
+**Fitness Hub Sync** reads steps, sleep and weight, writes this file and then opens the site with the night's sleep stages.
+
+Under the comment **B1** it counts the steps of today and yesterday the way the Health app does. Health cuts a day into blocks of 15 minutes. In each block it counts the first device under **Data Sources**, at the bottom of Health > Steps > Data Sources & Access, and the other one only when the first has no steps there. A walk over the edge of a block is split by time, and the total is rounded down. A Health search in Shortcuts adds the Watch and the iPhone together instead, so never use its total. The shortcut asks for the first device when it is added; change the text under B1 after changing the order in Health. A sample is the Watch's when its name contains the text in `WatchName`, every other one counts as the iPhone's. Three small differences are possible: a walk that began before yesterday's midnight, a single walk of more than an hour, and a third device. The older count under **B** only runs when B1 finds no steps today.
+
+Under **F1** yesterday's steps are sent again, because those walked after its last sync were missing. That number only ever goes up. The weight steps are under the comment **F2**: they read the last 60 days of weigh-ins, 40 at most, and add them to the JSON as `weights`. With no weigh-in in those 60 days the file is sent without `weights`. That also happened once although Health had weigh-ins, so `scripts/repair-health.js` puts the last ones back from the Git history, for 60 days.
 
 - Everything in `health.json` is public, weight included.
 - The iPhone asks for the GitHub token when the shortcut is added. The shortcut file never contains one.
+- Hundreds of walks go through the shortcut, so **Allow Sharing Large Amounts of Data** has to be on in Settings > Apps > Shortcuts > Advanced.
 - Shortcuts stops with "No Samples Found" when Health has no weight at all or Shortcuts may not read it. Nothing is saved then, steps and sleep included, so allow Weight on the first run.
 - Adding a new version does not update automations, even with **Replace**. Rename the old shortcut first, add the new one, choose it in each automation, then delete the old one.
 
-Build the signed shortcut on a Mac, then open it on the iPhone. `sync.json` is the unsigned shortcut without F1 and F2, kept outside this repository, with `PASTE_GH_TOKEN_HERE` as its token. Write both names as Health shows them under Steps > Data Sources & Access:
+Build the signed shortcut on a Mac, then open it on the iPhone. `sync.json` is the unsigned shortcut without B1, F1 and F2, kept outside this repository, with `PASTE_GH_TOKEN_HERE` as its token:
 
 ```
-node scripts/build-sync-shortcut.js <sync.json> <folder> "<Watch name>" "<iPhone name>"
+node scripts/build-sync-shortcut.js <sync.json> <folder>
 ```
 
 # Nutrition to Apple Health
