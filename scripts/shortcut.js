@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 export const ABOVE = 2;
+export const HAS_TEXT = 99;
 export const HAS_VALUE = 100;
 export const LACKS_TEXT = 999;
 
