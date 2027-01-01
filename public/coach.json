@@ -70,6 +70,10 @@
     {
       "text": "Next InBody scan around Feb 6, after waking up and before eating. If fat is steady or lower and lifts are up, gain slowly with 2,650 kcal a day.",
       "since": "2027-01-01"
+    },
+    {
+      "text": "Meals are often logged later, so their times are not exact. Two meals logged at the same minute are usually two meals.",
+      "since": "2027-01-01"
     }
   ],
   "learned": []

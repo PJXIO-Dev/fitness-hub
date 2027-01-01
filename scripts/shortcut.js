@@ -5,6 +5,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+export const ABOVE = 2;
 export const HAS_VALUE = 100;
 export const LACKS_TEXT = 999;
 
@@ -32,10 +33,11 @@ export function shortcut() {
     actions.push({ WFWorkflowActionIdentifier: 'is.workflow.actions.' + name, WFWorkflowActionParameters: { UUID, ...parameters } });
     return { Type: 'ActionOutput', OutputUUID: UUID, OutputName: output };
   };
-  const when = (token, condition, then, { is, otherwise } = {}) => {
+  const when = (token, condition, then, { is, number, otherwise } = {}) => {
     const GroupingIdentifier = id();
     const step = (WFControlFlowMode, rest) => add('conditional', { GroupingIdentifier, WFControlFlowMode, ...rest });
-    step(0, { WFCondition: condition, WFInput: { Type: 'Variable', Variable: value(token) }, ...(is && { WFConditionalActionString: is }) });
+    step(0, { WFCondition: condition, WFInput: { Type: 'Variable', Variable: value(token) }, ...(is && { WFConditionalActionString: is }),
+      ...(number != null && { WFNumberValue: number }) });
     then();
     if (otherwise) { step(1); otherwise(); }
     step(2);
