@@ -161,8 +161,9 @@ export function readiness(data, plan, date, nights) {
   return { level, reasons, ...levels[level] };
 }
 
-/** Weekly change the goal calls for: the published range, or a usual one for a bulk or a cut. */
+/** Weekly change the goal calls for: the published range, or a usual one for a bulk or a cut. Holding allows for normal ups and downs. */
 function goalRate(data, kg) {
+  if (/hold|maintain/i.test(data.profile?.goal)) return { low: -0.2, high: 0.2, tile: '±0.2 kg', text: 'stay within 0.2 kg a week' };
   const direction = /bulk|gain/i.test(data.profile?.goal) ? 1 : /cut|lose|loss/i.test(data.profile?.goal) ? -1 : 0;
   if (!direction) return null;
   const notes = [...(data.coach?.flags || []), data.coach?.weeklyReview || ''].join(' ');
@@ -269,7 +270,10 @@ function foodAdvice(food, weight, targets) {
     title: 'Eat about ' + nf(roundTo(Math.abs(gap), 50)) + ' kcal ' + (gap > 0 ? 'more' : 'less') + ' a day',
     text: average + (gap > 0 && weight?.goal?.low > 0 && weight.rate < weight.goal.low ? ' That fits your slow weight gain.' : '') + skipped });
   if (targets.proteinG && food.proteinG != null) {
-    if (food.proteinG >= targets.proteinG * 0.9) wins.push('Protein on target: ' + nf(food.proteinG) + ' g a day');
+    // Far above the goal needs no fix, but it is not "on target" either.
+    if (food.proteinG >= targets.proteinG * 0.9) {
+      if (food.proteinG <= targets.proteinG * 1.25) wins.push('Protein on target: ' + nf(food.proteinG) + ' g a day');
+    }
     else fixes.push({ rank: 2, metric: 'proteinG', page: 'nutrition', title: 'Add ' + nf(targets.proteinG - food.proteinG) + ' g of protein a day',
       text: 'You average ' + nf(food.proteinG) + ' of ' + nf(targets.proteinG) + ' g.' });
   }

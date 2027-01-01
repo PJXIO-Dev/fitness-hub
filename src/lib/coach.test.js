@@ -90,6 +90,18 @@ test('weight change comes from four weeks of weigh-ins and is compared with the 
   assert.equal(weightTrend({}, date), null);
 });
 
+test('holding weight allows small changes, and only a clear rise lowers the calories', () => {
+  const entries = Object.fromEntries([1, 2, 3, 4].map(n => [ago(n), day(2550, 190)]));
+  const hold = perDay => ({ profile: { goal: 'Hold weight' }, targets: { kcal: 2500, proteinG: 150 }, trends: { weight: weights(68, perDay) },
+    coach: { weeklyReview: 'Goal was 0.25-0.35 kg gain per week' } });
+  const steady = weekReport(hold(0.02), entries, date);
+  assert.equal(steady.status.find(s => s.label === 'Weight a week').ok, true);
+  assert.ok(!steady.fixes.some(f => /calorie goal/.test(f.title)));
+  assert.ok(!steady.wins.some(w => /Protein/.test(w)), '190 of 150 g is not "on target"');
+  assert.ok(titles(hold(0.04), entries).includes('Lower your calorie goal by 150'));
+  assert.ok(titles(hold(-0.04), entries).includes('Raise your calorie goal by 150'));
+});
+
 test('calories are judged on full days only, and explain slow weight gain', () => {
   const entries = Object.fromEntries([1, 2, 3, 4].map(n => [ago(n), day(2300, 170)]));
   entries[ago(5)] = day(430, 27);

@@ -74,7 +74,11 @@ Two to four every week, also when calories are on target. They answer one questi
 
 ### What to choose
 
-Pick what holds the goal back most. Usually in this order: calories when the weight trend misses `goals.weightKgPerWeek`, sleep under 7 hours, a main muscle without training, missed workouts, missing weigh-ins.
+Read `lastBodyScan.change` before any advice on calories. When fat went up and `withoutFatKg` did not, do not advise more calories, even if the weight rises slower than planned: more food would add fat, not muscle. Work on training and sleep first, and suggest a slower gain or a new scan in 4 to 6 weeks. One scan can be a percentage point off, so say "looks like".
+
+When `goals.goal` is "Hold weight", a steady weight is the success. Do not write notes about gaining. `facts` says how long it lasts, and when to suggest more or fewer calories.
+
+Otherwise pick what holds the goal back most. Usually in this order: calories when the weight trend misses `goals.weightKgPerWeek`, sleep under 7 hours, a main muscle without training, missed workouts, missing weigh-ins.
 
 ### When a note did not work
 
@@ -96,6 +100,18 @@ These sit next to `weeks` in `public/coach.json`:
 - `facts`: what the person told you and you need again: injuries, days they can train, food they avoid, equipment. Add it on the day they say it, not only on Friday.
 - `learned`: what the results show, for example "Logging breakfast helps: calories met in both weeks it was done". Only after at least two weeks of results, never a guess.
 - Each entry is `{ "text": "...", "since": "2026-12-22" }`, 200 characters at most, 15 entries at most. Correct or remove what is no longer true.
+
+## Body scans
+
+When the person sends an InBody result or an Apple Health screenshot, add it to `public/bodycomp.json` the same day:
+
+```json
+{ "date": "2026-10-02", "weightKg": 66.7, "muscleMassKg": 31.7, "bodyFatMassKg": 10.6, "bodyFatPct": 15.9, "bmi": 22.0, "visceralFat": 4, "source": "InBody270" }
+```
+
+- Set `today.bodyFatPct` in `public/fitness.json` too; the Profile page shows it.
+- Only add what was given, and leave the rest out. Fat mass may be calculated: weight × body fat %.
+- `muscleMassKg` is the skeletal muscle mass of the InBody sheet. Lean Body Mass in Apple Health is something else: weight without fat. Never enter it as muscle.
 
 ## Limits
 

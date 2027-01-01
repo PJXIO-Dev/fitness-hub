@@ -17,7 +17,10 @@ function useBodyComp() {
         const list = Array.isArray(d) ? d : Array.isArray(d?.entries)
           ? d.entries.map((e) => (Array.isArray(e) ? Object.fromEntries((d.columns || []).map((c, i) => [c, e[i]])) : e))
           : [];
-        setRows(list.filter((e) => e && e.date).sort((a, b) => String(a.date).localeCompare(String(b.date))));
+        // Everything that is not fat. It tells muscle from fat even when a scan came through Apple Health, without muscle mass.
+        setRows(list.filter((e) => e && e.date).map((e) => ({ ...e,
+          leanMassKg: isNum(e.weightKg) && isNum(e.bodyFatMassKg) ? Number((e.weightKg - e.bodyFatMassKg).toFixed(1)) : null,
+        })).sort((a, b) => String(a.date).localeCompare(String(b.date))));
       })
       .catch((err) => {
         if (err.name !== 'AbortError') setRows([]);
@@ -44,6 +47,7 @@ function LatestScanCard({ rows }) {
   const metrics = [
     ['weightKg', 'Weight', 'kg'],
     ['muscleMassKg', 'Muscle mass', 'kg'],
+    ['leanMassKg', 'Without fat', 'kg'],
     ['bodyFatPct', 'Body fat', '%'],
     ['bodyFatMassKg', 'Body fat mass', 'kg'],
     ['bmi', 'BMI', ''],
