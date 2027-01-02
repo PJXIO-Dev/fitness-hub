@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T17:36:38.026Z",
+  "updated": "2027-01-02T17:36:43.790Z",
   "saved": [
     {
       "name": "Salus Beef Teriyaki with Broccoli & Rice",
@@ -1638,6 +1638,25 @@
           "proteinG": 19,
           "carbsG": 1,
           "fatG": 14
+        },
+        "count": 1,
+        "local": true,
+        "date": "2027-01-02"
+      },
+      {
+        "name": "Arabic brown bread, 1 loaf",
+        "time": "20:36",
+        "kcal": 190,
+        "proteinG": 7,
+        "carbsG": 38,
+        "fatG": 1.5,
+        "id": "85ec9a4c-9774-47fd-b22d-f6c70b28b21e",
+        "portion": {
+          "name": "Arabic brown bread, 1 loaf",
+          "kcal": 190,
+          "proteinG": 7,
+          "carbsG": 38,
+          "fatG": 1.5
         },
         "count": 1,
         "local": true,
