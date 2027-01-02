@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T17:37:08.295Z",
+  "updated": "2027-01-02T17:37:12.614Z",
   "saved": [
     {
       "name": "Salus Beef Teriyaki with Broccoli & Rice",
@@ -1733,6 +1733,25 @@
           "proteinG": 30.4,
           "carbsG": 32,
           "fatG": 0.2
+        },
+        "count": 1,
+        "local": true,
+        "date": "2027-01-02"
+      },
+      {
+        "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+        "time": "20:37",
+        "kcal": 88,
+        "proteinG": 5,
+        "carbsG": 8,
+        "fatG": 4,
+        "id": "e6f27961-5815-4058-ad3e-9342f367f236",
+        "portion": {
+          "name": "Activia Full Fat Plain Stirred Yogurt 125 g",
+          "kcal": 88,
+          "proteinG": 5,
+          "carbsG": 8,
+          "fatG": 4
         },
         "count": 1,
         "local": true,
