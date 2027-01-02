@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T17:37:00.345Z",
+  "updated": "2027-01-02T17:37:08.295Z",
   "saved": [
     {
       "name": "Salus Beef Teriyaki with Broccoli & Rice",
@@ -1714,6 +1714,25 @@
           "proteinG": 40,
           "carbsG": 24.4,
           "fatG": 1.2
+        },
+        "count": 1,
+        "local": true,
+        "date": "2027-01-02"
+      },
+      {
+        "name": "Nada Protein Coffee Milk 320 ml",
+        "time": "20:37",
+        "kcal": 250,
+        "proteinG": 30.4,
+        "carbsG": 32,
+        "fatG": 0.2,
+        "id": "4980c055-ae29-469a-a760-a44205820afd",
+        "portion": {
+          "name": "Nada Protein Coffee Milk 320 ml",
+          "kcal": 250,
+          "proteinG": 30.4,
+          "carbsG": 32,
+          "fatG": 0.2
         },
         "count": 1,
         "local": true,
