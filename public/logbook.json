@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T17:36:48.275Z",
+  "updated": "2027-01-02T17:36:53.492Z",
   "saved": [
     {
       "name": "Salus Beef Teriyaki with Broccoli & Rice",
@@ -1676,6 +1676,25 @@
           "proteinG": 79,
           "carbsG": 86,
           "fatG": 33
+        },
+        "count": 1,
+        "local": true,
+        "date": "2027-01-02"
+      },
+      {
+        "name": "Pizza with dynamite sauce",
+        "time": "20:36",
+        "kcal": 342,
+        "proteinG": 28,
+        "carbsG": 44,
+        "fatG": 6,
+        "id": "f9b4b0a8-ca7b-4cfc-a197-d19104cb926b",
+        "portion": {
+          "name": "Pizza with dynamite sauce",
+          "kcal": 342,
+          "proteinG": 28,
+          "carbsG": 44,
+          "fatG": 6
         },
         "count": 1,
         "local": true,
