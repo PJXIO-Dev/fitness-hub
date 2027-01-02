@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T17:36:53.492Z",
+  "updated": "2027-01-02T17:37:00.345Z",
   "saved": [
     {
       "name": "Salus Beef Teriyaki with Broccoli & Rice",
@@ -1695,6 +1695,25 @@
           "proteinG": 28,
           "carbsG": 44,
           "fatG": 6
+        },
+        "count": 1,
+        "local": true,
+        "date": "2027-01-02"
+      },
+      {
+        "name": "Almarai Muscle Milk Chocolate 400 ml",
+        "time": "20:36",
+        "kcal": 272,
+        "proteinG": 40,
+        "carbsG": 24.4,
+        "fatG": 1.2,
+        "id": "260bc2c1-cd8e-4254-9fb7-9ae335bdcd18",
+        "portion": {
+          "name": "Almarai Muscle Milk Chocolate 400 ml",
+          "kcal": 272,
+          "proteinG": 40,
+          "carbsG": 24.4,
+          "fatG": 1.2
         },
         "count": 1,
         "local": true,
