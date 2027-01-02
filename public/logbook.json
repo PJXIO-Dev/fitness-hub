@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T17:36:43.790Z",
+  "updated": "2027-01-02T17:36:48.275Z",
   "saved": [
     {
       "name": "Salus Beef Teriyaki with Broccoli & Rice",
@@ -1657,6 +1657,25 @@
           "proteinG": 7,
           "carbsG": 38,
           "fatG": 1.5
+        },
+        "count": 1,
+        "local": true,
+        "date": "2027-01-02"
+      },
+      {
+        "name": "Shish tawook, grilled veg, rice, garlic sauce (est.)",
+        "time": "20:36",
+        "kcal": 950,
+        "proteinG": 79,
+        "carbsG": 86,
+        "fatG": 33,
+        "id": "15f21e56-998c-4cab-a16d-9451afd6372e",
+        "portion": {
+          "name": "Shish tawook, grilled veg, rice, garlic sauce (est.)",
+          "kcal": 950,
+          "proteinG": 79,
+          "carbsG": 86,
+          "fatG": 33
         },
         "count": 1,
         "local": true,
